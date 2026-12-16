@@ -1,0 +1,26 @@
+Lab 2-1 given support modules / headers - packaging note
+================================================================
+Generated (UTC): 2026-12-16T12:50:51Z
+
+Submitted student RTL = the six modules in this directory:
+  pipeline.v, if_stage.v, id_stage.v, ex_stage.v, mem_stage.v, wb_stage.v
+dse/rtl.f is the unchanged original file (packaged here as dse_rtl.f);
+no new RTL files or headers were added, so no extra list entries were needed.
+
+The course-provided support modules / header below were NOT modified and
+are intentionally not duplicated at lab2_1/rtl/ top level:
+  verilog/regfile.v, verilog/icache.v, verilog/cachemem.v, sys_defs.vh
+To reproduce a configuration, copy the submitted modules back into the
+original lab2_1 package next to the original support files listed above.
+(Per-config RTL snapshots under lab2_1/configs/<cfg>/rtl/ also contain the
+support files exactly as used during simulation/synthesis.)
+
+SHA-256 check of workspace copies against the original course package:
+  verilog/regfile.v  workspace copy MATCH   original (sha256 1b83b2e12e73110bf211ae75709cc44e0a0db19d2a523e2ce42589ff3647d9fa)
+                     rtl_pipe-fwd snapshot copy MATCH   original (sha256 1b83b2e12e73110bf211ae75709cc44e0a0db19d2a523e2ce42589ff3647d9fa)
+  verilog/icache.v   workspace copy MATCH   original (sha256 c2b46862dbfeb647401eedf8fd7b55606205b963a0430d355d70179c032da8d1)
+                     rtl_pipe-fwd snapshot copy MATCH   original (sha256 c2b46862dbfeb647401eedf8fd7b55606205b963a0430d355d70179c032da8d1)
+  verilog/cachemem.v workspace copy MATCH   original (sha256 36ee837a06e0dab85f13b37222381b6f7187867496f123d9f0261a80c3ccb508)
+                     rtl_pipe-fwd snapshot copy MATCH   original (sha256 36ee837a06e0dab85f13b37222381b6f7187867496f123d9f0261a80c3ccb508)
+  sys_defs.vh        workspace copy MATCH   original (sha256 4a241796b13fb1bbeee31ffe29cf52e5e4f2f24b0011c43721b7255bb16e8983)
+  dse/rtl.f          workspace copy MATCH   original (sha256 2342b07efe742242c136c60a1a9c6808726f2bbc12a0342a38bdd7adb0df4417)

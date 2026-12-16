@@ -1,0 +1,4 @@
+[FRAME] C09 frame 1: 90 outputs in 390 cycles
+[FRAME] C10 frame 1: 90 outputs in 390 cycles
+[FRAME] C10 frame 2: 90 outputs in 390 cycles
+average = 390.00 cycles
