@@ -1,0 +1,705 @@
+===============================================================================
+===== CASE a_1x1x1 (logs/a_1x1x1.log)
+===============================================================================
+xrun(64): 21.09-s013: (c) Copyright 1995-2022 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	21.09-s013: Started on Dec 16, 2026 at 13:36:46 UTC
+xrun
+	-64bit
+	-sv
+	-top tb_hidden
+	-define P_IN_H=1
+	-define P_IN_W=1
+	-define P_IN_C=1
+	-define P_OUT_C=1
+	-define P_K_H=1
+	-define P_K_W=1
+	-define P_STRIDE=1
+	-define P_PAD=0
+	-f files.f
+		../../conv_accel.v
+		../../tb_hidden.sv
+	-l run.log
+file: ../../conv_accel.v
+	module worklib.conv_accel:v
+		errors: 0, warnings: 0
+file: ../../tb_hidden.sv
+	module worklib.tb_hidden:sv
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_hidden
+xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.conv_accel:v <0x7fe04b39>
+			streams:  22, words: 12684
+		worklib.tb_hidden:sv <0x5a6ff76e>
+			streams:   8, words: 29861
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 2       2
+		Registers:              51      51
+		Scalar wires:            9       -
+		Vectored wires:          3       -
+		Always blocks:           3       3
+		Initial blocks:          2       2
+		Cont. assignments:       1       4
+		Pseudo assignments:      1       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_hidden:sv
+Loading snapshot worklib.tb_hidden:sv .................... Done
+xmsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+xcelium> source /opt/eda/Cadence/XCELIUM2109/tools/xcelium/files/xmsimrc
+xcelium> run
+[CASE] IN_H=1 IN_W=1 IN_C=1 OUT_C=1 K_H=1 K_W=1 STRIDE=1 PAD=0 P_OC=1 OUT_H=1 OUT_W=1 NUM_X=1 NUM_W=1 NUM_OUT=1 SEED_X=3 SEED_W=7 BP=0
+[BEAT] idx=0 val=4416 hex=00001140
+[SUMMARY] received=1 expected=1 stalls=0 cycles=2 errors=0
+[RESULT] PASS
+Simulation complete via $finish(1) at time 96 NS + 0
+/home/s2400012891/vfy_hidden22/tb_hidden.sv:268         $finish;
+xcelium> exit
+TOOL:	xrun(64)	21.09-s013: Exiting on Dec 16, 2026 at 13:36:46 UTC  (total: 00:00:00)
+
+
+===============================================================================
+===== CASE b_1d_row (logs/b_1d_row.log)
+===============================================================================
+xrun(64): 21.09-s013: (c) Copyright 1995-2022 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	21.09-s013: Started on Dec 16, 2026 at 13:36:46 UTC
+xrun
+	-64bit
+	-sv
+	-top tb_hidden
+	-define P_IN_H=1
+	-define P_IN_W=4
+	-define P_IN_C=1
+	-define P_OUT_C=1
+	-define P_K_H=1
+	-define P_K_W=3
+	-define P_STRIDE=1
+	-define P_PAD=0
+	-f files.f
+		../../conv_accel.v
+		../../tb_hidden.sv
+	-l run.log
+file: ../../conv_accel.v
+	module worklib.conv_accel:v
+		errors: 0, warnings: 0
+file: ../../tb_hidden.sv
+	module worklib.tb_hidden:sv
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_hidden
+xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.conv_accel:v <0x46194066>
+			streams:  22, words: 12723
+		worklib.tb_hidden:sv <0x2f9fc5ad>
+			streams:   8, words: 29901
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 2       2
+		Registers:              51      51
+		Scalar wires:            9       -
+		Vectored wires:          3       -
+		Always blocks:           3       3
+		Initial blocks:          2       2
+		Cont. assignments:       1       4
+		Pseudo assignments:      1       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_hidden:sv
+Loading snapshot worklib.tb_hidden:sv .................... Done
+xmsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+xcelium> source /opt/eda/Cadence/XCELIUM2109/tools/xcelium/files/xmsimrc
+xcelium> run
+[CASE] IN_H=1 IN_W=4 IN_C=1 OUT_C=1 K_H=1 K_W=3 STRIDE=1 PAD=0 P_OC=1 OUT_H=1 OUT_W=2 NUM_X=4 NUM_W=3 NUM_OUT=2 SEED_X=3 SEED_W=7 BP=0
+[BEAT] idx=0 val=4553 hex=000011c9
+[BEAT] idx=1 val=3332 hex=00000d04
+[SUMMARY] received=2 expected=2 stalls=0 cycles=8 errors=0
+[RESULT] PASS
+Simulation complete via $finish(1) at time 206 NS + 0
+/home/s2400012891/vfy_hidden22/tb_hidden.sv:268         $finish;
+xcelium> exit
+TOOL:	xrun(64)	21.09-s013: Exiting on Dec 16, 2026 at 13:36:47 UTC  (total: 00:00:01)
+
+
+===============================================================================
+===== CASE c_stride3 (logs/c_stride3.log)
+===============================================================================
+xrun(64): 21.09-s013: (c) Copyright 1995-2022 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	21.09-s013: Started on Dec 16, 2026 at 13:36:47 UTC
+xrun
+	-64bit
+	-sv
+	-top tb_hidden
+	-define P_IN_H=3
+	-define P_IN_W=3
+	-define P_IN_C=1
+	-define P_OUT_C=1
+	-define P_K_H=2
+	-define P_K_W=2
+	-define P_STRIDE=3
+	-define P_PAD=0
+	-f files.f
+		../../conv_accel.v
+		../../tb_hidden.sv
+	-l run.log
+file: ../../conv_accel.v
+	module worklib.conv_accel:v
+		errors: 0, warnings: 0
+file: ../../tb_hidden.sv
+	module worklib.tb_hidden:sv
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_hidden
+xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.conv_accel:v <0x50c532f6>
+			streams:  22, words: 12770
+		worklib.tb_hidden:sv <0x3b15ed9a>
+			streams:   8, words: 29881
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 2       2
+		Registers:              51      51
+		Scalar wires:            9       -
+		Vectored wires:          3       -
+		Always blocks:           3       3
+		Initial blocks:          2       2
+		Cont. assignments:       1       4
+		Pseudo assignments:      1       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_hidden:sv
+Loading snapshot worklib.tb_hidden:sv .................... Done
+xmsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+xcelium> source /opt/eda/Cadence/XCELIUM2109/tools/xcelium/files/xmsimrc
+xcelium> run
+[CASE] IN_H=3 IN_W=3 IN_C=1 OUT_C=1 K_H=2 K_W=2 STRIDE=3 PAD=0 P_OC=1 OUT_H=1 OUT_W=1 NUM_X=9 NUM_W=4 NUM_OUT=1 SEED_X=3 SEED_W=7 BP=0
+[BEAT] idx=0 val=9043 hex=00002353
+[SUMMARY] received=1 expected=1 stalls=0 cycles=5 errors=0
+[RESULT] PASS
+Simulation complete via $finish(1) at time 236 NS + 0
+/home/s2400012891/vfy_hidden22/tb_hidden.sv:268         $finish;
+xcelium> exit
+TOOL:	xrun(64)	21.09-s013: Exiting on Dec 16, 2026 at 13:36:48 UTC  (total: 00:00:01)
+
+
+===============================================================================
+===== CASE d_pad2_outc2 (logs/d_pad2_outc2.log)
+===============================================================================
+xrun(64): 21.09-s013: (c) Copyright 1995-2022 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	21.09-s013: Started on Dec 16, 2026 at 13:36:48 UTC
+xrun
+	-64bit
+	-sv
+	-top tb_hidden
+	-define P_IN_H=2
+	-define P_IN_W=2
+	-define P_IN_C=1
+	-define P_OUT_C=2
+	-define P_K_H=1
+	-define P_K_W=1
+	-define P_STRIDE=1
+	-define P_PAD=2
+	-f files.f
+		../../conv_accel.v
+		../../tb_hidden.sv
+	-l run.log
+file: ../../conv_accel.v
+	module worklib.conv_accel:v
+		errors: 0, warnings: 0
+file: ../../tb_hidden.sv
+	module worklib.tb_hidden:sv
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_hidden
+xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.conv_accel:v <0x50d151f8>
+			streams:  22, words: 12715
+		worklib.tb_hidden:sv <0x155ba23c>
+			streams:   8, words: 29897
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 2       2
+		Registers:              51      51
+		Scalar wires:            9       -
+		Vectored wires:          3       -
+		Always blocks:           3       3
+		Initial blocks:          2       2
+		Cont. assignments:       1       4
+		Pseudo assignments:      1       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_hidden:sv
+Loading snapshot worklib.tb_hidden:sv .................... Done
+xmsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+xcelium> source /opt/eda/Cadence/XCELIUM2109/tools/xcelium/files/xmsimrc
+xcelium> run
+[CASE] IN_H=2 IN_W=2 IN_C=1 OUT_C=2 K_H=1 K_W=1 STRIDE=1 PAD=2 P_OC=1 OUT_H=6 OUT_W=6 NUM_X=4 NUM_W=2 NUM_OUT=72 SEED_X=3 SEED_W=7 BP=0
+[BEAT] idx=0 val=0 hex=00000000
+[BEAT] idx=1 val=0 hex=00000000
+[BEAT] idx=2 val=0 hex=00000000
+[BEAT] idx=3 val=0 hex=00000000
+[BEAT] idx=4 val=0 hex=00000000
+[BEAT] idx=5 val=0 hex=00000000
+[BEAT] idx=6 val=0 hex=00000000
+[BEAT] idx=7 val=0 hex=00000000
+[BEAT] idx=8 val=0 hex=00000000
+[BEAT] idx=9 val=0 hex=00000000
+[BEAT] idx=10 val=0 hex=00000000
+[BEAT] idx=11 val=0 hex=00000000
+[BEAT] idx=12 val=0 hex=00000000
+[BEAT] idx=13 val=0 hex=00000000
+[BEAT] idx=14 val=0 hex=00000000
+[BEAT] idx=15 val=0 hex=00000000
+[BEAT] idx=16 val=0 hex=00000000
+[BEAT] idx=17 val=0 hex=00000000
+[BEAT] idx=18 val=0 hex=00000000
+[BEAT] idx=19 val=0 hex=00000000
+[BEAT] idx=20 val=0 hex=00000000
+[BEAT] idx=21 val=0 hex=00000000
+[BEAT] idx=22 val=0 hex=00000000
+[BEAT] idx=23 val=0 hex=00000000
+[BEAT] idx=24 val=0 hex=00000000
+[BEAT] idx=25 val=0 hex=00000000
+[BEAT] idx=26 val=0 hex=00000000
+[BEAT] idx=27 val=0 hex=00000000
+[BEAT] idx=28 val=4416 hex=00001140
+[BEAT] idx=29 val=1012 hex=000003f4
+[BEAT] idx=30 val=2640 hex=00000a50
+[BEAT] idx=31 val=605 hex=0000025d
+[BEAT] idx=32 val=0 hex=00000000
+[BEAT] idx=33 val=0 hex=00000000
+[BEAT] idx=34 val=0 hex=00000000
+[BEAT] idx=35 val=0 hex=00000000
+[BEAT] idx=36 val=0 hex=00000000
+[BEAT] idx=37 val=0 hex=00000000
+[BEAT] idx=38 val=0 hex=00000000
+[BEAT] idx=39 val=0 hex=00000000
+[BEAT] idx=40 val=864 hex=00000360
+[BEAT] idx=41 val=198 hex=000000c6
+[BEAT] idx=42 val=-912 hex=fffffc70
+[BEAT] idx=43 val=-209 hex=ffffff2f
+[BEAT] idx=44 val=0 hex=00000000
+[BEAT] idx=45 val=0 hex=00000000
+[BEAT] idx=46 val=0 hex=00000000
+[BEAT] idx=47 val=0 hex=00000000
+[BEAT] idx=48 val=0 hex=00000000
+[BEAT] idx=49 val=0 hex=00000000
+[BEAT] idx=50 val=0 hex=00000000
+[BEAT] idx=51 val=0 hex=00000000
+[BEAT] idx=52 val=0 hex=00000000
+[BEAT] idx=53 val=0 hex=00000000
+[BEAT] idx=54 val=0 hex=00000000
+[BEAT] idx=55 val=0 hex=00000000
+[BEAT] idx=56 val=0 hex=00000000
+[BEAT] idx=57 val=0 hex=00000000
+[BEAT] idx=58 val=0 hex=00000000
+[BEAT] idx=59 val=0 hex=00000000
+[BEAT] idx=60 val=0 hex=00000000
+[BEAT] idx=61 val=0 hex=00000000
+[BEAT] idx=62 val=0 hex=00000000
+[BEAT] idx=63 val=0 hex=00000000
+[BEAT] idx=64 val=0 hex=00000000
+[BEAT] idx=65 val=0 hex=00000000
+[BEAT] idx=66 val=0 hex=00000000
+[BEAT] idx=67 val=0 hex=00000000
+[BEAT] idx=68 val=0 hex=00000000
+[BEAT] idx=69 val=0 hex=00000000
+[BEAT] idx=70 val=0 hex=00000000
+[BEAT] idx=71 val=0 hex=00000000
+[SUMMARY] received=72 expected=72 stalls=0 cycles=144 errors=0
+[RESULT] PASS
+Simulation complete via $finish(1) at time 1556 NS + 0
+/home/s2400012891/vfy_hidden22/tb_hidden.sv:268         $finish;
+xcelium> exit
+TOOL:	xrun(64)	21.09-s013: Exiting on Dec 16, 2026 at 13:36:48 UTC  (total: 00:00:00)
+
+
+===============================================================================
+===== CASE e_moderate (logs/e_moderate.log)
+===============================================================================
+xrun(64): 21.09-s013: (c) Copyright 1995-2022 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	21.09-s013: Started on Dec 16, 2026 at 13:36:49 UTC
+xrun
+	-64bit
+	-sv
+	-top tb_hidden
+	-define P_IN_H=4
+	-define P_IN_W=4
+	-define P_IN_C=2
+	-define P_OUT_C=2
+	-define P_K_H=3
+	-define P_K_W=3
+	-define P_STRIDE=1
+	-define P_PAD=1
+	-f files.f
+		../../conv_accel.v
+		../../tb_hidden.sv
+	-l run.log
+file: ../../conv_accel.v
+	module worklib.conv_accel:v
+		errors: 0, warnings: 0
+file: ../../tb_hidden.sv
+	module worklib.tb_hidden:sv
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_hidden
+xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.conv_accel:v <0x599761f9>
+			streams:  22, words: 12771
+		worklib.tb_hidden:sv <0x0fc2edcb>
+			streams:   8, words: 29877
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 2       2
+		Registers:              51      51
+		Scalar wires:            9       -
+		Vectored wires:          3       -
+		Always blocks:           3       3
+		Initial blocks:          2       2
+		Cont. assignments:       1       4
+		Pseudo assignments:      1       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_hidden:sv
+Loading snapshot worklib.tb_hidden:sv .................... Done
+xmsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+xcelium> source /opt/eda/Cadence/XCELIUM2109/tools/xcelium/files/xmsimrc
+xcelium> run
+[CASE] IN_H=4 IN_W=4 IN_C=2 OUT_C=2 K_H=3 K_W=3 STRIDE=1 PAD=1 P_OC=1 OUT_H=4 OUT_W=4 NUM_X=32 NUM_W=36 NUM_OUT=32 SEED_X=3 SEED_W=7 BP=0
+[BEAT] idx=0 val=6824 hex=00001aa8
+[BEAT] idx=1 val=16568 hex=000040b8
+[BEAT] idx=2 val=24447 hex=00005f7f
+[BEAT] idx=3 val=-28932 hex=ffff8efc
+[BEAT] idx=4 val=-31391 hex=ffff8561
+[BEAT] idx=5 val=-382 hex=fffffe82
+[BEAT] idx=6 val=-11197 hex=ffffd443
+[BEAT] idx=7 val=39111 hex=000098c7
+[BEAT] idx=8 val=10681 hex=000029b9
+[BEAT] idx=9 val=6576 hex=000019b0
+[BEAT] idx=10 val=-11915 hex=ffffd175
+[BEAT] idx=11 val=-23430 hex=ffffa47a
+[BEAT] idx=12 val=-25907 hex=ffff9acd
+[BEAT] idx=13 val=26159 hex=0000662f
+[BEAT] idx=14 val=340 hex=00000154
+[BEAT] idx=15 val=1108 hex=00000454
+[BEAT] idx=16 val=7907 hex=00001ee3
+[BEAT] idx=17 val=-10046 hex=ffffd8c2
+[BEAT] idx=18 val=-1117 hex=fffffba3
+[BEAT] idx=19 val=-12822 hex=ffffcdea
+[BEAT] idx=20 val=-22388 hex=ffffa88c
+[BEAT] idx=21 val=29488 hex=00007330
+[BEAT] idx=22 val=10818 hex=00002a42
+[BEAT] idx=23 val=1754 hex=000006da
+[BEAT] idx=24 val=-2651 hex=fffff5a5
+[BEAT] idx=25 val=-6351 hex=ffffe731
+[BEAT] idx=26 val=-11202 hex=ffffd43e
+[BEAT] idx=27 val=-6686 hex=ffffe5e2
+[BEAT] idx=28 val=-14682 hex=ffffc6a6
+[BEAT] idx=29 val=11221 hex=00002bd5
+[BEAT] idx=30 val=12592 hex=00003130
+[BEAT] idx=31 val=-15804 hex=ffffc244
+[SUMMARY] received=32 expected=32 stalls=0 cycles=608 errors=0
+[RESULT] PASS
+Simulation complete via $finish(1) at time 6816 NS + 0
+/home/s2400012891/vfy_hidden22/tb_hidden.sv:268         $finish;
+xcelium> exit
+TOOL:	xrun(64)	21.09-s013: Exiting on Dec 16, 2026 at 13:36:49 UTC  (total: 00:00:00)
+
+
+===============================================================================
+===== CASE f_tall_kernel (logs/f_tall_kernel.log)
+===============================================================================
+xrun(64): 21.09-s013: (c) Copyright 1995-2022 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	21.09-s013: Started on Dec 16, 2026 at 13:36:49 UTC
+xrun
+	-64bit
+	-sv
+	-top tb_hidden
+	-define P_IN_H=3
+	-define P_IN_W=2
+	-define P_IN_C=4
+	-define P_OUT_C=1
+	-define P_K_H=3
+	-define P_K_W=1
+	-define P_STRIDE=2
+	-define P_PAD=1
+	-f files.f
+		../../conv_accel.v
+		../../tb_hidden.sv
+	-l run.log
+file: ../../conv_accel.v
+	module worklib.conv_accel:v
+		errors: 0, warnings: 0
+file: ../../tb_hidden.sv
+	module worklib.tb_hidden:sv
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_hidden
+xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.conv_accel:v <0x1773b63f>
+			streams:  22, words: 12766
+		worklib.tb_hidden:sv <0x4006c678>
+			streams:   8, words: 29907
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 2       2
+		Registers:              51      51
+		Scalar wires:            9       -
+		Vectored wires:          3       -
+		Always blocks:           3       3
+		Initial blocks:          2       2
+		Cont. assignments:       1       4
+		Pseudo assignments:      1       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_hidden:sv
+Loading snapshot worklib.tb_hidden:sv .................... Done
+xmsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+xcelium> source /opt/eda/Cadence/XCELIUM2109/tools/xcelium/files/xmsimrc
+xcelium> run
+[CASE] IN_H=3 IN_W=2 IN_C=4 OUT_C=1 K_H=3 K_W=1 STRIDE=2 PAD=1 P_OC=1 OUT_H=2 OUT_W=2 NUM_X=24 NUM_W=12 NUM_OUT=4 SEED_X=3 SEED_W=7 BP=0
+[BEAT] idx=0 val=0 hex=00000000
+[BEAT] idx=1 val=-6078 hex=ffffe842
+[BEAT] idx=2 val=0 hex=00000000
+[BEAT] idx=3 val=-8639 hex=ffffde41
+[SUMMARY] received=4 expected=4 stalls=0 cycles=52 errors=0
+[RESULT] PASS
+Simulation complete via $finish(1) at time 936 NS + 0
+/home/s2400012891/vfy_hidden22/tb_hidden.sv:268         $finish;
+xcelium> exit
+TOOL:	xrun(64)	21.09-s013: Exiting on Dec 16, 2026 at 13:36:50 UTC  (total: 00:00:01)
+
+
+===============================================================================
+===== CASE g_outc3 (logs/g_outc3.log)
+===============================================================================
+xrun(64): 21.09-s013: (c) Copyright 1995-2022 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	21.09-s013: Started on Dec 16, 2026 at 13:36:50 UTC
+xrun
+	-64bit
+	-sv
+	-top tb_hidden
+	-define P_IN_H=2
+	-define P_IN_W=3
+	-define P_IN_C=1
+	-define P_OUT_C=3
+	-define P_K_H=2
+	-define P_K_W=2
+	-define P_STRIDE=1
+	-define P_PAD=0
+	-f files.f
+		../../conv_accel.v
+		../../tb_hidden.sv
+	-l run.log
+file: ../../conv_accel.v
+	module worklib.conv_accel:v
+		errors: 0, warnings: 0
+file: ../../tb_hidden.sv
+	module worklib.tb_hidden:sv
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_hidden
+xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.conv_accel:v <0x507318ff>
+			streams:  22, words: 12735
+		worklib.tb_hidden:sv <0x7333892f>
+			streams:   8, words: 29901
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 2       2
+		Registers:              51      51
+		Scalar wires:            9       -
+		Vectored wires:          3       -
+		Always blocks:           3       3
+		Initial blocks:          2       2
+		Cont. assignments:       1       4
+		Pseudo assignments:      1       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_hidden:sv
+Loading snapshot worklib.tb_hidden:sv .................... Done
+xmsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+xcelium> source /opt/eda/Cadence/XCELIUM2109/tools/xcelium/files/xmsimrc
+xcelium> run
+[CASE] IN_H=2 IN_W=3 IN_C=1 OUT_C=3 K_H=2 K_W=2 STRIDE=1 PAD=0 P_OC=1 OUT_H=1 OUT_W=2 NUM_X=6 NUM_W=12 NUM_OUT=6 SEED_X=3 SEED_W=7 BP=0
+[BEAT] idx=0 val=9043 hex=00002353
+[BEAT] idx=1 val=-6633 hex=ffffe617
+[BEAT] idx=2 val=5803 hex=000016ab
+[BEAT] idx=3 val=10153 hex=000027a9
+[BEAT] idx=4 val=-11480 hex=ffffd328
+[BEAT] idx=5 val=13573 hex=00003505
+[SUMMARY] received=6 expected=6 stalls=0 cycles=30 errors=0
+[RESULT] PASS
+Simulation complete via $finish(1) at time 536 NS + 0
+/home/s2400012891/vfy_hidden22/tb_hidden.sv:268         $finish;
+xcelium> exit
+TOOL:	xrun(64)	21.09-s013: Exiting on Dec 16, 2026 at 13:36:51 UTC  (total: 00:00:01)
+
+
+===============================================================================
+===== CASE e_moderate_bp (logs/e_moderate_bp.log)
+===============================================================================
+xrun(64): 21.09-s013: (c) Copyright 1995-2022 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	21.09-s013: Started on Dec 16, 2026 at 13:36:51 UTC
+xrun
+	-64bit
+	-sv
+	-top tb_hidden
+	-define P_IN_H=4
+	-define P_IN_W=4
+	-define P_IN_C=2
+	-define P_OUT_C=2
+	-define P_K_H=3
+	-define P_K_W=3
+	-define P_STRIDE=1
+	-define P_PAD=1
+	-f files.f
+		../../conv_accel.v
+		../../tb_hidden.sv
+	+bp
+	-l run.log
+
+   User defined plus("+") options:
+	+bp
+
+file: ../../conv_accel.v
+	module worklib.conv_accel:v
+		errors: 0, warnings: 0
+file: ../../tb_hidden.sv
+	module worklib.tb_hidden:sv
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_hidden
+xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.conv_accel:v <0x599761f9>
+			streams:  22, words: 12771
+		worklib.tb_hidden:sv <0x0fc2edcb>
+			streams:   8, words: 29877
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 2       2
+		Registers:              51      51
+		Scalar wires:            9       -
+		Vectored wires:          3       -
+		Always blocks:           3       3
+		Initial blocks:          2       2
+		Cont. assignments:       1       4
+		Pseudo assignments:      1       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_hidden:sv
+Loading snapshot worklib.tb_hidden:sv .................... Done
+xmsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+xcelium> source /opt/eda/Cadence/XCELIUM2109/tools/xcelium/files/xmsimrc
+xcelium> run
+[CASE] IN_H=4 IN_W=4 IN_C=2 OUT_C=2 K_H=3 K_W=3 STRIDE=1 PAD=1 P_OC=1 OUT_H=4 OUT_W=4 NUM_X=32 NUM_W=36 NUM_OUT=32 SEED_X=3 SEED_W=7 BP=1
+[BEAT] idx=0 val=6824 hex=00001aa8
+[BEAT] idx=1 val=16568 hex=000040b8
+[STALL] idx=2 val=24447
+[BEAT] idx=2 val=24447 hex=00005f7f
+[STALL] idx=3 val=-28932
+[BEAT] idx=3 val=-28932 hex=ffff8efc
+[STALL] idx=4 val=-31391
+[BEAT] idx=4 val=-31391 hex=ffff8561
+[STALL] idx=5 val=-382
+[BEAT] idx=5 val=-382 hex=fffffe82
+[STALL] idx=6 val=-11197
+[BEAT] idx=6 val=-11197 hex=ffffd443
+[STALL] idx=7 val=39111
+[BEAT] idx=7 val=39111 hex=000098c7
+[STALL] idx=8 val=10681
+[BEAT] idx=8 val=10681 hex=000029b9
+[STALL] idx=9 val=6576
+[BEAT] idx=9 val=6576 hex=000019b0
+[STALL] idx=10 val=-11915
+[BEAT] idx=10 val=-11915 hex=ffffd175
+[STALL] idx=11 val=-23430
+[BEAT] idx=11 val=-23430 hex=ffffa47a
+[STALL] idx=12 val=-25907
+[BEAT] idx=12 val=-25907 hex=ffff9acd
+[STALL] idx=13 val=26159
+[BEAT] idx=13 val=26159 hex=0000662f
+[STALL] idx=14 val=340
+[BEAT] idx=14 val=340 hex=00000154
+[STALL] idx=15 val=1108
+[BEAT] idx=15 val=1108 hex=00000454
+[STALL] idx=16 val=7907
+[BEAT] idx=16 val=7907 hex=00001ee3
+[STALL] idx=17 val=-10046
+[BEAT] idx=17 val=-10046 hex=ffffd8c2
+[STALL] idx=18 val=-1117
+[BEAT] idx=18 val=-1117 hex=fffffba3
+[STALL] idx=19 val=-12822
+[BEAT] idx=19 val=-12822 hex=ffffcdea
+[STALL] idx=20 val=-22388
+[BEAT] idx=20 val=-22388 hex=ffffa88c
+[STALL] idx=21 val=29488
+[BEAT] idx=21 val=29488 hex=00007330
+[STALL] idx=22 val=10818
+[BEAT] idx=22 val=10818 hex=00002a42
+[STALL] idx=23 val=1754
+[BEAT] idx=23 val=1754 hex=000006da
+[STALL] idx=24 val=-2651
+[BEAT] idx=24 val=-2651 hex=fffff5a5
+[STALL] idx=25 val=-6351
+[BEAT] idx=25 val=-6351 hex=ffffe731
+[STALL] idx=26 val=-11202
+[BEAT] idx=26 val=-11202 hex=ffffd43e
+[STALL] idx=27 val=-6686
+[BEAT] idx=27 val=-6686 hex=ffffe5e2
+[STALL] idx=28 val=-14682
+[BEAT] idx=28 val=-14682 hex=ffffc6a6
+[STALL] idx=29 val=11221
+[BEAT] idx=29 val=11221 hex=00002bd5
+[STALL] idx=30 val=12592
+[BEAT] idx=30 val=12592 hex=00003130
+[STALL] idx=31 val=-15804
+[BEAT] idx=31 val=-15804 hex=ffffc244
+[SUMMARY] received=32 expected=32 stalls=30 cycles=638 errors=0
+[RESULT] PASS
+Simulation complete via $finish(1) at time 7116 NS + 0
+/home/s2400012891/vfy_hidden22/tb_hidden.sv:268         $finish;
+xcelium> exit
+TOOL:	xrun(64)	21.09-s013: Exiting on Dec 16, 2026 at 13:36:52 UTC  (total: 00:00:01)
+
+

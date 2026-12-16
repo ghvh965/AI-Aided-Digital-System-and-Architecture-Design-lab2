@@ -1,0 +1,45 @@
+Command: vcs -full64 -sverilog -top conv_accel_tb -f run/conv.f -Mdir=build/vcs/csrc \
+-o build/vcs/simv -l build/vcs/compile.log
+                         Chronologic VCS (TM)
+      Version Q-2020.03-SP2-7_Full64 -- Wed Dec 16 13:33:35 2026
+               Copyright (c) 1991-2020 by Synopsys Inc.
+                         ALL RIGHTS RESERVED
+
+This program is proprietary and confidential information of Synopsys Inc.
+and may be used and disclosed only as authorized in a license agreement
+controlling such use and disclosure.
+
+Parsing design file 'src/conv_accel.v'
+Parsing design file 'src/conv_accel_tb.sv'
+Top Level Modules:
+       conv_accel_tb
+TimeScale is 1 ns / 1 ps
+
+Warning-[SIOB] Select index out of bounds
+src/conv_accel_tb.sv, 345
+"image[((((IN_H * IN_W) - 1) * IN_C) + 1)]"
+  The select index is out of declared bounds : [5:0].
+  In module instance : c01 
+  In module : conv_accel_case.
+
+Starting vcs inline pass...
+
+2 modules and 0 UDP read.
+recompiling module conv_accel_case
+recompiling module conv_accel_tb
+Both modules done.
+make[1]: Entering directory '/home/s2400012891/vfy_vcs22/build/vcs/csrc'
+rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
+if [ -x /home/s2400012891/vfy_vcs22/build/vcs/simv ]; then chmod a-x /home/s2400012891/vfy_vcs22/build/vcs/simv; \
+fi
+g++  -o /home/s2400012891/vfy_vcs22/build/vcs/simv      -rdynamic  -Wl,-rpath='$ORIGIN'/simv.daidir \
+-Wl,-rpath=./simv.daidir -Wl,-rpath=/opt/eda/Synopsys/vcs/Q-2020.03-SP2-7/linux64/lib \
+-L/opt/eda/Synopsys/vcs/Q-2020.03-SP2-7/linux64/lib  -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 \
+objs/amcQw_d.o   _96486_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o \
+rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o          -lvirsim -lerrorinf -lsnpsmalloc \
+-lvfs    -lvcsnew -lsimprofile -luclinative /opt/eda/Synopsys/vcs/Q-2020.03-SP2-7/linux64/lib/vcs_tls.o \
+-Wl,-whole-archive  -lvcsucli    -Wl,-no-whole-archive          /opt/eda/Synopsys/vcs/Q-2020.03-SP2-7/linux64/lib/vcs_save_restore_new.o \
+-ldl  -lc -lm -lpthread -ldl 
+/home/s2400012891/vfy_vcs22/build/vcs/simv up to date
+make[1]: Leaving directory '/home/s2400012891/vfy_vcs22/build/vcs/csrc'
+CPU time: 1.191 seconds to compile + .969 seconds to elab + .167 seconds to link

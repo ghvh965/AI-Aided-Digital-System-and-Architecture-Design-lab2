@@ -1,0 +1,12 @@
+[PASS] parsort.s cycles=17093 instructions=11107 CPI=1.538939
+[PASS] power_JL.s cycles=8642 instructions=2496 CPI=3.462340
+[PASS] queue_mod.s cycles=67 instructions=13 CPI=5.153846
+[PASS] saxpy.s cycles=452 instructions=186 CPI=2.430108
+[PASS] simplew.s cycles=816 instructions=280 CPI=2.914286
+[PASS] sort.s cycles=3038 instructions=1350 CPI=2.250370
+[PASS] strcmpw.s cycles=556 instructions=211 CPI=2.635071
+[PASS] strcpyw.s cycles=8256 instructions=2725 CPI=3.029725
+[PASS] strlenw.s cycles=475 instructions=105 CPI=4.523810
+ALL TEST CASES PASSED (56/56)
+Mean CPI (56 equally weighted cases): 3.160133088
+Summary: /home/s2400012891/v3_zip21/build/sim/xrun/v3zip_20261216T134428Z_34a7862a/summary.json

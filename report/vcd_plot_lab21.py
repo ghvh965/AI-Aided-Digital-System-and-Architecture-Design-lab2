@@ -30,6 +30,7 @@ Notes on the waveform model
 from __future__ import annotations
 
 import bisect
+import re
 import sys
 from pathlib import Path
 
@@ -57,6 +58,150 @@ GRID_COL = "#e2e8f0"
 ROW_BAND = "#f8fafc"
 NOTE_COL = "#1e293b"
 SUB_COL = "#475569"
+
+# --- typography and layout (figure inches / points) ------------------------
+# Print scale: the PNG is placed at 92% of the 182 mm A4 text column
+# (~167 mm = 6.59 in), so effective print size = fontsize * 6.59 / FIG_WIDTH.
+FIG_WIDTH = 16.0
+DPI = 150
+TEXT_LEFT_IN = 0.25
+TEXT_RIGHT_IN = 0.25
+FS_TITLE = 17.2        # ~7.1 pt effective in print (bold)
+FS_SUBTITLE = 13.8     # ~5.7 pt effective
+FS_NOTES = 13.0        # ~5.4 pt effective
+FS_YTICK = 15.8        # ~6.5 pt effective (signal names, monospace)
+FS_XTICK = 14.2        # ~5.9 pt effective
+FS_XLABEL = 14.2       # ~5.9 pt effective
+FS_BADGE = 11.5        # ~4.7 pt effective (bold digit inside a circle)
+FS_BUS = 15.0          # ~6.2 pt effective (clamped per row to fit its cells)
+ROW_IN = 0.415         # inches per waveform row
+
+
+class _Measurer:
+    """Measure rendered text widths in inches so lines can be wrapped/fitted."""
+
+    def __init__(self):
+        self._fig = plt.figure(figsize=(2.0, 1.0), dpi=100)
+        self._renderer = self._fig.canvas.get_renderer()
+        self._cache = {}
+
+    def width_in(self, s, fontsize, family="DejaVu Sans", weight="normal"):
+        if not s:
+            return 0.0
+        key = (s, round(fontsize, 3), family, weight)
+        val = self._cache.get(key)
+        if val is None:
+            t = self._fig.text(0.0, 0.0, s, fontsize=fontsize, family=family,
+                               fontweight=weight)
+            val = t.get_window_extent(self._renderer).width / 100.0
+            t.remove()
+            self._cache[key] = val
+        return val
+
+    def close(self):
+        plt.close(self._fig)
+
+
+def _wrap_balanced(text, fontsize, max_in, meas, family="DejaVu Sans",
+                   weight="normal", cont_indent="    "):
+    """Wrap text into the minimum number of lines <= max_in, then rebalance.
+
+    With cont_indent=None the text is a free paragraph (title/subtitle/xlabel);
+    with cont_indent="    " leading numbering/indent is preserved and wrapped
+    continuation lines are indented to line up with the note body.
+    """
+    if cont_indent is not None:
+        m = re.match(r"^(\s*\d+\.\s+|\s+)", text)
+        prefix = m.group(1) if m else ""
+        body = text[len(prefix):]
+    else:
+        prefix = ""
+        body = text
+    words = body.split()
+    if not words:
+        return [prefix.rstrip()]
+    width = lambda s: meas.width_in(s, fontsize, family, weight)
+    if width(prefix + " ".join(words)) <= max_in:
+        return [prefix + " ".join(words)]
+
+    def lines_at(limit):
+        indent = cont_indent or ""
+        lines = []
+        cur = prefix
+        started = False
+        for w in words:
+            if not started:
+                cur = prefix + w
+                started = True
+            elif cur == prefix or cur == indent:
+                cur = cur + w
+            else:
+                cand = cur + " " + w
+                if width(cand) <= limit:
+                    cur = cand
+                else:
+                    lines.append(cur)
+                    cur = indent + w
+        lines.append(cur)
+        return lines
+
+    k = len(lines_at(max_in))
+    lo, hi = 0.0, max_in
+    for _ in range(24):
+        mid = 0.5 * (lo + hi)
+        if len(lines_at(mid)) <= k:
+            hi = mid
+        else:
+            lo = mid
+    res = lines_at(hi)
+    if len(res) > k:
+        res = lines_at(max_in)
+    return res
+
+
+def _wrap_pipes(text, fontsize, max_in, meas, family="DejaVu Sans",
+                weight="normal"):
+    """Wrap at '  |  ' clause boundaries first; fall back to balanced words."""
+    sep = "  |  "
+    parts = text.split(sep)
+    lines = []
+    cur = None
+    for part in parts:
+        cand = part if cur is None else cur + sep + part
+        if meas.width_in(cand, fontsize, family, weight) <= max_in:
+            cur = cand
+        else:
+            if cur is not None:
+                lines.append(cur)
+            if meas.width_in(part, fontsize, family, weight) <= max_in:
+                cur = part
+            else:
+                sub = _wrap_balanced(part, fontsize, max_in, meas, family,
+                                     weight, cont_indent=None)
+                lines.extend(sub[:-1])
+                cur = sub[-1]
+    if cur is not None:
+        lines.append(cur)
+    return lines
+
+
+def _fit_bus_font(segs, fmt, unit_in, target):
+    """Largest fontsize <= target for which every cell label fits its segment."""
+    max_fit = target
+    for ta, tb, v in segs:
+        res = fmt(v)
+        label, is_x = res[0], res[1]
+        if is_x or not label or label == "x":
+            continue
+        w_in = (tb - ta) / CLOCK_PERIOD * unit_in
+        avail = w_in - 0.03
+        if avail <= 0:
+            max_fit = 0.0
+            break
+        fit = avail * 72.0 / (len(label) * 0.602)
+        if fit < max_fit:
+            max_fit = fit
+    return max(target * 0.0, min(target, max_fit * 0.995))
 
 
 # ---------------------------------------------------------------------------
@@ -243,23 +388,23 @@ def _draw_bit(ax, segs, cy, period):
         else:
             y = cy
         if prev_y is not None and y != prev_y:
-            ax.plot([xa, xa], [prev_y, y], color="#475569", lw=1.2, zorder=3,
+            ax.plot([xa, xa], [prev_y, y], color="#475569", lw=1.8, zorder=3,
                     solid_capstyle="butt")
         if key == "1":
-            ax.plot([xa, xb], [y, y], color=HI_COL, lw=2.3, zorder=3,
+            ax.plot([xa, xb], [y, y], color=HI_COL, lw=3.2, zorder=3,
                     solid_capstyle="butt")
         elif key == "0":
-            ax.plot([xa, xb], [y, y], color=LO_COL, lw=1.5, zorder=3,
+            ax.plot([xa, xb], [y, y], color=LO_COL, lw=2.1, zorder=3,
                     solid_capstyle="butt")
         else:
-            ax.plot([xa, xb], [y, y], color=X_COL, lw=1.4, ls=(0, (3, 2)),
+            ax.plot([xa, xb], [y, y], color=X_COL, lw=1.9, ls=(0, (3, 2)),
                     zorder=3)
         prev_y = y
         prev_key = key
 
 
-def _draw_bus(ax, segs, cy, period, fmt, unit_in):
-    y_top, y_bot = cy - 0.21, cy + 0.21
+def _draw_bus(ax, segs, cy, period, fmt, unit_in, fsize=FS_BUS, weight="normal"):
+    y_top, y_bot = cy - 0.22, cy + 0.22
     prev_kind = None          # None | "x" | "known"
     prev_key = None
     first_known = None        # (x, is_known)
@@ -276,19 +421,19 @@ def _draw_bus(ax, segs, cy, period, fmt, unit_in):
         last_known = (xb, not is_x)
         if is_x:
             if prev_kind == "known":
-                ax.plot([xa, xa], [y_top, cy], color=X_COL, lw=1.1, zorder=3)
-                ax.plot([xa, xa], [y_bot, cy], color=X_COL, lw=1.1, zorder=3)
-            ax.plot([xa, xb], [cy, cy], color=X_COL, lw=1.4, ls=(0, (3, 2)),
+                ax.plot([xa, xa], [y_top, cy], color=X_COL, lw=1.6, zorder=3)
+                ax.plot([xa, xa], [y_bot, cy], color=X_COL, lw=1.6, zorder=3)
+            ax.plot([xa, xb], [cy, cy], color=X_COL, lw=1.9, ls=(0, (3, 2)),
                     zorder=3)
             prev_kind = "x"
             prev_key = "x"
         else:
             if prev_kind == "x":
-                ax.plot([xa, xa], [cy, y_top], color=BUS_COL, lw=1.2, zorder=3)
-                ax.plot([xa, xa], [cy, y_bot], color=BUS_COL, lw=1.2, zorder=3)
-            ax.plot([xa, xb], [y_top, y_top], color=BUS_COL, lw=1.3, zorder=3,
+                ax.plot([xa, xa], [cy, y_top], color=BUS_COL, lw=1.7, zorder=3)
+                ax.plot([xa, xa], [cy, y_bot], color=BUS_COL, lw=1.7, zorder=3)
+            ax.plot([xa, xb], [y_top, y_top], color=BUS_COL, lw=1.9, zorder=3,
                     solid_capstyle="butt")
-            ax.plot([xa, xb], [y_bot, y_bot], color=BUS_COL, lw=1.3, zorder=3,
+            ax.plot([xa, xb], [y_bot, y_bot], color=BUS_COL, lw=1.9, zorder=3,
                     solid_capstyle="butt")
             prev_kind = "known"
             prev_key = key
@@ -296,24 +441,23 @@ def _draw_bus(ax, segs, cy, period, fmt, unit_in):
     # close the bus outline at the window edges
     if first_known and first_known[1]:
         ax.plot([first_known[0], first_known[0]], [y_top, y_bot],
-                color=BUS_COL, lw=1.3, zorder=3)
+                color=BUS_COL, lw=1.9, zorder=3)
     if last_known and last_known[1]:
         ax.plot([last_known[0], last_known[0]], [y_top, y_bot],
-                color=BUS_COL, lw=1.3, zorder=3)
+                color=BUS_COL, lw=1.9, zorder=3)
     # hex / text labels where they fit inside the stable segment
-    fsize = 7.0
     for xa, xb, label, color in label_jobs:
-        if not label or label == "x":
+        if not label or label == "x" or fsize <= 0:
             continue
-        need_in = len(label) * 0.0583 * (fsize / 7.0) + 0.06
-        if (xb - xa) * unit_in >= need_in:
+        need_in = len(label) * 0.602 * (fsize / 72.0) + 0.03
+        if (xb - xa) * unit_in + 1e-9 >= need_in:
             ax.text((xa + xb) / 2.0, cy, label, ha="center", va="center",
                     fontsize=fsize, family="DejaVu Sans Mono", color=color,
-                    zorder=5)
+                    fontweight=weight, zorder=5)
 
 
 def render_waveform(vcd, rows, start, end, out_png, title, subtitle, notes,
-                    spans=None, badges=None, fig_width=16.0, dpi=150):
+                    spans=None, badges=None, fig_width=FIG_WIDTH, dpi=DPI):
     """Render one timing diagram.
 
     rows   : list of dicts {name, label, kind ('bit'|'bus'), fmt?}
@@ -328,16 +472,46 @@ def render_waveform(vcd, rows, start, end, out_png, title, subtitle, notes,
     t0 = start * period + period / 2.0          # rising edge of cycle `start`
     t1 = (end + 1) * period + period / 2.0      # rising edge after cycle `end`
 
-    # geometry (inches)
-    left_in = 2.95
-    right_in = 0.18
-    top_in = 0.98
-    note_line_in = 0.165
-    bottom_in = 0.70 + note_line_in * max(1, len(notes))
-    ax_h_in = 0.40 * nrows + 0.32
-    fig_h = ax_h_in + top_in + bottom_in
+    fig_width = float(fig_width)
+    dpi = int(dpi)
+    meas = _Measurer()
+    text_max_in = fig_width - TEXT_LEFT_IN - TEXT_RIGHT_IN
+
+    # --- wrap all long text blocks using measured widths -------------------
+    title_lines = _wrap_balanced(title, FS_TITLE, text_max_in, meas,
+                                 weight="bold", cont_indent=None)
+    subtitle_lines = _wrap_pipes(subtitle, FS_SUBTITLE, text_max_in, meas)
+    xlabel_text = ("Cycle number  (tick c = rising clock edge of cycle c; "
+                   "1 cycle = 50 VCD units = 5 ns; VCD timescale 100 ps; "
+                   "signals sampled per cycle from scope testbench.pipeline_0)")
+    note_lines = []
+    for n in notes:
+        note_lines.extend(_wrap_balanced(n, FS_NOTES, text_max_in, meas,
+                                         cont_indent="    "))
+
+    # --- geometry (inches) -------------------------------------------------
+    max_lab = max(len(r["label"]) for r in rows)
+    left_in = max_lab * 0.602 * FS_YTICK / 72.0 + 0.26
+    right_in = 0.22
     ax_w_in = fig_width - left_in - right_in
     unit_in = ax_w_in / float(end + 1 - start)      # inches per cycle
+    ax_h_in = ROW_IN * nrows + 0.36
+
+    ax_center_in = left_in + ax_w_in / 2.0
+    xlabel_max_in = 2.0 * min(ax_center_in, fig_width - ax_center_in) - 0.20
+    xlabel_lines = _wrap_balanced(xlabel_text, FS_XLABEL, xlabel_max_in, meas,
+                                  cont_indent=None)
+
+    title_h = len(title_lines) * FS_TITLE * 1.12 / 72.0
+    sub_h = len(subtitle_lines) * FS_SUBTITLE * 1.18 / 72.0
+    top_in = 0.12 + title_h + 0.07 + sub_h + 0.13
+
+    tick_region_in = (8.0 + FS_XTICK * 1.08 + 6.0) / 72.0
+    xlabel_h = len(xlabel_lines) * FS_XLABEL * 1.18 / 72.0
+    notes_h = len(note_lines) * FS_NOTES * 1.40 / 72.0
+    bottom_in = tick_region_in + xlabel_h + 0.13 + notes_h + 0.10
+
+    fig_h = ax_h_in + top_in + bottom_in
 
     fig = plt.figure(figsize=(fig_width, fig_h), dpi=dpi)
     fig.patch.set_facecolor("white")
@@ -360,7 +534,7 @@ def render_waveform(vcd, rows, start, end, out_png, title, subtitle, notes,
 
     # vertical cycle grid + cycle ticks
     for c in range(start, end + 2):
-        ax.axvline(c, color=GRID_COL, lw=0.7, zorder=1)
+        ax.axvline(c, color=GRID_COL, lw=0.9, zorder=1)
 
     # signals
     ytick_pos = []
@@ -371,53 +545,66 @@ def render_waveform(vcd, rows, start, end, out_png, title, subtitle, notes,
         ytick_lab.append(row["label"])
         segs = vcd.segments(row["name"], t0, t1)
         if row["kind"] == "bus":
-            _draw_bus(ax, segs, cy, period, row.get("fmt", fmt_hex), unit_in)
+            fmt = row.get("fmt", fmt_hex)
+            fsize = _fit_bus_font(segs, fmt, unit_in, FS_BUS)
+            weight = "bold" if fsize < 0.80 * FS_BUS else "normal"
+            _draw_bus(ax, segs, cy, period, fmt, unit_in, fsize, weight)
         else:
             _draw_bit(ax, segs, cy, period)
 
     # numbered event badges
     for num, x, y, col in (badges or []):
-        ax.text(x, y, str(num), ha="center", va="center", fontsize=7.6,
+        ax.text(x, y, str(num), ha="center", va="center", fontsize=FS_BADGE,
                 fontweight="bold", color="white", zorder=8,
-                bbox=dict(boxstyle="circle,pad=0.27", fc=col, ec="white",
-                          lw=0.8))
+                bbox=dict(boxstyle="circle,pad=0.08", fc=col, ec="white",
+                          lw=1.2))
 
     # axes cosmetics
     ax.set_xlim(start, end + 1)
     ax.set_ylim(nrows + 0.18, 0.05)          # inverted: row 0 at the top
     ax.set_yticks(ytick_pos)
-    ax.set_yticklabels(ytick_lab, fontsize=8.4, family="DejaVu Sans Mono",
+    ax.set_yticklabels(ytick_lab, fontsize=FS_YTICK, family="DejaVu Sans Mono",
                        color="#0f172a")
     ax.tick_params(axis="y", length=0, pad=8)
     ax.set_xticks([c for c in range(start, end + 2)])
     ax.set_xticklabels([str(c) for c in range(start, end + 2)],
-                       fontsize=6.6, color="#334155")
-    ax.tick_params(axis="x", length=2.5, pad=2, colors="#94a3b8")
-    ax.set_xlabel("Cycle number  (tick c = rising clock edge of cycle c; 1 cycle = 50 VCD units = 5 ns; "
-                  "VCD timescale 100 ps; signals sampled per cycle from scope testbench.pipeline_0)",
-                  fontsize=8.8, color="#334155", labelpad=5)
+                       fontsize=FS_XTICK, color="#334155")
+    ax.tick_params(axis="x", length=3.2, pad=3.5, colors="#94a3b8")
     for side in ("top", "right", "left"):
         ax.spines[side].set_visible(False)
     ax.spines["bottom"].set_color("#94a3b8")
-    ax.spines["bottom"].set_linewidth(0.8)
+    ax.spines["bottom"].set_linewidth(1.0)
 
-    # title / subtitle / notes
-    fig.text(left_in / fig_width, 1.0 - 0.20 / fig_h, title, fontsize=12.6,
-             fontweight="bold", color="#0f172a", va="top", ha="left")
-    fig.text(left_in / fig_width, 1.0 - 0.54 / fig_h, subtitle, fontsize=8.6,
-             color=SUB_COL, va="top", ha="left")
-    if notes:
-        fig.text(left_in / fig_width, 0.10 / fig_h, "\n".join(notes),
-                 fontsize=8.1, color=NOTE_COL, va="bottom", ha="left",
-                 linespacing=1.52, family="DejaVu Sans")
+    # title / subtitle / x-axis label / notes (figure coordinates)
+    fig.text(TEXT_LEFT_IN / fig_width, 1.0 - 0.12 / fig_h,
+             "\n".join(title_lines), fontsize=FS_TITLE, fontweight="bold",
+             color="#0f172a", va="top", ha="left", linespacing=1.12)
+    fig.text(TEXT_LEFT_IN / fig_width,
+             1.0 - (0.12 + title_h + 0.07) / fig_h,
+             "\n".join(subtitle_lines), fontsize=FS_SUBTITLE, color=SUB_COL,
+             va="top", ha="left", linespacing=1.18)
+    fig.text(ax_center_in / fig_width, (0.10 + notes_h + 0.13) / fig_h,
+             "\n".join(xlabel_lines), fontsize=FS_XLABEL, color="#334155",
+             va="bottom", ha="center", linespacing=1.18)
+    if note_lines:
+        fig.text(TEXT_LEFT_IN / fig_width, 0.10 / fig_h,
+                 "\n".join(note_lines), fontsize=FS_NOTES, color=NOTE_COL,
+                 va="bottom", ha="left", linespacing=1.40,
+                 family="DejaVu Sans")
 
+    meas.close()
     out_png = Path(out_png)
     out_png.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(str(out_png), dpi=dpi, facecolor="white")
     plt.close(fig)
     size = out_png.stat().st_size
     print("wrote %s (%d bytes, %d x %d px)" %
-          (out_png, size, int(fig_width * dpi), int(fig_h * dpi)))
+          (out_png, size, int(round(fig_width * dpi)), int(round(fig_h * dpi))))
+    print("  layout: fig %.2f x %.2f in, left %.2f in, ax %.2f x %.2f in, "
+          "row %.3f in; title %d sub %d xlabel %d note lines %d"
+          % (fig_width, fig_h, left_in, ax_w_in, ax_h_in, ROW_IN,
+             len(title_lines), len(subtitle_lines), len(xlabel_lines),
+             len(note_lines)))
     return out_png
 
 
@@ -473,9 +660,9 @@ def make_branch_figure():
     # 4 if_id_valid, 5 id_ex_valid, ...
     ry = lambda i: 0.65 + i
     badges = [
-        ("1", 23.5, ry(2) - 0.43, BADGE_COL),   # redirect=1 pulse
+        ("1", 23.5, ry(2) - 0.45, BADGE_COL),   # redirect=1 pulse
         ("2", 24.5, ry(4) + 0.50, BADGE_COL),   # IF/ID + ID/EX bubbles
-        ("3", 24.5, ry(1) - 0.43, "#1d4ed8"),   # target fetch PC=0x4
+        ("3", 24.5, ry(1) - 0.47, "#1d4ed8"),   # target fetch PC=0x4
     ]
 
     title = ("lab2_1 pipeline waveform: taken-branch redirect, IF/ID + ID/EX flush "
@@ -554,12 +741,12 @@ def make_mem_figure():
     # 11 if_id_v, 12 id_ex_v, 13 ex_mem_v, 14 mem_wb_v, 15 wr_en, 16 wr_data
     ry = lambda i: 0.65 + i
     badges = [
-        ("1", 50.5, ry(2) - 0.43, BADGE_COL),      # BUS_STORE
-        ("2", 51.5, ry(3) - 0.43, "#1d4ed8"),      # BUS_LOAD
-        ("3", 52.2, ry(6) - 0.43, "#1d4ed8"),      # response = tag 2
-        ("4", 54.0, ry(9) - 0.43, "#b91c1c"),      # mem_stall_w high
-        ("5", 56.2, ry(7) - 0.43, "#047857"),      # tag 2 / data 0xa return
-        ("6", 56.5, ry(16) - 0.43, BADGE_COL),     # load commits
+        ("1", 50.5, ry(2) - 0.47, BADGE_COL),      # BUS_STORE
+        ("2", 51.5, ry(3) - 0.47, "#1d4ed8"),      # BUS_LOAD
+        ("3", 52.2, ry(6) - 0.47, "#1d4ed8"),      # response = tag 2
+        ("4", 54.0, ry(9) - 0.45, "#b91c1c"),      # mem_stall_w high
+        ("5", 56.2, ry(7) - 0.47, "#047857"),      # tag 2 / data 0xa return
+        ("6", 56.5, ry(16) - 0.47, BADGE_COL),     # load commits
     ]
 
     title = ("lab2_1 pipeline waveform: data-memory store/load handshake, mem_stall_w "
@@ -571,7 +758,7 @@ def make_mem_figure():
         "1.  Cycle 50: dmem_command = BUS_STORE: store 0xa to 0x1008; mem_stall_w = 1 for this cycle until the memory accepts it (mem2proc_response = 1 in cycle 51).",
         "2.  Cycle 51: dmem_command = BUS_LOAD: load from 0x1008; the load-use hazard already inserted an ID/EX bubble (load_use_stall = 1 in cycle 50, id_ex_valid_inst = 0 in cycles 51-55).",
         "3.  Cycle 52: mem2proc_response = 0x2: load accepted with tag 2 (mem_stage_0.state = S_WAIT, tag = 2); response then returns to 0 while the memory counts latency.",
-        "4.  Cycles 52-55: mem_stall_w = 1 freezes the pipeline: if_stage_pc holds 0x18, IF/ID and EX/MEM hold (ex_mem_valid_inst = 1), and MEM/WB is forced to a bubble (mem_wb_valid_inst = 0).",
+        "4.  Cycles 51-55: mem_stall_w = 1 (load stall: request cycle 51 + wait cycles 52-55) freezes the pipeline: if_stage_pc holds 0x18, IF/ID and EX/MEM hold (ex_mem_valid_inst = 1); during cycles 52-55 MEM/WB is forced to a bubble (mem_wb_valid_inst = 0).",
         "5.  Cycle 56: mem2proc_tag = 0x2 returns mem2proc_data = 0xa: mem_stall_w = 0, the load enters MEM/WB and commits (pipeline_commit_wr_en = 1, pipeline_commit_wr_data = 0xa); the next store begins in cycle 57.",
         "6.  proc2mem_* is the shared I/D bus: mem2proc response/tag events not aligned with dmem_command (e.g. tag 1 / data 0x555 at cycle 50) are background I-cache line fills; only the dmem_command-aligned events belong to this load/store.",
     ]

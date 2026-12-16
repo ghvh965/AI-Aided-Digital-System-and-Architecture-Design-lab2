@@ -127,7 +127,7 @@ the posedge reflects the request sampled at that cycle's negedge.
   load's data cannot be returned before it reaches EX/MEM and be lost). This holds
   for the fixed lab memory model (`NUM_MEM_TAGS = 15`, fixed 4-cycle latency).
 - **Verify**: full 56/56 pass with unchanged testbench, `mem.v`, `sys_defs.vh`
-  and golden traces (writeback and final memory match). No synthesis was run.
+  and golden traces (writeback and final memory match). Synthesis (Genus, 30 ns, GPDK045): Cell Area 150,775.779 um^2, 34,406 cells, worst slack +18.039 ns (MET), eligible=true (results/lab2_1/dse_pipe-earlyld/).
 
 ## Reproduction
 

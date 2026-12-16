@@ -1,0 +1,3830 @@
+{
+  "created_utc": "20261216T133039Z",
+  "root": "/home/s2400012891/vfy_diff2",
+  "variants": [
+    "base",
+    "earlyld",
+    "bid",
+    "nohaz",
+    "alusub",
+    "combo",
+    "mul16",
+    "mul32",
+    "mul4",
+    "mul2"
+  ],
+  "baseline": "base",
+  "variants_compared": [
+    "earlyld",
+    "bid",
+    "nohaz",
+    "alusub",
+    "combo",
+    "mul16",
+    "mul32",
+    "mul4",
+    "mul2"
+  ],
+  "max_cycles": 200000,
+  "programs": [
+    {
+      "name": "g01-mixed",
+      "mem": "/home/s2400012891/vfy_diff2/progs/g01-mixed.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 689,
+          "cycles_variant": 694,
+          "cycle_delta": 5
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 689,
+          "cycles_variant": 663,
+          "cycle_delta": -26
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 689,
+          "cycles_variant": 689,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 689,
+          "cycles_variant": 689,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 689,
+          "cycles_variant": 668,
+          "cycle_delta": -21
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 689,
+          "cycles_variant": 696,
+          "cycle_delta": 7
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 689,
+          "cycles_variant": 692,
+          "cycle_delta": 3
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 689,
+          "cycles_variant": 847,
+          "cycle_delta": 158
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 689,
+          "cycles_variant": 1055,
+          "cycle_delta": 366
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 694,
+          "instructions": 216,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 663,
+          "instructions": 216,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 689,
+          "instructions": 216,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 689,
+          "instructions": 216,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 668,
+          "instructions": 216,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 696,
+          "instructions": 216,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 692,
+          "instructions": 216,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 847,
+          "instructions": 216,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1055,
+          "instructions": 216,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 689,
+        "instructions": 216,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.569
+    },
+    {
+      "name": "g02-mixed",
+      "mem": "/home/s2400012891/vfy_diff2/progs/g02-mixed.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 862,
+          "cycles_variant": 860,
+          "cycle_delta": -2
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 862,
+          "cycles_variant": 828,
+          "cycle_delta": -34
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 862,
+          "cycles_variant": 862,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 862,
+          "cycles_variant": 862,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 862,
+          "cycles_variant": 827,
+          "cycle_delta": -35
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 862,
+          "cycles_variant": 886,
+          "cycle_delta": 24
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 862,
+          "cycles_variant": 870,
+          "cycle_delta": 8
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 862,
+          "cycles_variant": 1139,
+          "cycle_delta": 277
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 862,
+          "cycles_variant": 1491,
+          "cycle_delta": 629
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 860,
+          "instructions": 252,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 828,
+          "instructions": 252,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 862,
+          "instructions": 252,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 862,
+          "instructions": 252,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 827,
+          "instructions": 252,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 886,
+          "instructions": 252,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 870,
+          "instructions": 252,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 1139,
+          "instructions": 252,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1491,
+          "instructions": 252,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 862,
+        "instructions": 252,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.569
+    },
+    {
+      "name": "g03-mixed",
+      "mem": "/home/s2400012891/vfy_diff2/progs/g03-mixed.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 609,
+          "cycles_variant": 607,
+          "cycle_delta": -2
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 609,
+          "cycles_variant": 599,
+          "cycle_delta": -10
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 609,
+          "cycles_variant": 609,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 609,
+          "cycles_variant": 609,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 609,
+          "cycles_variant": 597,
+          "cycle_delta": -12
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 609,
+          "cycles_variant": 630,
+          "cycle_delta": 21
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 609,
+          "cycles_variant": 624,
+          "cycle_delta": 15
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 609,
+          "cycles_variant": 777,
+          "cycle_delta": 168
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 609,
+          "cycles_variant": 1001,
+          "cycle_delta": 392
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 607,
+          "instructions": 162,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 599,
+          "instructions": 162,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 609,
+          "instructions": 162,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 609,
+          "instructions": 162,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 597,
+          "instructions": 162,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 630,
+          "instructions": 162,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 624,
+          "instructions": 162,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 777,
+          "instructions": 162,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1001,
+          "instructions": 162,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 609,
+        "instructions": 162,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.569
+    },
+    {
+      "name": "g04-mixed",
+      "mem": "/home/s2400012891/vfy_diff2/progs/g04-mixed.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 861,
+          "cycles_variant": 862,
+          "cycle_delta": 1
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 861,
+          "cycles_variant": 832,
+          "cycle_delta": -29
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 861,
+          "cycles_variant": 861,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 861,
+          "cycles_variant": 861,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 861,
+          "cycles_variant": 833,
+          "cycle_delta": -28
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 861,
+          "cycles_variant": 868,
+          "cycle_delta": 7
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 861,
+          "cycles_variant": 863,
+          "cycle_delta": 2
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 861,
+          "cycles_variant": 1075,
+          "cycle_delta": 214
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 861,
+          "cycles_variant": 1363,
+          "cycle_delta": 502
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 862,
+          "instructions": 251,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 832,
+          "instructions": 251,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 861,
+          "instructions": 251,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 861,
+          "instructions": 251,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 833,
+          "instructions": 251,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 868,
+          "instructions": 251,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 863,
+          "instructions": 251,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 1075,
+          "instructions": 251,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1363,
+          "instructions": 251,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 861,
+        "instructions": 251,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.569
+    },
+    {
+      "name": "g05-mixed",
+      "mem": "/home/s2400012891/vfy_diff2/progs/g05-mixed.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 949,
+          "cycles_variant": 946,
+          "cycle_delta": -3
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 949,
+          "cycles_variant": 920,
+          "cycle_delta": -29
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 949,
+          "cycles_variant": 949,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 949,
+          "cycles_variant": 949,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 949,
+          "cycles_variant": 917,
+          "cycle_delta": -32
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 949,
+          "cycles_variant": 959,
+          "cycle_delta": 10
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 949,
+          "cycles_variant": 954,
+          "cycle_delta": 5
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 949,
+          "cycles_variant": 1155,
+          "cycle_delta": 206
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 949,
+          "cycles_variant": 1427,
+          "cycle_delta": 478
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 946,
+          "instructions": 283,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 920,
+          "instructions": 283,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 949,
+          "instructions": 283,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 949,
+          "instructions": 283,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 917,
+          "instructions": 283,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 959,
+          "instructions": 283,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 954,
+          "instructions": 283,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 1155,
+          "instructions": 283,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1427,
+          "instructions": 283,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 949,
+        "instructions": 283,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.569
+    },
+    {
+      "name": "g06-mixed",
+      "mem": "/home/s2400012891/vfy_diff2/progs/g06-mixed.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 910,
+          "cycles_variant": 898,
+          "cycle_delta": -12
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 910,
+          "cycles_variant": 878,
+          "cycle_delta": -32
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 910,
+          "cycles_variant": 910,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 910,
+          "cycles_variant": 910,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 910,
+          "cycles_variant": 867,
+          "cycle_delta": -43
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 910,
+          "cycles_variant": 938,
+          "cycle_delta": 28
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 910,
+          "cycles_variant": 924,
+          "cycle_delta": 14
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 910,
+          "cycles_variant": 1177,
+          "cycle_delta": 267
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 910,
+          "cycles_variant": 1513,
+          "cycle_delta": 603
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 898,
+          "instructions": 258,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 878,
+          "instructions": 258,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 910,
+          "instructions": 258,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 910,
+          "instructions": 258,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 867,
+          "instructions": 258,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 938,
+          "instructions": 258,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 924,
+          "instructions": 258,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 1177,
+          "instructions": 258,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1513,
+          "instructions": 258,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 910,
+        "instructions": 258,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.569
+    },
+    {
+      "name": "g07-mixed",
+      "mem": "/home/s2400012891/vfy_diff2/progs/g07-mixed.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 771,
+          "cycles_variant": 764,
+          "cycle_delta": -7
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 771,
+          "cycles_variant": 750,
+          "cycle_delta": -21
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 771,
+          "cycles_variant": 771,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 771,
+          "cycles_variant": 771,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 771,
+          "cycles_variant": 744,
+          "cycle_delta": -27
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 771,
+          "cycles_variant": 781,
+          "cycle_delta": 10
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 771,
+          "cycles_variant": 779,
+          "cycle_delta": 8
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 771,
+          "cycles_variant": 1011,
+          "cycle_delta": 240
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 771,
+          "cycles_variant": 1331,
+          "cycle_delta": 560
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 764,
+          "instructions": 207,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 750,
+          "instructions": 207,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 771,
+          "instructions": 207,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 771,
+          "instructions": 207,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 744,
+          "instructions": 207,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 781,
+          "instructions": 207,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 779,
+          "instructions": 207,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 1011,
+          "instructions": 207,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1331,
+          "instructions": 207,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 771,
+        "instructions": 207,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.57
+    },
+    {
+      "name": "g08-mixed",
+      "mem": "/home/s2400012891/vfy_diff2/progs/g08-mixed.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 663,
+          "cycles_variant": 654,
+          "cycle_delta": -9
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 663,
+          "cycles_variant": 648,
+          "cycle_delta": -15
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 663,
+          "cycles_variant": 663,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 663,
+          "cycles_variant": 663,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 663,
+          "cycles_variant": 639,
+          "cycle_delta": -24
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 663,
+          "cycles_variant": 681,
+          "cycle_delta": 18
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 663,
+          "cycles_variant": 673,
+          "cycle_delta": 10
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 663,
+          "cycles_variant": 853,
+          "cycle_delta": 190
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 663,
+          "cycles_variant": 1093,
+          "cycle_delta": 430
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 654,
+          "instructions": 158,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 648,
+          "instructions": 158,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 663,
+          "instructions": 158,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 663,
+          "instructions": 158,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 639,
+          "instructions": 158,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 681,
+          "instructions": 158,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 673,
+          "instructions": 158,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 853,
+          "instructions": 158,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1093,
+          "instructions": 158,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 663,
+        "instructions": 158,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.573
+    },
+    {
+      "name": "g09-mixed",
+      "mem": "/home/s2400012891/vfy_diff2/progs/g09-mixed.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 700,
+          "cycles_variant": 696,
+          "cycle_delta": -4
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 700,
+          "cycles_variant": 679,
+          "cycle_delta": -21
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 700,
+          "cycles_variant": 700,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 700,
+          "cycles_variant": 700,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 700,
+          "cycles_variant": 675,
+          "cycle_delta": -25
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 700,
+          "cycles_variant": 710,
+          "cycle_delta": 10
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 700,
+          "cycles_variant": 705,
+          "cycle_delta": 5
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 700,
+          "cycles_variant": 826,
+          "cycle_delta": 126
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 700,
+          "cycles_variant": 986,
+          "cycle_delta": 286
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 696,
+          "instructions": 199,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 679,
+          "instructions": 199,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 700,
+          "instructions": 199,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 700,
+          "instructions": 199,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 675,
+          "instructions": 199,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 710,
+          "instructions": 199,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 705,
+          "instructions": 199,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 826,
+          "instructions": 199,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 986,
+          "instructions": 199,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 700,
+        "instructions": 199,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.57
+    },
+    {
+      "name": "g10-mixed",
+      "mem": "/home/s2400012891/vfy_diff2/progs/g10-mixed.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 889,
+          "cycles_variant": 880,
+          "cycle_delta": -9
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 889,
+          "cycles_variant": 862,
+          "cycle_delta": -27
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 889,
+          "cycles_variant": 889,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 889,
+          "cycles_variant": 889,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 889,
+          "cycles_variant": 853,
+          "cycle_delta": -36
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 889,
+          "cycles_variant": 904,
+          "cycle_delta": 15
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 889,
+          "cycles_variant": 894,
+          "cycle_delta": 5
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 889,
+          "cycles_variant": 1122,
+          "cycle_delta": 233
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 889,
+          "cycles_variant": 1426,
+          "cycle_delta": 537
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 880,
+          "instructions": 254,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 862,
+          "instructions": 254,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 889,
+          "instructions": 254,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 889,
+          "instructions": 254,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 853,
+          "instructions": 254,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 904,
+          "instructions": 254,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 894,
+          "instructions": 254,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 1122,
+          "instructions": 254,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1426,
+          "instructions": 254,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 889,
+        "instructions": 254,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.57
+    },
+    {
+      "name": "g11-mixed",
+      "mem": "/home/s2400012891/vfy_diff2/progs/g11-mixed.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 743,
+          "cycles_variant": 742,
+          "cycle_delta": -1
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 743,
+          "cycles_variant": 722,
+          "cycle_delta": -21
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 743,
+          "cycles_variant": 743,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 743,
+          "cycles_variant": 743,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 743,
+          "cycles_variant": 721,
+          "cycle_delta": -22
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 743,
+          "cycles_variant": 768,
+          "cycle_delta": 25
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 743,
+          "cycles_variant": 752,
+          "cycle_delta": 9
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 743,
+          "cycles_variant": 998,
+          "cycle_delta": 255
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 743,
+          "cycles_variant": 1318,
+          "cycle_delta": 575
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 742,
+          "instructions": 212,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 722,
+          "instructions": 212,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 743,
+          "instructions": 212,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 743,
+          "instructions": 212,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 721,
+          "instructions": 212,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 768,
+          "instructions": 212,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 752,
+          "instructions": 212,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 998,
+          "instructions": 212,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1318,
+          "instructions": 212,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 743,
+        "instructions": 212,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.57
+    },
+    {
+      "name": "g12-mixed",
+      "mem": "/home/s2400012891/vfy_diff2/progs/g12-mixed.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 833,
+          "cycles_variant": 832,
+          "cycle_delta": -1
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 833,
+          "cycles_variant": 803,
+          "cycle_delta": -30
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 833,
+          "cycles_variant": 833,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 833,
+          "cycles_variant": 833,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 833,
+          "cycles_variant": 802,
+          "cycle_delta": -31
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 833,
+          "cycles_variant": 838,
+          "cycle_delta": 5
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 833,
+          "cycles_variant": 836,
+          "cycle_delta": 3
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 833,
+          "cycles_variant": 953,
+          "cycle_delta": 120
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 833,
+          "cycles_variant": 1113,
+          "cycle_delta": 280
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 832,
+          "instructions": 256,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 803,
+          "instructions": 256,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 833,
+          "instructions": 256,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 833,
+          "instructions": 256,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 802,
+          "instructions": 256,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 838,
+          "instructions": 256,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 836,
+          "instructions": 256,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 953,
+          "instructions": 256,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1113,
+          "instructions": 256,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 833,
+        "instructions": 256,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.57
+    },
+    {
+      "name": "g13-mul",
+      "mem": "/home/s2400012891/vfy_diff2/progs/g13-mul.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 362,
+          "cycles_variant": 359,
+          "cycle_delta": -3
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 362,
+          "cycles_variant": 360,
+          "cycle_delta": -2
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 362,
+          "cycles_variant": 362,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 362,
+          "cycles_variant": 362,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 362,
+          "cycles_variant": 357,
+          "cycle_delta": -5
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 362,
+          "cycles_variant": 455,
+          "cycle_delta": 93
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 362,
+          "cycles_variant": 394,
+          "cycle_delta": 32
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 362,
+          "cycles_variant": 894,
+          "cycle_delta": 532
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 362,
+          "cycles_variant": 1502,
+          "cycle_delta": 1140
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 359,
+          "instructions": 94,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 360,
+          "instructions": 94,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 362,
+          "instructions": 94,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 362,
+          "instructions": 94,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 357,
+          "instructions": 94,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 455,
+          "instructions": 94,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 394,
+          "instructions": 94,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 894,
+          "instructions": 94,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1502,
+          "instructions": 94,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 362,
+        "instructions": 94,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.57
+    },
+    {
+      "name": "g14-mul",
+      "mem": "/home/s2400012891/vfy_diff2/progs/g14-mul.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 328,
+          "cycles_variant": 325,
+          "cycle_delta": -3
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 328,
+          "cycles_variant": 326,
+          "cycle_delta": -2
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 328,
+          "cycles_variant": 328,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 328,
+          "cycles_variant": 328,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 328,
+          "cycles_variant": 323,
+          "cycle_delta": -5
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 328,
+          "cycles_variant": 402,
+          "cycle_delta": 74
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 328,
+          "cycles_variant": 353,
+          "cycle_delta": 25
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 328,
+          "cycles_variant": 759,
+          "cycle_delta": 431
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 328,
+          "cycles_variant": 1255,
+          "cycle_delta": 927
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 325,
+          "instructions": 85,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 326,
+          "instructions": 85,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 328,
+          "instructions": 85,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 328,
+          "instructions": 85,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 323,
+          "instructions": 85,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 402,
+          "instructions": 85,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 353,
+          "instructions": 85,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 759,
+          "instructions": 85,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1255,
+          "instructions": 85,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 328,
+        "instructions": 85,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.57
+    },
+    {
+      "name": "g15-mul",
+      "mem": "/home/s2400012891/vfy_diff2/progs/g15-mul.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 368,
+          "cycles_variant": 365,
+          "cycle_delta": -3
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 368,
+          "cycles_variant": 364,
+          "cycle_delta": -4
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 368,
+          "cycles_variant": 368,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 368,
+          "cycles_variant": 368,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 368,
+          "cycles_variant": 361,
+          "cycle_delta": -7
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 368,
+          "cycles_variant": 468,
+          "cycle_delta": 100
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 368,
+          "cycles_variant": 409,
+          "cycle_delta": 41
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 368,
+          "cycles_variant": 930,
+          "cycle_delta": 562
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 368,
+          "cycles_variant": 1570,
+          "cycle_delta": 1202
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 365,
+          "instructions": 102,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 364,
+          "instructions": 102,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 368,
+          "instructions": 102,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 368,
+          "instructions": 102,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 361,
+          "instructions": 102,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 468,
+          "instructions": 102,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 409,
+          "instructions": 102,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 930,
+          "instructions": 102,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1570,
+          "instructions": 102,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 368,
+        "instructions": 102,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.57
+    },
+    {
+      "name": "g16-mul",
+      "mem": "/home/s2400012891/vfy_diff2/progs/g16-mul.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 333,
+          "cycle_delta": -3
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 333,
+          "cycle_delta": -3
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 336,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 336,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 330,
+          "cycle_delta": -6
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 421,
+          "cycle_delta": 85
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 369,
+          "cycle_delta": 33
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 814,
+          "cycle_delta": 478
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 1358,
+          "cycle_delta": 1022
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 333,
+          "instructions": 91,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 333,
+          "instructions": 91,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 336,
+          "instructions": 91,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 336,
+          "instructions": 91,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 330,
+          "instructions": 91,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 421,
+          "instructions": 91,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 369,
+          "instructions": 91,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 814,
+          "instructions": 91,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1358,
+          "instructions": 91,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 336,
+        "instructions": 91,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.57
+    },
+    {
+      "name": "g17-mul",
+      "mem": "/home/s2400012891/vfy_diff2/progs/g17-mul.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 333,
+          "cycle_delta": -3
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 334,
+          "cycle_delta": -2
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 336,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 336,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 331,
+          "cycle_delta": -5
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 411,
+          "cycle_delta": 75
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 361,
+          "cycle_delta": 25
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 779,
+          "cycle_delta": 443
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 1291,
+          "cycle_delta": 955
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 333,
+          "instructions": 86,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 334,
+          "instructions": 86,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 336,
+          "instructions": 86,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 336,
+          "instructions": 86,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 331,
+          "instructions": 86,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 411,
+          "instructions": 86,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 361,
+          "instructions": 86,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 779,
+          "instructions": 86,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1291,
+          "instructions": 86,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 336,
+        "instructions": 86,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.57
+    },
+    {
+      "name": "g18-shift-edge",
+      "mem": "/home/s2400012891/vfy_diff2/progs/g18-shift-edge.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 1618,
+          "cycles_variant": 1618,
+          "cycle_delta": 0
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 1618,
+          "cycles_variant": 1618,
+          "cycle_delta": 0
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 1618,
+          "cycles_variant": 1618,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 1618,
+          "cycles_variant": 1618,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 1618,
+          "cycles_variant": 1618,
+          "cycle_delta": 0
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 1618,
+          "cycles_variant": 1618,
+          "cycle_delta": 0
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 1618,
+          "cycles_variant": 1618,
+          "cycle_delta": 0
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 1618,
+          "cycles_variant": 1618,
+          "cycle_delta": 0
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 1618,
+          "cycles_variant": 1618,
+          "cycle_delta": 0
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 1618,
+          "instructions": 403,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 1618,
+          "instructions": 403,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 1618,
+          "instructions": 403,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 1618,
+          "instructions": 403,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 1618,
+          "instructions": 403,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 1618,
+          "instructions": 403,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 1618,
+          "instructions": 403,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 1618,
+          "instructions": 403,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1618,
+          "instructions": 403,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 1618,
+        "instructions": 403,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.569
+    },
+    {
+      "name": "g19-mem-edge",
+      "mem": "/home/s2400012891/vfy_diff2/progs/g19-mem-edge.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 455,
+          "cycles_variant": 425,
+          "cycle_delta": -30
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 455,
+          "cycles_variant": 448,
+          "cycle_delta": -7
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 455,
+          "cycles_variant": 455,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 455,
+          "cycles_variant": 455,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 455,
+          "cycles_variant": 418,
+          "cycle_delta": -37
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 455,
+          "cycles_variant": 455,
+          "cycle_delta": 0
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 455,
+          "cycles_variant": 455,
+          "cycle_delta": 0
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 455,
+          "cycles_variant": 455,
+          "cycle_delta": 0
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 455,
+          "cycles_variant": 455,
+          "cycle_delta": 0
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 425,
+          "instructions": 124,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 448,
+          "instructions": 124,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 455,
+          "instructions": 124,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 455,
+          "instructions": 124,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 418,
+          "instructions": 124,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 455,
+          "instructions": 124,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 455,
+          "instructions": 124,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 455,
+          "instructions": 124,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 455,
+          "instructions": 124,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 455,
+        "instructions": 124,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.57
+    },
+    {
+      "name": "g20-cmp-branch-illegal",
+      "mem": "/home/s2400012891/vfy_diff2/progs/g20-cmp-branch-illegal.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 2364,
+          "cycles_variant": 2364,
+          "cycle_delta": 0
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 2364,
+          "cycles_variant": 2355,
+          "cycle_delta": -9
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 2364,
+          "cycles_variant": 2364,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 2364,
+          "cycles_variant": 2364,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 2364,
+          "cycles_variant": 2355,
+          "cycle_delta": -9
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 2364,
+          "cycles_variant": 2364,
+          "cycle_delta": 0
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 2364,
+          "cycles_variant": 2364,
+          "cycle_delta": 0
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 2364,
+          "cycles_variant": 2376,
+          "cycle_delta": 12
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 2364,
+          "cycles_variant": 2392,
+          "cycle_delta": 28
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 2364,
+          "instructions": 563,
+          "terminal_status": 3
+        },
+        "bid": {
+          "cycles": 2355,
+          "instructions": 563,
+          "terminal_status": 3
+        },
+        "nohaz": {
+          "cycles": 2364,
+          "instructions": 563,
+          "terminal_status": 3
+        },
+        "alusub": {
+          "cycles": 2364,
+          "instructions": 563,
+          "terminal_status": 3
+        },
+        "combo": {
+          "cycles": 2355,
+          "instructions": 563,
+          "terminal_status": 3
+        },
+        "mul16": {
+          "cycles": 2364,
+          "instructions": 563,
+          "terminal_status": 3
+        },
+        "mul32": {
+          "cycles": 2364,
+          "instructions": 563,
+          "terminal_status": 3
+        },
+        "mul4": {
+          "cycles": 2376,
+          "instructions": 563,
+          "terminal_status": 3
+        },
+        "mul2": {
+          "cycles": 2392,
+          "instructions": 563,
+          "terminal_status": 3
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 2364,
+        "instructions": 563,
+        "terminal_status": 3
+      },
+      "base_seconds": 0.57
+    },
+    {
+      "name": "n21-mixed",
+      "mem": "/home/s2400012891/vfy_diff2/progs/n21-mixed.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 924,
+          "cycles_variant": 927,
+          "cycle_delta": 3
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 924,
+          "cycles_variant": 881,
+          "cycle_delta": -43
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 924,
+          "cycles_variant": 924,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 924,
+          "cycles_variant": 924,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 924,
+          "cycles_variant": 885,
+          "cycle_delta": -39
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 924,
+          "cycles_variant": 938,
+          "cycle_delta": 14
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 924,
+          "cycles_variant": 930,
+          "cycle_delta": 6
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 924,
+          "cycles_variant": 1113,
+          "cycle_delta": 189
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 924,
+          "cycles_variant": 1353,
+          "cycle_delta": 429
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 927,
+          "instructions": 266,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 881,
+          "instructions": 266,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 924,
+          "instructions": 266,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 924,
+          "instructions": 266,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 885,
+          "instructions": 266,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 938,
+          "instructions": 266,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 930,
+          "instructions": 266,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 1113,
+          "instructions": 266,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1353,
+          "instructions": 266,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 924,
+        "instructions": 266,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.57
+    },
+    {
+      "name": "n22-mixed",
+      "mem": "/home/s2400012891/vfy_diff2/progs/n22-mixed.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 537,
+          "cycles_variant": 536,
+          "cycle_delta": -1
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 537,
+          "cycles_variant": 522,
+          "cycle_delta": -15
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 537,
+          "cycles_variant": 537,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 537,
+          "cycles_variant": 537,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 537,
+          "cycles_variant": 521,
+          "cycle_delta": -16
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 537,
+          "cycles_variant": 560,
+          "cycle_delta": 23
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 537,
+          "cycles_variant": 547,
+          "cycle_delta": 10
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 537,
+          "cycles_variant": 718,
+          "cycle_delta": 181
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 537,
+          "cycles_variant": 942,
+          "cycle_delta": 405
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 536,
+          "instructions": 144,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 522,
+          "instructions": 144,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 537,
+          "instructions": 144,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 537,
+          "instructions": 144,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 521,
+          "instructions": 144,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 560,
+          "instructions": 144,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 547,
+          "instructions": 144,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 718,
+          "instructions": 144,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 942,
+          "instructions": 144,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 537,
+        "instructions": 144,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.57
+    },
+    {
+      "name": "n23-mixed",
+      "mem": "/home/s2400012891/vfy_diff2/progs/n23-mixed.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 703,
+          "cycles_variant": 695,
+          "cycle_delta": -8
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 703,
+          "cycles_variant": 689,
+          "cycle_delta": -14
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 703,
+          "cycles_variant": 703,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 703,
+          "cycles_variant": 703,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 703,
+          "cycles_variant": 681,
+          "cycle_delta": -22
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 703,
+          "cycles_variant": 719,
+          "cycle_delta": 16
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 703,
+          "cycles_variant": 709,
+          "cycle_delta": 6
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 703,
+          "cycles_variant": 927,
+          "cycle_delta": 224
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 703,
+          "cycles_variant": 1215,
+          "cycle_delta": 512
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 695,
+          "instructions": 185,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 689,
+          "instructions": 185,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 703,
+          "instructions": 185,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 703,
+          "instructions": 185,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 681,
+          "instructions": 185,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 719,
+          "instructions": 185,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 709,
+          "instructions": 185,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 927,
+          "instructions": 185,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1215,
+          "instructions": 185,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 703,
+        "instructions": 185,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.57
+    },
+    {
+      "name": "n24-mixed",
+      "mem": "/home/s2400012891/vfy_diff2/progs/n24-mixed.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 907,
+          "cycles_variant": 910,
+          "cycle_delta": 3
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 907,
+          "cycles_variant": 877,
+          "cycle_delta": -30
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 907,
+          "cycles_variant": 907,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 907,
+          "cycles_variant": 907,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 907,
+          "cycles_variant": 880,
+          "cycle_delta": -27
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 907,
+          "cycles_variant": 925,
+          "cycle_delta": 18
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 907,
+          "cycles_variant": 917,
+          "cycle_delta": 10
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 907,
+          "cycles_variant": 1128,
+          "cycle_delta": 221
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 907,
+          "cycles_variant": 1416,
+          "cycle_delta": 509
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 910,
+          "instructions": 261,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 877,
+          "instructions": 261,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 907,
+          "instructions": 261,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 907,
+          "instructions": 261,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 880,
+          "instructions": 261,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 925,
+          "instructions": 261,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 917,
+          "instructions": 261,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 1128,
+          "instructions": 261,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1416,
+          "instructions": 261,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 907,
+        "instructions": 261,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.57
+    },
+    {
+      "name": "n25-mixed",
+      "mem": "/home/s2400012891/vfy_diff2/progs/n25-mixed.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 787,
+          "cycles_variant": 790,
+          "cycle_delta": 3
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 787,
+          "cycles_variant": 752,
+          "cycle_delta": -35
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 787,
+          "cycles_variant": 787,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 787,
+          "cycles_variant": 787,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 787,
+          "cycles_variant": 757,
+          "cycle_delta": -30
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 787,
+          "cycles_variant": 811,
+          "cycle_delta": 24
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 787,
+          "cycles_variant": 796,
+          "cycle_delta": 9
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 787,
+          "cycles_variant": 1024,
+          "cycle_delta": 237
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 787,
+          "cycles_variant": 1328,
+          "cycle_delta": 541
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 790,
+          "instructions": 207,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 752,
+          "instructions": 207,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 787,
+          "instructions": 207,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 787,
+          "instructions": 207,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 757,
+          "instructions": 207,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 811,
+          "instructions": 207,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 796,
+          "instructions": 207,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 1024,
+          "instructions": 207,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1328,
+          "instructions": 207,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 787,
+        "instructions": 207,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.57
+    },
+    {
+      "name": "n26-mixed",
+      "mem": "/home/s2400012891/vfy_diff2/progs/n26-mixed.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 843,
+          "cycles_variant": 837,
+          "cycle_delta": -6
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 843,
+          "cycles_variant": 819,
+          "cycle_delta": -24
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 843,
+          "cycles_variant": 843,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 843,
+          "cycles_variant": 843,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 843,
+          "cycles_variant": 813,
+          "cycle_delta": -30
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 843,
+          "cycles_variant": 859,
+          "cycle_delta": 16
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 843,
+          "cycles_variant": 846,
+          "cycle_delta": 3
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 843,
+          "cycles_variant": 1029,
+          "cycle_delta": 186
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 843,
+          "cycles_variant": 1269,
+          "cycle_delta": 426
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 837,
+          "instructions": 249,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 819,
+          "instructions": 249,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 843,
+          "instructions": 249,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 843,
+          "instructions": 249,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 813,
+          "instructions": 249,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 859,
+          "instructions": 249,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 846,
+          "instructions": 249,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 1029,
+          "instructions": 249,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1269,
+          "instructions": 249,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 843,
+        "instructions": 249,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.569
+    },
+    {
+      "name": "n27-mixed",
+      "mem": "/home/s2400012891/vfy_diff2/progs/n27-mixed.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 652,
+          "cycles_variant": 648,
+          "cycle_delta": -4
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 652,
+          "cycles_variant": 635,
+          "cycle_delta": -17
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 652,
+          "cycles_variant": 652,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 652,
+          "cycles_variant": 652,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 652,
+          "cycles_variant": 631,
+          "cycle_delta": -21
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 652,
+          "cycles_variant": 672,
+          "cycle_delta": 20
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 652,
+          "cycles_variant": 660,
+          "cycle_delta": 8
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 652,
+          "cycles_variant": 823,
+          "cycle_delta": 171
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 652,
+          "cycles_variant": 1031,
+          "cycle_delta": 379
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 648,
+          "instructions": 181,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 635,
+          "instructions": 181,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 652,
+          "instructions": 181,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 652,
+          "instructions": 181,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 631,
+          "instructions": 181,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 672,
+          "instructions": 181,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 660,
+          "instructions": 181,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 823,
+          "instructions": 181,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1031,
+          "instructions": 181,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 652,
+        "instructions": 181,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.57
+    },
+    {
+      "name": "n28-mixed",
+      "mem": "/home/s2400012891/vfy_diff2/progs/n28-mixed.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 844,
+          "cycles_variant": 844,
+          "cycle_delta": 0
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 844,
+          "cycles_variant": 808,
+          "cycle_delta": -36
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 844,
+          "cycles_variant": 844,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 844,
+          "cycles_variant": 844,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 844,
+          "cycles_variant": 808,
+          "cycle_delta": -36
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 844,
+          "cycles_variant": 860,
+          "cycle_delta": 16
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 844,
+          "cycles_variant": 852,
+          "cycle_delta": 8
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 844,
+          "cycles_variant": 1067,
+          "cycle_delta": 223
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 844,
+          "cycles_variant": 1355,
+          "cycle_delta": 511
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 844,
+          "instructions": 257,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 808,
+          "instructions": 257,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 844,
+          "instructions": 257,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 844,
+          "instructions": 257,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 808,
+          "instructions": 257,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 860,
+          "instructions": 257,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 852,
+          "instructions": 257,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 1067,
+          "instructions": 257,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1355,
+          "instructions": 257,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 844,
+        "instructions": 257,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.57
+    },
+    {
+      "name": "n29-mul",
+      "mem": "/home/s2400012891/vfy_diff2/progs/n29-mul.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 334,
+          "cycles_variant": 333,
+          "cycle_delta": -1
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 334,
+          "cycles_variant": 331,
+          "cycle_delta": -3
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 334,
+          "cycles_variant": 334,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 334,
+          "cycles_variant": 334,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 334,
+          "cycles_variant": 330,
+          "cycle_delta": -4
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 334,
+          "cycles_variant": 413,
+          "cycle_delta": 79
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 334,
+          "cycles_variant": 368,
+          "cycle_delta": 34
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 334,
+          "cycles_variant": 805,
+          "cycle_delta": 471
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 334,
+          "cycles_variant": 1349,
+          "cycle_delta": 1015
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 333,
+          "instructions": 91,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 331,
+          "instructions": 91,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 334,
+          "instructions": 91,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 334,
+          "instructions": 91,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 330,
+          "instructions": 91,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 413,
+          "instructions": 91,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 368,
+          "instructions": 91,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 805,
+          "instructions": 91,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1349,
+          "instructions": 91,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 334,
+        "instructions": 91,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.57
+    },
+    {
+      "name": "n30-mul",
+      "mem": "/home/s2400012891/vfy_diff2/progs/n30-mul.mem",
+      "comparisons": {
+        "earlyld": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 316,
+          "cycles_variant": 315,
+          "cycle_delta": -1
+        },
+        "bid": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 316,
+          "cycles_variant": 313,
+          "cycle_delta": -3
+        },
+        "nohaz": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 316,
+          "cycles_variant": 316,
+          "cycle_delta": 0
+        },
+        "alusub": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 316,
+          "cycles_variant": 316,
+          "cycle_delta": 0
+        },
+        "combo": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 316,
+          "cycles_variant": 312,
+          "cycle_delta": -4
+        },
+        "mul16": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 316,
+          "cycles_variant": 390,
+          "cycle_delta": 74
+        },
+        "mul32": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 316,
+          "cycles_variant": 346,
+          "cycle_delta": 30
+        },
+        "mul4": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 316,
+          "cycles_variant": 747,
+          "cycle_delta": 431
+        },
+        "mul2": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 316,
+          "cycles_variant": 1243,
+          "cycle_delta": 927
+        }
+      },
+      "variant_metrics": {
+        "earlyld": {
+          "cycles": 315,
+          "instructions": 86,
+          "terminal_status": 2
+        },
+        "bid": {
+          "cycles": 313,
+          "instructions": 86,
+          "terminal_status": 2
+        },
+        "nohaz": {
+          "cycles": 316,
+          "instructions": 86,
+          "terminal_status": 2
+        },
+        "alusub": {
+          "cycles": 316,
+          "instructions": 86,
+          "terminal_status": 2
+        },
+        "combo": {
+          "cycles": 312,
+          "instructions": 86,
+          "terminal_status": 2
+        },
+        "mul16": {
+          "cycles": 390,
+          "instructions": 86,
+          "terminal_status": 2
+        },
+        "mul32": {
+          "cycles": 346,
+          "instructions": 86,
+          "terminal_status": 2
+        },
+        "mul4": {
+          "cycles": 747,
+          "instructions": 86,
+          "terminal_status": 2
+        },
+        "mul2": {
+          "cycles": 1243,
+          "instructions": 86,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 316,
+        "instructions": 86,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.57
+    }
+  ],
+  "compile": {
+    "base": {
+      "status": "OK",
+      "seconds": 0.62,
+      "log": "/home/s2400012891/vfy_diff2/base/compile.log"
+    },
+    "earlyld": {
+      "status": "OK",
+      "seconds": 0.62,
+      "log": "/home/s2400012891/vfy_diff2/earlyld/compile.log"
+    },
+    "bid": {
+      "status": "OK",
+      "seconds": 0.62,
+      "log": "/home/s2400012891/vfy_diff2/bid/compile.log"
+    },
+    "nohaz": {
+      "status": "OK",
+      "seconds": 0.62,
+      "log": "/home/s2400012891/vfy_diff2/nohaz/compile.log"
+    },
+    "alusub": {
+      "status": "OK",
+      "seconds": 0.62,
+      "log": "/home/s2400012891/vfy_diff2/alusub/compile.log"
+    },
+    "combo": {
+      "status": "OK",
+      "seconds": 0.62,
+      "log": "/home/s2400012891/vfy_diff2/combo/compile.log"
+    },
+    "mul16": {
+      "status": "OK",
+      "seconds": 0.62,
+      "log": "/home/s2400012891/vfy_diff2/mul16/compile.log"
+    },
+    "mul32": {
+      "status": "OK",
+      "seconds": 0.62,
+      "log": "/home/s2400012891/vfy_diff2/mul32/compile.log"
+    },
+    "mul4": {
+      "status": "OK",
+      "seconds": 0.62,
+      "log": "/home/s2400012891/vfy_diff2/mul4/compile.log"
+    },
+    "mul2": {
+      "status": "OK",
+      "seconds": 0.67,
+      "log": "/home/s2400012891/vfy_diff2/mul2/compile.log"
+    }
+  },
+  "variant_totals": {
+    "earlyld": {
+      "programs_run": 30,
+      "matched": 30,
+      "mismatched": 0,
+      "base_errors": 0
+    },
+    "bid": {
+      "programs_run": 30,
+      "matched": 30,
+      "mismatched": 0,
+      "base_errors": 0
+    },
+    "nohaz": {
+      "programs_run": 30,
+      "matched": 30,
+      "mismatched": 0,
+      "base_errors": 0
+    },
+    "alusub": {
+      "programs_run": 30,
+      "matched": 30,
+      "mismatched": 0,
+      "base_errors": 0
+    },
+    "combo": {
+      "programs_run": 30,
+      "matched": 30,
+      "mismatched": 0,
+      "base_errors": 0
+    },
+    "mul16": {
+      "programs_run": 30,
+      "matched": 30,
+      "mismatched": 0,
+      "base_errors": 0
+    },
+    "mul32": {
+      "programs_run": 30,
+      "matched": 30,
+      "mismatched": 0,
+      "base_errors": 0
+    },
+    "mul4": {
+      "programs_run": 30,
+      "matched": 30,
+      "mismatched": 0,
+      "base_errors": 0
+    },
+    "mul2": {
+      "programs_run": 30,
+      "matched": 30,
+      "mismatched": 0,
+      "base_errors": 0
+    }
+  },
+  "finished_utc": "20261216T133338Z"
+}

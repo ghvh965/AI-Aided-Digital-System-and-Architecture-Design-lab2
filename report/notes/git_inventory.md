@@ -2,6 +2,7 @@
 
 Snapshot (read-only): 2026-12-16 20:58:55 +08:00 (12:58:55 UTC), immediately before writing this file.
 Repo: `C:\Users\DELL\Documents\Qoder\2026-12-16\347c81ab` — no git write commands were run; no source files modified. Counts exclude this file itself.
+> 说明（终态复核 21:45）：本文件主体为 20:58:55 的历史快照（文件数/大小/untracked 列表等未更新）；其中与最终提交包矛盾的条目已就地标注或更新（见 §3 相关条目与 §4 第 4 条）。未运行 git，当前 git 状态未复核。
 
 ## 1. Repo overview
 - Branch/remote: `main`; `origin` fetch/push = `git@github.com:ghvh965/AI-Aided-Digital-System-and-Architecture-Design-lab2.git`.
@@ -33,7 +34,7 @@ Tracked changes still in the worktree (uncommitted):
 
 ## 3. Ignored / large-file check
 - `git check-ignore -v` confirms: `lab2/lab2_1/golden_result/...` -> `.gitignore:12:lab2/lab2_1/golden_result/`; `build/...` -> `lab2/lab2_1/.gitignore:1` / `lab2/lab2_2/.gitignore:1:/build/` (root `.gitignore:2:build/` covers elsewhere); `*.vcd` -> `.gitignore:5`; `__pycache__/` line 3; `*.pyc` line 4; `csrc/` line 6; `*.daidir/` line 7; `xcelium.d/` line 8; `simv*` line 9. No `build/`, `golden_result/`, `csrc/`, `*.daidir/`, `xcelium.d/`, `simv*`, or `__pycache__` tree exists on disk now.
-- Ignored on disk: 7 files, 6,077,943 B (5.80 MiB), all `*.vcd`; keep all ignored: `results/vcd/{lab21_04-branch 1,447,607; lab21_05-loop 1,181,835; lab22_C03 736,564; lab21_12-copy 263,883}` plus 3 duplicates under `submission/Lab2_Report_teamXX/EVIDENCE_OPTIONAL/waveforms/` (same sizes for 04-branch, C03, 12-copy). The duplicates sit inside the stale `submission/` package.
+- Ignored on disk: 7 files, 6,077,943 B (5.80 MiB), all `*.vcd`; keep all ignored: `results/vcd/{lab21_04-branch 1,447,607; lab21_05-loop 1,181,835; lab22_C03 736,564; lab21_12-copy 263,883}` plus 3 duplicates under `submission/Lab2_Report_teamXX/EVIDENCE_OPTIONAL/waveforms/` (same sizes for 04-branch, C03, 12-copy). The duplicates sit inside the stale `submission/` package.（历史：旧 `submission/Lab2_Report_teamXX/` 已移除，最终包为 终版 生成的 `submission/Lab2_Report_team12.zip`。）
 - Top untracked files at snapshot (only 14 exist; all small text, no untracked binary, none > 40 KB; recommendation: **track** as DSE/audit evidence, then re-scan):
 
 | Bytes | Path | Rec |
@@ -55,8 +56,8 @@ Tracked changes still in the worktree (uncommitted):
 
 - Already tracked binary/generated risk:
   - `lab2/lab2_2/ref/Eyeriss.pdf` 5,421,809 B (5.17 MiB) is the only file > 5 MiB in the repo (pre-existing from `351dc15`, already in history); no new/untracked file > 5 MiB. Pre-existing tool binaries `gas-alpha` (2,510,497 B) and `objdump-alpha` (2,238,969 B) are also tracked.
-  - `report/Lab2_Report_teamXX.pdf` 1,466,078 B (1.40 MiB, tracked in `332d447`) — final deliverable, acceptable; keep tracked.
-  - `submission/Lab2_Report_teamXX.zip` 432,007 B — generated binary archive duplicating `submission/Lab2_Report_teamXX/`; stale (mtime 20:50:52, before PDF at 20:56). Recommend **ignore/untrack** (`submission/*.zip`) unless an archive is explicitly required in git; it is already tracked, so `.gitignore` alone is not enough.
+  - `report/Lab2_Report_teamXX.pdf` 1,466,078 B (1.40 MiB, tracked in `332d447`) — **历史**：该文件已不存在；最终交付为 `report/Lab2_Report_team12.pdf`（终版，1,967,591 B）。
+  - `submission/Lab2_Report_teamXX.zip` 432,007 B — **历史**：旧 teamXX 压缩包/目录已移除；当前为 `submission/Lab2_Report_team12.zip`（4,147,943 B，终版，399 条目）。原建议的 `submission/*.zip` ignore 规则仍可参考。
   - 6 tracked report PNGs: 299,269 (`lab22_wave_C03.png`), 276,063 (`wave_lab21_mem.png`), 171,223 (`wave_lab21_branch.png`), 76,108 (`fig_lab21_cpi_cases.png`), 74,831 (`fig_lab22_pareto.png`), 74,499 (`fig_lab21_pareto.png`) — keep tracked if referenced. The 4 `_crop_*` PNGs (147,384 B total) are deleted in worktree; keep deleted.
 - Suggested `.gitignore` additions (NOT applied): `submission/*.zip`; optionally ignore the generated `submission/Lab2_Report_teamXX/` output too if treated as a build artifact (already-tracked files need `git rm -r --cached`). Current VCD/pycache rules already work; do not add `golden_result`/`build` exceptions.
 
@@ -64,7 +65,7 @@ Tracked changes still in the worktree (uncommitted):
 1. RTL baseline already restored: all six authored `lab2/lab2_1/verilog/` modules match `results/lab2_1/rtl_pipe-fwd/` (`pipeline.v` 19,005 B, SHA `03b0386f...`; no longer the 18,007 B `pipe-nofwd` variant `7755ae25...`). If later edits disturb it, restore the six modules from the snapshot: `for f in if_stage.v id_stage.v ex_stage.v mem_stage.v wb_stage.v pipeline.v; do cp results/lab2_1/rtl_pipe-fwd/$f lab2/lab2_1/verilog/$f; done`.
 2. Verified `lab2/lab2_2/src/conv_accel.v`: line 19 is `parameter integer P_OC   = 1`; SHA `760e008e...` matches `configs/lab2_2/P_OC1/conv_accel.v` and `results/lab2_2/rtl_P_OC1/conv_accel.v` (clean/tracked). Keep.
 3. Resolve worktree edits before staging: validate/synthesize `configs/lab2_1/pipe-earlyld/pipeline.v` (+3/-3 wire move) and commit with matching evidence, or revert; stage the 4 `_crop_*` PNG deletions if intended. Re-scan first — other agents are still adding DSE files (this inventory note will add one more untracked file).
-4. Fix stale `submission/`: `report/Lab2_Report_teamXX.pdf` now exists, but tracked `submission/Lab2_Report_teamXX/PENDING.txt` remains; `MANIFEST.txt` (12:50:52Z) still says `PENDING - expected items not yet present (20)` and embeds local paths `C:/Users/DELL/...`; old zip (20:50) lacks the PDF. Re-run `report/package_submission.py` after final PDF/configs and commit the refreshed package, or untrack generated submission artifacts. Do not present the PENDING package as final.
+4. **提交包（终态更新 21:45）**：原 20:58 快照中的 `submission/Lab2_Report_teamXX/PENDING.txt` 与旧 zip 已不存在（旧 teamXX 目录/压缩包及 `report/Lab2_Report_teamXX.pdf` 均已移除）。当前交付为 `submission/Lab2_Report_team12.zip`（4,147,943 B，终版，399 条目）及 `submission/Lab2_Report_team12/`：含 `Lab2_Report_team12.pdf`（1,967,591 B，与 `report/` 同名 PDF sha256 一致）、lab2_1 14 个配置、lab2_2 9 个配置、`MANIFEST.txt`、`manifest.json`（`pending=[]`）、无 `PENDING.txt`。原“PENDING 包不可作为最终提交”的问题已消解。
 5. Stage and review only intended changes: `git add -A` (or explicit paths), then `git status --short`, `git diff --cached --stat`, `git diff --cached --check`. Confirm no `lab2_1/verilog` drift, no VCD/force-added `*.vcd`, no new > 5 MiB binary, and no local-path leaks such as the MANIFEST examples.
 6. Commit and push after review: `git commit -m "..."` then `git push origin main` (non-force). Local `main` == local `origin/main` at `332d447`; if no cleanup commit is made there is nothing new to push locally, otherwise only new cleanup commit(s) push. Finish with `git log --oneline --decorate -n 2` and `git status --short`.
 

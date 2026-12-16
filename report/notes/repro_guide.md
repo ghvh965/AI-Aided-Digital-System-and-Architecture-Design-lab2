@@ -1,7 +1,7 @@
 # Lab 2（lab2_1 CPU / lab2_2 卷积加速核）助教复现指南
 
 > 用途：报告附录 / 助教验收复现手册。所有命令均在 XLab 课程节点上执行，本地不跑 git、不修改 lab/result 文件。
-> 数据快照时间：**2026-12-16 20:55（UTC+8）**，取自本地 `results/` 下的 `summary.json` / `sim.log` / `frame_cycles.txt`。`results/` 在打包前仍可能追加综合结果，凡标“待补”的条目请在验收前以 `results/` 实际文件为准。
+> 数据快照时间：**初版 2026-12-16 20:55（UTC+8）；终态更新 2026-12-16 21:45（UTC+8）**，取自本地 `results/` 下的 `summary.json` / `sim.log` / `frame_cycles.txt`。终态：lab2_1 14 个配置、lab2_2 9 个配置全部综合完成并通过准入，无“待补”项；下表已用最终结果填齐。
 
 ## 0. 环境约定
 
@@ -18,33 +18,33 @@
 
 ## 1. 提交包结构说明（与 README 条目一一对应）
 
-压缩包 `Lab2_Report_teamXX.zip` 内目录 `Lab2_Report_teamXX/`，与 README 要求对应如下：
+压缩包 `Lab2_Report_team12.zip` 内目录 `Lab2_Report_team12/`，与 README 要求对应如下：
 
 ### 1.1 lab2_1（六模块 CPU）
 
-| README 要求条目 | 包内路径 | 当前状态（快照） |
+| README 要求条目 | 包内路径 | 当前状态（终态） |
 | --- | --- | --- |
 | 六个学生模块 | `lab2_1/rtl/{pipeline,if_stage,id_stage,ex_stage,mem_stage,wb_stage}.v` | 已有（= `pipe-fwd` 基线，`pipeline.v` sha256 `03b0386f…`） |
 | 更新后的 `dse/rtl.f` | `lab2_1/rtl/dse_rtl.f`（原样，9 个规定 RTL、不含 testbench） | 已有 |
 | 给定支持模块未改动说明 | `lab2_1/rtl/GIVEN_SUPPORT_NOTES.txt` | 已有 |
-| 各配置源码或可复现参数 | `lab2_1/configs/<cfg>/rtl/`（9 个 `.v`：6 学生模块 + `regfile.v/icache.v/cachemem.v`） | 已有（包内含 iter-mul1/iter-mul8/pipe-fwd/pipe-nofwd/serial；其余配置见 `configs/lab2_1/`，待重新打包纳入） |
-| 全量仿真 `summary.json` / `cases.csv` | `lab2_1/configs/<cfg>/sim_summary.json`、`sim_cases.csv` | 部分（见 §3.1 表） |
-| 综合 `summary.json` / `summary.csv` | `lab2_1/configs/<cfg>/dse_summary.json`、`dse_summary.csv` | 部分（仅 pipe-fwd、pipe-nofwd） |
-| `run_manifest.json` | `lab2_1/configs/<cfg>/run_manifest.json` | 部分（同上） |
-| `area.rpt` / `timing.rpt` | `lab2_1/configs/<cfg>/area.rpt`、`timing.rpt` | 部分（`results/lab2_1/dse_pipe-nofwd/` 已有，pipe-fwd 仅 summary/manifest） |
-| 报告 PDF | 包根 `Lab2_Report_teamXX.pdf` | **待补**（当前为 `PENDING.txt` 占位） |
+| 各配置源码或可复现参数 | `lab2_1/configs/<cfg>/rtl/`（9 个 `.v`：6 学生模块 + `regfile.v/icache.v/cachemem.v`） | 已有全部 14 组（iter-mul1/2/4/8/16/32、pipe-alusub/bid/combo/earlyld/fwd/nofwd/nohaz、serial） |
+| 全量仿真 `summary.json` / `cases.csv` | `lab2_1/configs/<cfg>/sim_summary.json`、`sim_cases.csv` | 全部 14/14 齐全（56/56 PASS） |
+| 综合 `summary.json` / `summary.csv` | `lab2_1/configs/<cfg>/dse_summary.json`、`dse_summary.csv` | 全部 14/14 齐全 |
+| `run_manifest.json` | `lab2_1/configs/<cfg>/run_manifest.json` | 全部 14/14 齐全 |
+| `area.rpt` / `timing.rpt` | `lab2_1/configs/<cfg>/area.rpt`、`timing.rpt` | 全部 14/14 齐全（`dse_pipe-fwd/` 亦已有） |
+| 报告 PDF | 包根 `Lab2_Report_team12.pdf` | 已有（终版，1,967,591 B） |
 
 ### 1.2 lab2_2（参数化卷积加速核）
 
-| README 要求条目 | 包内路径 | 当前状态（快照） |
+| README 要求条目 | 包内路径 | 当前状态（终态） |
 | --- | --- | --- |
 | `src/conv_accel.v` | `lab2_2/rtl/conv_accel.v`（规范版 `P_OC=1`，sha256 `760e008e…`） | 已有 |
 | 更新后的 `run/conv.f`、`dse/rtl.f` | `lab2_2/rtl/run_conv.f`、`lab2_2/rtl/dse_rtl.f`（原样，单文件 `src/conv_accel.v`，无新增辅助 RTL） | 已有 |
-| 各配置源码或可复现参数 | `lab2_2/configs/<cfg>/conv_accel.v` | 已有（P_OC1/2/3、P_OC3_TK2；其余见 `configs/lab2_2/`） |
-| 全量功能测试 `sim.log` | `lab2_2/configs/<cfg>/sim.log`（须含 `ALL TEST CASES PASSED (10/10)`） | 已有（各配置全通过） |
-| 综合 `summary.json` / `summary.csv`、`run_manifest.json`、`area.rpt`、`timing.rpt` | `lab2_2/configs/<cfg>/dse_summary.json`、`dse_summary.csv`、`run_manifest.json`、`area.rpt`、`timing.rpt` | 仅 P_OC1/2/3；其余综合 **待补** |
-| 三帧周期 `frame_cycles.txt` | `lab2_2/configs/<cfg>/frame_cycles.txt`（C09 第 1 帧、C10 第 1/2 帧与平均值） | 已有（全部配置） |
-| 报告 PDF | 包根 `Lab2_Report_teamXX.pdf` | **待补** |
+| 各配置源码或可复现参数 | `lab2_2/configs/<cfg>/conv_accel.v` | 已有全部 9 组（P_OC1/2/3、P_OC2_TK2、P_OC3_TK2/TK2_OVL/TK3/TK5/TK9） |
+| 全量功能测试 `sim.log` | `lab2_2/configs/<cfg>/sim.log`（须含 `ALL TEST CASES PASSED (10/10)`） | 已有（全部 9 组 10/10 通过） |
+| 综合 `summary.json` / `summary.csv`、`run_manifest.json`、`area.rpt`、`timing.rpt` | `lab2_2/configs/<cfg>/dse_summary.json`、`dse_summary.csv`、`run_manifest.json`、`area.rpt`、`timing.rpt` | 全部 9/9 齐全（`gates.rpt` 仅 P_OC1/2/3 有，非提交硬要求） |
+| 三帧周期 `frame_cycles.txt` | `lab2_2/configs/<cfg>/frame_cycles.txt`（C09 第 1 帧、C10 第 1/2 帧与平均值） | 已有（全部 9 组） |
+| 报告 PDF | 包根 `Lab2_Report_team12.pdf` | 已有（终版，1,967,591 B） |
 
 ### 1.3 可选证据（`EVIDENCE_OPTIONAL/`，非 README 强制）
 
@@ -116,16 +116,17 @@ make dse DSE_ARGS='--name P_OC1'
 | --- | --- | --- | --- |
 | `pipe-fwd`（基线） | 提交六模块原样（5 级流水 + EX/MEM/WB 前递 + load-use 停顿） | 3.160133088（VCS 交叉验证同值） | 150491.32 / 18.944 ns / MET（eligible） |
 | `pipe-nofwd` | **仅替换 `verilog/pipeline.v`** 为 `configs/lab2_1/pipe-nofwd/pipeline.v`（去掉前递 mux 与 `wb_hold`，用 EX/MEM 互锁停顿解决冒险） | 3.545851 | 148890.615 / 19.931 ns / MET（eligible） |
-| `pipe-nohaz` | 整套 9 文件替换为 `configs/lab2_1/pipe-nohaz/`（仅 `pipeline.v` 不同：`load_use_stall=1'b0`，依赖编译器/测试程序宽容，见 `design_note.md`） | 3.097330 | 待补 |
-| `pipe-bid` | 整套 9 文件替换为 `configs/lab2_1/pipe-bid/`（`if_stage.v`+`pipeline.v` 不同，双向总线仲裁/取指行为变体） | 3.056454 | 待补 |
-| `pipe-alusub` | 整套 9 文件替换为 `configs/lab2_1/pipe-alusub/`（仅 `ex_stage.v` 不同，ALU 减法/共享结构变体） | 3.160133 | 待补 |
-| `serial` | 整套 9 文件替换为 `configs/lab2_1/serial/`（`pipeline.v` 为单指令多周期 FSM：S_IF→S_EX→[S_MEM]→S_WB） | 4.996970 | 待补 |
-| `iter-mul1` | 整套 9 文件替换为 `configs/lab2_1/iter-mul1/`；等价手工改法：`ex_stage.v` 中 `parameter integer MUL_BITS = 1` 且 `pipeline.v` 中 `ex_stage #(.MUL_BITS(1))` 两处同步 | 7.817825 | 待补 |
-| `iter-mul2` | 同法，`MUL_BITS=2`（`configs/lab2_1/iter-mul2/`） | 5.425227 | 待补 |
-| `iter-mul4` | 同法，`MUL_BITS=4`（`configs/lab2_1/iter-mul4/`） | 4.228927 | 待补 |
-| `iter-mul8` | 同法，`MUL_BITS=8`（`configs/lab2_1/iter-mul8/`） | 3.630778 | 待补 |
-| `iter-mul16` | 同法，`MUL_BITS=16`（`configs/lab2_1/iter-mul16/`） | 3.347306 | 待补 |
-| `iter-mul32` | 同法，`MUL_BITS=32`（`configs/lab2_1/iter-mul32/`） | 3.254401 | 待补 |
+| `pipe-nohaz` | 整套 9 文件替换为 `configs/lab2_1/pipe-nohaz/`（仅 `pipeline.v` 不同：`load_use_stall=1'b0`，依赖编译器/测试程序宽容，见 `design_note.md`） | 3.097330 | 150444.150 / 18.916 ns / MET（eligible） |
+| `pipe-bid` | 整套 9 文件替换为 `configs/lab2_1/pipe-bid/`（`if_stage.v`+`pipeline.v` 不同，双向总线仲裁/取指行为变体） | 3.056454 | 150440.969 / 11.773 ns / MET（eligible） |
+| `pipe-alusub` | 整套 9 文件替换为 `configs/lab2_1/pipe-alusub/`（仅 `ex_stage.v` 不同，ALU 减法/共享结构变体） | 3.160133 | 147743.906 / 19.194 ns / MET（eligible） |
+| `pipe-combo` | 整套 9 文件替换为 `configs/lab2_1/pipe-combo/`（四路组合：alusub + bid + earlyld + nohaz，见 `design_note.md`） | 2.824732 | 148249.758 / 12.356 ns / MET（eligible） |
+| `serial` | 整套 9 文件替换为 `configs/lab2_1/serial/`（`pipeline.v` 为单指令多周期 FSM：S_IF→S_EX→[S_MEM]→S_WB） | 4.996970 | 145943.806 / 17.571 ns / MET（eligible） |
+| `iter-mul1` | 整套 9 文件替换为 `configs/lab2_1/iter-mul1/`；等价手工改法：`ex_stage.v` 中 `parameter integer MUL_BITS = 1` 且 `pipeline.v` 中 `ex_stage #(.MUL_BITS(1))` 两处同步 | 7.817825 | 141910.848 / 19.352 ns / MET（eligible） |
+| `iter-mul2` | 同法，`MUL_BITS=2`（`configs/lab2_1/iter-mul2/`） | 5.425227 | 142421.001 / 19.336 ns / MET（eligible） |
+| `iter-mul4` | 同法，`MUL_BITS=4`（`configs/lab2_1/iter-mul4/`） | 4.228927 | 143467.196 / 19.356 ns / MET（eligible） |
+| `iter-mul8` | 同法，`MUL_BITS=8`（`configs/lab2_1/iter-mul8/`） | 3.630778 | 144848.474 / 19.354 ns / MET（eligible） |
+| `iter-mul16` | 同法，`MUL_BITS=16`（`configs/lab2_1/iter-mul16/`） | 3.347306 | 146476.044 / 19.361 ns / MET（eligible） |
+| `iter-mul32` | 同法，`MUL_BITS=32`（`configs/lab2_1/iter-mul32/`） | 3.254401 | 149609.926 / 19.331 ns / MET（eligible） |
 
 说明：`iter-mul*` 为迭代乘法器（`MUL_CYCLES = 64 / MUL_BITS`，每拍处理 `MUL_BITS` 位部分积）；`MUL_BITS` 默认值与 `pipeline.v` 实例化覆盖必须一致，否则综合/仿真不一致。`pipe-nofwd` 在 `configs/lab2_1/pipe-nofwd/` 只保存了差异文件 `pipeline.v`，其余 8 个文件取 `pipe-fwd` 基线；其余配置目录均保存整套 9 文件。复现命令示例（以 `iter-mul1` 为例）：
 
@@ -143,12 +144,12 @@ make dse SIM_SUMMARY=build/sim/xrun/iter-mul1_<stamp>_<hex>/summary.json DSE_ARG
 | `P_OC1`（规范/基线） | `P_OC=1`（无 `P_K`） | 提交版 `conv_accel.v`，或 `configs/lab2_2/P_OC1/conv_accel.v` | 1710 / 1710.00 | 14198.258 / 2.467 ns / MET（3896 cells） |
 | `P_OC2` | `P_OC=2` | 改 `parameter integer P_OC = 2` 或用 `configs/lab2_2/P_OC2/conv_accel.v` | 1170 / 1170.00 | 16009.644 / 2.441 ns / MET（4610 cells） |
 | `P_OC3` | `P_OC=3` | `configs/lab2_2/P_OC3/conv_accel.v` | 630 / 630.00 | 18146.982 / 2.273 ns / MET（5488 cells） |
-| `P_OC2_TK2` | `P_OC=2, P_K=2` | `configs/lab2_2/P_OC2_TK2/conv_accel.v` | 690 / 690.00 | 待补 |
-| `P_OC3_TK2` | `P_OC=3, P_K=2` | `configs/lab2_2/P_OC3_TK2/conv_accel.v`（双参数版本，每拍 `P_OC*P_K=6` 乘加） | 390 / 390.00 | 待补 |
-| `P_OC3_TK2_OVL` | `P_OC=3, P_K=2` + 乒乓累加 bank | `configs/lab2_2/P_OC3_TK2_OVL/conv_accel.v`（EMIT 与下一组 CALC 重叠） | 303 / 303.00 | 待补 |
-| `P_OC3_TK3` | `P_OC=3, P_K=3` | `configs/lab2_2/P_OC3_TK3/conv_accel.v` | 270 / 270.00 | 待补 |
-| `P_OC3_TK5` | `P_OC=3, P_K=5` | `configs/lab2_2/P_OC3_TK5/conv_accel.v` | 210 / 210.00 | 待补 |
-| `P_OC3_TK9` | `P_OC=3, P_K=9` | `configs/lab2_2/P_OC3_TK9/conv_accel.v` | 150 / 150.00 | 待补 |
+| `P_OC2_TK2` | `P_OC=2, P_K=2` | `configs/lab2_2/P_OC2_TK2/conv_accel.v` | 690 / 690.00 | 25149.483 / 0.005 ns / MET（7995 cells） |
+| `P_OC3_TK2` | `P_OC=3, P_K=2` | `configs/lab2_2/P_OC3_TK2/conv_accel.v`（双参数版本，每拍 `P_OC*P_K=6` 乘加） | 390 / 390.00 | 30123.360 / 0.521 ns / MET（9827 cells） |
+| `P_OC3_TK2_OVL` | `P_OC=3, P_K=2` + 乒乓累加 bank | `configs/lab2_2/P_OC3_TK2_OVL/conv_accel.v`（EMIT 与下一组 CALC 重叠） | 303 / 303.00 | 33151.360 / 0.023 ns / MET（11000 cells） |
+| `P_OC3_TK3` | `P_OC=3, P_K=3` | `configs/lab2_2/P_OC3_TK3/conv_accel.v` | 270 / 270.00 | 39591.946 / 0.002 ns / MET（13788 cells） |
+| `P_OC3_TK5` | `P_OC=3, P_K=5` | `configs/lab2_2/P_OC3_TK5/conv_accel.v` | 210 / 210.00 | 58228.074 / 0.000 ns / MET（21674 cells） |
+| `P_OC3_TK9` | `P_OC=3, P_K=9` | `configs/lab2_2/P_OC3_TK9/conv_accel.v` | 150 / 150.00 | 95090.133 / 0.000 ns / MET（37150 cells） |
 
 说明：`P_OC` 为输出通道并行度，`P_K` 为卷积核抽头（tap）并行度；`P_OC1/2/3` 三份源码不含 `P_K`（纯输出通道并行）；`P_K` 只在 `P_OC2_TK2`、`P_OC3_TK2/TK3/TK5/TK9` 及 `OVL` 变体中出现。直接改默认值的做法（DSE_AREA 推荐）：
 
@@ -174,7 +175,7 @@ python3 dse/dse.py run --name P_OC3_TK5        # 等价于 make dse DSE_ARGS='--
    - lab2_2 全量：十条 `[PASS] Cxx ...`（10 个实例并发，完成顺序不定），汇总 `ALL TEST CASES PASSED (10/10)`；每个用例含 `[FRAME] Cxx frame n: 90 outputs in N cycles`。日志 `build/xrun/sim.log` 或 `build/vcs/sim.log`（VCS 另有 `build/vcs/compile.log`）。
    - lab2_2 综合目录：`summary.json`（`status/architecture_params/functional_params/clock_period_ns/cell_count/cell_area_um2/worst_slack_ns/timing_met/mapped_top`）、`summary.csv`、`area.rpt`、`gates.rpt`、`timing.rpt`、`genus.log`、`mapped.v/.sdc`、`run_manifest.json`；`mapped_top` 形如 `conv_accel_IN_H5_IN_W6_IN_C2_OUT_C3_K_H3_K_W3_STRIDE1_PAD1`。
 7. **仅 `eligible=true` 且 `timing_met=true` 的配置可纳入 Pareto 比较**（lab2_1 还需全 56 例通过产生 `mean_cpi`）；不同配置的 `comparison_fingerprint` 应一致，`validation_fingerprint` 应一致。时序违例时入口仍返回成功退出码，需查 `timing_met`。初始空模板综合会被标 `empty_design` 失败。
-8. **本工作区工作副本说明**：`lab2/lab2_1/verilog/pipeline.v`（sha256 `7755ae25…`）当前是 `pipe-nofwd` 变体、`lab2/lab2_1` 缺 `golden_result/`；复现基线时须以提交包 `lab2_1/rtl/pipeline.v`（`03b0386f…`）覆盖，勿直接用本地工作副本。`lab2/lab2_2/src/conv_accel.v` 已是规范版 `P_OC=1`（`760e008e…`）。
+8. **本工作区工作副本说明**：`lab2/lab2_1/verilog/pipeline.v` 已是基线 `pipe-fwd`（sha256 `03b0386f…`，与 `results/lab2_1/rtl_pipe-fwd/pipeline.v` 及提交包 `lab2_1/rtl/pipeline.v` 一致），可直接用于复现；`lab2/lab2_1` 仍缺 `golden_result/`（仅 XLab 节点/忽略项）。若工作副本被改回变体，须以提交包 `lab2_1/rtl/pipeline.v`（`03b0386f…`）覆盖。`lab2/lab2_2/src/conv_accel.v` 已是规范版 `P_OC=1`（`760e008e…`）。
 
 ## 5. 文件指纹与校验方法
 
@@ -185,7 +186,7 @@ python3 dse/dse.py run --name P_OC3_TK5        # 等价于 make dse DSE_ARGS='--
 sha256sum verilog/*.v src/conv_accel.v
 sha256sum /path/to/提交包/lab2_1/rtl/*.v /path/to/提交包/lab2_2/rtl/conv_accel.v
 # 整包清单（按相对路径排序输出，便于 diff）
-(cd /path/to/Lab2_Report_teamXX && find . -type f ! -name MANIFEST.txt ! -name manifest.json -print0 \
+(cd /path/to/Lab2_Report_team12 && find . -type f ! -name MANIFEST.txt ! -name manifest.json -print0 \
   | sort -z | xargs -0 sha256sum > /tmp/pkg_sha256.txt)
 # 交叉比对：提交包 rtl 与 results 快照
 diff <(cd <包>/lab2_1/rtl && sha256sum *.v | sort) <(cd results/lab2_1/rtl_pipe-fwd && sha256sum *.v | sort)
@@ -200,17 +201,17 @@ diff <(cd <包>/lab2_1/rtl && sha256sum *.v | sort) <(cd results/lab2_1/rtl_pipe
 | `lab2_1/rtl/ex_stage.v` / `mem_stage.v` / `wb_stage.v` | `15e55cf07920a8deae4b089f61548ccedf2a8d736a25057f44b0915851637dfe` / `a56914a1d094823c45a92e821accba66e6dc51dbde33a79b2712b1f20bbd8559` / `bf6e0a0837037dc0c082b3085927d4cf83e10026feb83521ff6798af3367b7e4` |
 | 给定 `regfile.v` / `icache.v` / `cachemem.v`（未修改） | `1b83b2e12e73110bf211ae75709cc44e0a0db19d2a523e2ce42589ff3647d9fa` / `c2b46862dbfeb647401eedf8fd7b55606205b963a0430d355d70179c032da8d1` / `36ee837a06e0dab85f13b37222381b6f7187867496f123d9f0261a80c3ccb508` |
 | `lab2_2/rtl/conv_accel.v`（P_OC=1） | `760e008effed8e5d1971e1044eb133be91bd6ffb10c91f79ddd0ff16eb6337f4` |
-| 变体 `pipeline.v`：pipe-nofwd / pipe-nohaz / pipe-bid / serial | `7755ae25…` / `bf688557…` / `c455061e…` / `b4f55f44…`（全量值见 `results/` 对应 `summary.json` 的 `rtl_fingerprint` 与文件本身） |
+| 变体 `pipeline.v`：pipe-nofwd / pipe-nohaz / pipe-bid / serial | `7755ae25…` / `bf688557…` / `c455061e…` / `b4f55f44…`（均为**变体**文件哈希，基线 `pipe-fwd` 为 `03b0386f…`；全量值见 `results/` 对应 `summary.json` 的 `rtl_fingerprint` 与文件本身） |
 | 变体 `ex_stage.v`：iter-mul1 / pipe-alusub | `9fa2af82…` / `b2da9da7…` |
 
 比对要点：`sim_*/summary.json` 与 `dse_*/summary.json` 的 `rtl_fingerprint` 必须一致（如 pipe-fwd 均为 `06bee11447dc…`）；`pipe-fwd` 的 `simulation_summary_sha256`=`22f64f5d…`、`comparison_fingerprint`=`93bc6179…`、`validation_fingerprint`=`bedbd8b4…`，其他配置的 `comparison_fingerprint`/`validation_fingerprint` 应与之相同。
 
-## 6. 交付物清点（截至快照）
+## 6. 交付物清点（终态）
 
-| 类别 | 已存在 | 待补/空目录 |
+| 类别 | 已存在 | 待补/备注 |
 | --- | --- | --- |
-| lab2_1 仿真 | `sim_pipe-fwd`、`sim_pipe-fwd_vcs`、`sim_pipe-nofwd`、`sim_pipe-nohaz`、`sim_pipe-bid`、`sim_pipe-alusub`、`sim_serial`、`sim_iter-mul1/2/4/8/16/32`（均 56/56 PASS）；`cleanroom_repro`；`difftest`（20 程序 + 差分汇总） | 无（快照后 `sim_iter-mul2` 已补齐，CPI 5.425227） |
-| lab2_1 综合 | `dse_pipe-fwd`（含 summary/manifest；缺 `area.rpt`/`timing.rpt` 落盘）、`dse_pipe-nofwd`（含 area/timing rpt） | 其余配置 `dse_*` 待补 |
+| lab2_1 仿真 | `sim_pipe-fwd`、`sim_pipe-fwd_vcs`、`sim_pipe-nofwd`、`sim_pipe-nohaz`、`sim_pipe-bid`、`sim_pipe-alusub`、`sim_pipe-combo`、`sim_pipe-earlyld`、`sim_serial`、`sim_iter-mul1/2/4/8/16/32`（全部 14 个配置 + VCS 复核，均 56/56 PASS）；`cleanroom_repro`；`difftest`（20 程序 + 差分汇总） | 无 |
+| lab2_1 综合 | 全部 14 个 `dse_*`（均含 summary.json/csv、run_manifest.json、area.rpt、timing.rpt；`dse_pipe-fwd`/`dse_pipe-nofwd` 另有 `gates.rpt`） | 无（`iter-mul2/4/16/32`、`pipe-combo`、`pipe-earlyld` 均已补齐） |
 | lab2_2 仿真 | `sim_P_OC1/2/3`、`sim_P_OC2_TK2`、`sim_P_OC3_TK2/TK2_OVL/TK3/TK5/TK9`（均 10/10 PASS）；`vcs_check`；`cleanroom_repro` | 无 |
-| lab2_2 综合 | `dse_P_OC1/2/3`（summary/csv/area/gates/timing/manifest/frame_cycles） | `dse_P_OC2_TK2`、`dse_P_OC3_TK2/TK2_OVL/TK3/TK5/TK9`（仅 `frame_cycles.txt`） |
-| 报告/打包 | `report/package_submission.py`、`report/vcd_plot_lab21.py`、`report/vcd_plot_lab22.py`、`report/assets/lab22_wave_C03.png`、`submission/Lab2_Report_teamXX.zip` 及解包目录（`MANIFEST.txt`、`manifest.json`、`PENDING.txt`，135 个文件/约 3.2 MB） | 报告 PDF `Lab2_Report_teamXX.pdf`；打包快照为 12:50:52Z，需在补齐综合与 PDF 后重新运行 `package_submission.py` 刷新压缩包（`PENDING.txt` 中 20 项待补随之消解） |
+| lab2_2 综合 | 全部 9 个 `dse_P_*`（summary/csv/area/timing/manifest/frame_cycles；`gates.rpt` 仅 P_OC1/2/3） | 无（其余 6 组均已完成综合；可选补 `gates.rpt`/`genus.log`/`mapped.*`） |
+| 报告/打包 | `report/package_submission.py`、`report/build_report.py`、`report/finalize.py`、`report/vcd_plot_lab21.py`、`report/vcd_plot_lab22.py`、`report/assets/lab22_wave_C03.png`、`report/Lab2_Report_team12.pdf`（1,967,591 B，终版）、`submission/Lab2_Report_team12.zip`（4,147,943 B，终版，399 条目）及解包目录（`MANIFEST.txt`、`manifest.json`、14 + 9 个配置、`EVIDENCE_OPTIONAL/`，无 `PENDING.txt`） | 无（`manifest.json` 中 `pending=[]`） |

@@ -1,0 +1,328 @@
+lab2_1 randomized differential test summary
+created_utc: 20261216T133039Z
+programs: 30
+variants: base, earlyld, bid, nohaz, alusub, combo, mul16, mul32, mul4, mul2
+compile:
+  base     status=OK seconds=0.62 log=/home/s2400012891/vfy_diff2/base/compile.log
+  earlyld  status=OK seconds=0.62 log=/home/s2400012891/vfy_diff2/earlyld/compile.log
+  bid      status=OK seconds=0.62 log=/home/s2400012891/vfy_diff2/bid/compile.log
+  nohaz    status=OK seconds=0.62 log=/home/s2400012891/vfy_diff2/nohaz/compile.log
+  alusub   status=OK seconds=0.62 log=/home/s2400012891/vfy_diff2/alusub/compile.log
+  combo    status=OK seconds=0.62 log=/home/s2400012891/vfy_diff2/combo/compile.log
+  mul16    status=OK seconds=0.62 log=/home/s2400012891/vfy_diff2/mul16/compile.log
+  mul32    status=OK seconds=0.62 log=/home/s2400012891/vfy_diff2/mul32/compile.log
+  mul4     status=OK seconds=0.62 log=/home/s2400012891/vfy_diff2/mul4/compile.log
+  mul2     status=OK seconds=0.67 log=/home/s2400012891/vfy_diff2/mul2/compile.log
+
+per-variant totals:
+  earlyld  programs=30 matched=30 mismatched=0 base_errors=0
+  bid      programs=30 matched=30 mismatched=0 base_errors=0
+  nohaz    programs=30 matched=30 mismatched=0 base_errors=0
+  alusub   programs=30 matched=30 mismatched=0 base_errors=0
+  combo    programs=30 matched=30 mismatched=0 base_errors=0
+  mul16    programs=30 matched=30 mismatched=0 base_errors=0
+  mul32    programs=30 matched=30 mismatched=0 base_errors=0
+  mul4     programs=30 matched=30 mismatched=0 base_errors=0
+  mul2     programs=30 matched=30 mismatched=0 base_errors=0
+
+per-program results:
+  g01-mixed                    base=(ok) cycles=689 insts=216 status=2
+      earlyld  MATCH cycles=694 (delta=5) insts=216 status=2
+      bid      MATCH cycles=663 (delta=-26) insts=216 status=2
+      nohaz    MATCH cycles=689 (delta=0) insts=216 status=2
+      alusub   MATCH cycles=689 (delta=0) insts=216 status=2
+      combo    MATCH cycles=668 (delta=-21) insts=216 status=2
+      mul16    MATCH cycles=696 (delta=7) insts=216 status=2
+      mul32    MATCH cycles=692 (delta=3) insts=216 status=2
+      mul4     MATCH cycles=847 (delta=158) insts=216 status=2
+      mul2     MATCH cycles=1055 (delta=366) insts=216 status=2
+  g02-mixed                    base=(ok) cycles=862 insts=252 status=2
+      earlyld  MATCH cycles=860 (delta=-2) insts=252 status=2
+      bid      MATCH cycles=828 (delta=-34) insts=252 status=2
+      nohaz    MATCH cycles=862 (delta=0) insts=252 status=2
+      alusub   MATCH cycles=862 (delta=0) insts=252 status=2
+      combo    MATCH cycles=827 (delta=-35) insts=252 status=2
+      mul16    MATCH cycles=886 (delta=24) insts=252 status=2
+      mul32    MATCH cycles=870 (delta=8) insts=252 status=2
+      mul4     MATCH cycles=1139 (delta=277) insts=252 status=2
+      mul2     MATCH cycles=1491 (delta=629) insts=252 status=2
+  g03-mixed                    base=(ok) cycles=609 insts=162 status=2
+      earlyld  MATCH cycles=607 (delta=-2) insts=162 status=2
+      bid      MATCH cycles=599 (delta=-10) insts=162 status=2
+      nohaz    MATCH cycles=609 (delta=0) insts=162 status=2
+      alusub   MATCH cycles=609 (delta=0) insts=162 status=2
+      combo    MATCH cycles=597 (delta=-12) insts=162 status=2
+      mul16    MATCH cycles=630 (delta=21) insts=162 status=2
+      mul32    MATCH cycles=624 (delta=15) insts=162 status=2
+      mul4     MATCH cycles=777 (delta=168) insts=162 status=2
+      mul2     MATCH cycles=1001 (delta=392) insts=162 status=2
+  g04-mixed                    base=(ok) cycles=861 insts=251 status=2
+      earlyld  MATCH cycles=862 (delta=1) insts=251 status=2
+      bid      MATCH cycles=832 (delta=-29) insts=251 status=2
+      nohaz    MATCH cycles=861 (delta=0) insts=251 status=2
+      alusub   MATCH cycles=861 (delta=0) insts=251 status=2
+      combo    MATCH cycles=833 (delta=-28) insts=251 status=2
+      mul16    MATCH cycles=868 (delta=7) insts=251 status=2
+      mul32    MATCH cycles=863 (delta=2) insts=251 status=2
+      mul4     MATCH cycles=1075 (delta=214) insts=251 status=2
+      mul2     MATCH cycles=1363 (delta=502) insts=251 status=2
+  g05-mixed                    base=(ok) cycles=949 insts=283 status=2
+      earlyld  MATCH cycles=946 (delta=-3) insts=283 status=2
+      bid      MATCH cycles=920 (delta=-29) insts=283 status=2
+      nohaz    MATCH cycles=949 (delta=0) insts=283 status=2
+      alusub   MATCH cycles=949 (delta=0) insts=283 status=2
+      combo    MATCH cycles=917 (delta=-32) insts=283 status=2
+      mul16    MATCH cycles=959 (delta=10) insts=283 status=2
+      mul32    MATCH cycles=954 (delta=5) insts=283 status=2
+      mul4     MATCH cycles=1155 (delta=206) insts=283 status=2
+      mul2     MATCH cycles=1427 (delta=478) insts=283 status=2
+  g06-mixed                    base=(ok) cycles=910 insts=258 status=2
+      earlyld  MATCH cycles=898 (delta=-12) insts=258 status=2
+      bid      MATCH cycles=878 (delta=-32) insts=258 status=2
+      nohaz    MATCH cycles=910 (delta=0) insts=258 status=2
+      alusub   MATCH cycles=910 (delta=0) insts=258 status=2
+      combo    MATCH cycles=867 (delta=-43) insts=258 status=2
+      mul16    MATCH cycles=938 (delta=28) insts=258 status=2
+      mul32    MATCH cycles=924 (delta=14) insts=258 status=2
+      mul4     MATCH cycles=1177 (delta=267) insts=258 status=2
+      mul2     MATCH cycles=1513 (delta=603) insts=258 status=2
+  g07-mixed                    base=(ok) cycles=771 insts=207 status=2
+      earlyld  MATCH cycles=764 (delta=-7) insts=207 status=2
+      bid      MATCH cycles=750 (delta=-21) insts=207 status=2
+      nohaz    MATCH cycles=771 (delta=0) insts=207 status=2
+      alusub   MATCH cycles=771 (delta=0) insts=207 status=2
+      combo    MATCH cycles=744 (delta=-27) insts=207 status=2
+      mul16    MATCH cycles=781 (delta=10) insts=207 status=2
+      mul32    MATCH cycles=779 (delta=8) insts=207 status=2
+      mul4     MATCH cycles=1011 (delta=240) insts=207 status=2
+      mul2     MATCH cycles=1331 (delta=560) insts=207 status=2
+  g08-mixed                    base=(ok) cycles=663 insts=158 status=2
+      earlyld  MATCH cycles=654 (delta=-9) insts=158 status=2
+      bid      MATCH cycles=648 (delta=-15) insts=158 status=2
+      nohaz    MATCH cycles=663 (delta=0) insts=158 status=2
+      alusub   MATCH cycles=663 (delta=0) insts=158 status=2
+      combo    MATCH cycles=639 (delta=-24) insts=158 status=2
+      mul16    MATCH cycles=681 (delta=18) insts=158 status=2
+      mul32    MATCH cycles=673 (delta=10) insts=158 status=2
+      mul4     MATCH cycles=853 (delta=190) insts=158 status=2
+      mul2     MATCH cycles=1093 (delta=430) insts=158 status=2
+  g09-mixed                    base=(ok) cycles=700 insts=199 status=2
+      earlyld  MATCH cycles=696 (delta=-4) insts=199 status=2
+      bid      MATCH cycles=679 (delta=-21) insts=199 status=2
+      nohaz    MATCH cycles=700 (delta=0) insts=199 status=2
+      alusub   MATCH cycles=700 (delta=0) insts=199 status=2
+      combo    MATCH cycles=675 (delta=-25) insts=199 status=2
+      mul16    MATCH cycles=710 (delta=10) insts=199 status=2
+      mul32    MATCH cycles=705 (delta=5) insts=199 status=2
+      mul4     MATCH cycles=826 (delta=126) insts=199 status=2
+      mul2     MATCH cycles=986 (delta=286) insts=199 status=2
+  g10-mixed                    base=(ok) cycles=889 insts=254 status=2
+      earlyld  MATCH cycles=880 (delta=-9) insts=254 status=2
+      bid      MATCH cycles=862 (delta=-27) insts=254 status=2
+      nohaz    MATCH cycles=889 (delta=0) insts=254 status=2
+      alusub   MATCH cycles=889 (delta=0) insts=254 status=2
+      combo    MATCH cycles=853 (delta=-36) insts=254 status=2
+      mul16    MATCH cycles=904 (delta=15) insts=254 status=2
+      mul32    MATCH cycles=894 (delta=5) insts=254 status=2
+      mul4     MATCH cycles=1122 (delta=233) insts=254 status=2
+      mul2     MATCH cycles=1426 (delta=537) insts=254 status=2
+  g11-mixed                    base=(ok) cycles=743 insts=212 status=2
+      earlyld  MATCH cycles=742 (delta=-1) insts=212 status=2
+      bid      MATCH cycles=722 (delta=-21) insts=212 status=2
+      nohaz    MATCH cycles=743 (delta=0) insts=212 status=2
+      alusub   MATCH cycles=743 (delta=0) insts=212 status=2
+      combo    MATCH cycles=721 (delta=-22) insts=212 status=2
+      mul16    MATCH cycles=768 (delta=25) insts=212 status=2
+      mul32    MATCH cycles=752 (delta=9) insts=212 status=2
+      mul4     MATCH cycles=998 (delta=255) insts=212 status=2
+      mul2     MATCH cycles=1318 (delta=575) insts=212 status=2
+  g12-mixed                    base=(ok) cycles=833 insts=256 status=2
+      earlyld  MATCH cycles=832 (delta=-1) insts=256 status=2
+      bid      MATCH cycles=803 (delta=-30) insts=256 status=2
+      nohaz    MATCH cycles=833 (delta=0) insts=256 status=2
+      alusub   MATCH cycles=833 (delta=0) insts=256 status=2
+      combo    MATCH cycles=802 (delta=-31) insts=256 status=2
+      mul16    MATCH cycles=838 (delta=5) insts=256 status=2
+      mul32    MATCH cycles=836 (delta=3) insts=256 status=2
+      mul4     MATCH cycles=953 (delta=120) insts=256 status=2
+      mul2     MATCH cycles=1113 (delta=280) insts=256 status=2
+  g13-mul                      base=(ok) cycles=362 insts=94 status=2
+      earlyld  MATCH cycles=359 (delta=-3) insts=94 status=2
+      bid      MATCH cycles=360 (delta=-2) insts=94 status=2
+      nohaz    MATCH cycles=362 (delta=0) insts=94 status=2
+      alusub   MATCH cycles=362 (delta=0) insts=94 status=2
+      combo    MATCH cycles=357 (delta=-5) insts=94 status=2
+      mul16    MATCH cycles=455 (delta=93) insts=94 status=2
+      mul32    MATCH cycles=394 (delta=32) insts=94 status=2
+      mul4     MATCH cycles=894 (delta=532) insts=94 status=2
+      mul2     MATCH cycles=1502 (delta=1140) insts=94 status=2
+  g14-mul                      base=(ok) cycles=328 insts=85 status=2
+      earlyld  MATCH cycles=325 (delta=-3) insts=85 status=2
+      bid      MATCH cycles=326 (delta=-2) insts=85 status=2
+      nohaz    MATCH cycles=328 (delta=0) insts=85 status=2
+      alusub   MATCH cycles=328 (delta=0) insts=85 status=2
+      combo    MATCH cycles=323 (delta=-5) insts=85 status=2
+      mul16    MATCH cycles=402 (delta=74) insts=85 status=2
+      mul32    MATCH cycles=353 (delta=25) insts=85 status=2
+      mul4     MATCH cycles=759 (delta=431) insts=85 status=2
+      mul2     MATCH cycles=1255 (delta=927) insts=85 status=2
+  g15-mul                      base=(ok) cycles=368 insts=102 status=2
+      earlyld  MATCH cycles=365 (delta=-3) insts=102 status=2
+      bid      MATCH cycles=364 (delta=-4) insts=102 status=2
+      nohaz    MATCH cycles=368 (delta=0) insts=102 status=2
+      alusub   MATCH cycles=368 (delta=0) insts=102 status=2
+      combo    MATCH cycles=361 (delta=-7) insts=102 status=2
+      mul16    MATCH cycles=468 (delta=100) insts=102 status=2
+      mul32    MATCH cycles=409 (delta=41) insts=102 status=2
+      mul4     MATCH cycles=930 (delta=562) insts=102 status=2
+      mul2     MATCH cycles=1570 (delta=1202) insts=102 status=2
+  g16-mul                      base=(ok) cycles=336 insts=91 status=2
+      earlyld  MATCH cycles=333 (delta=-3) insts=91 status=2
+      bid      MATCH cycles=333 (delta=-3) insts=91 status=2
+      nohaz    MATCH cycles=336 (delta=0) insts=91 status=2
+      alusub   MATCH cycles=336 (delta=0) insts=91 status=2
+      combo    MATCH cycles=330 (delta=-6) insts=91 status=2
+      mul16    MATCH cycles=421 (delta=85) insts=91 status=2
+      mul32    MATCH cycles=369 (delta=33) insts=91 status=2
+      mul4     MATCH cycles=814 (delta=478) insts=91 status=2
+      mul2     MATCH cycles=1358 (delta=1022) insts=91 status=2
+  g17-mul                      base=(ok) cycles=336 insts=86 status=2
+      earlyld  MATCH cycles=333 (delta=-3) insts=86 status=2
+      bid      MATCH cycles=334 (delta=-2) insts=86 status=2
+      nohaz    MATCH cycles=336 (delta=0) insts=86 status=2
+      alusub   MATCH cycles=336 (delta=0) insts=86 status=2
+      combo    MATCH cycles=331 (delta=-5) insts=86 status=2
+      mul16    MATCH cycles=411 (delta=75) insts=86 status=2
+      mul32    MATCH cycles=361 (delta=25) insts=86 status=2
+      mul4     MATCH cycles=779 (delta=443) insts=86 status=2
+      mul2     MATCH cycles=1291 (delta=955) insts=86 status=2
+  g18-shift-edge               base=(ok) cycles=1618 insts=403 status=2
+      earlyld  MATCH cycles=1618 (delta=0) insts=403 status=2
+      bid      MATCH cycles=1618 (delta=0) insts=403 status=2
+      nohaz    MATCH cycles=1618 (delta=0) insts=403 status=2
+      alusub   MATCH cycles=1618 (delta=0) insts=403 status=2
+      combo    MATCH cycles=1618 (delta=0) insts=403 status=2
+      mul16    MATCH cycles=1618 (delta=0) insts=403 status=2
+      mul32    MATCH cycles=1618 (delta=0) insts=403 status=2
+      mul4     MATCH cycles=1618 (delta=0) insts=403 status=2
+      mul2     MATCH cycles=1618 (delta=0) insts=403 status=2
+  g19-mem-edge                 base=(ok) cycles=455 insts=124 status=2
+      earlyld  MATCH cycles=425 (delta=-30) insts=124 status=2
+      bid      MATCH cycles=448 (delta=-7) insts=124 status=2
+      nohaz    MATCH cycles=455 (delta=0) insts=124 status=2
+      alusub   MATCH cycles=455 (delta=0) insts=124 status=2
+      combo    MATCH cycles=418 (delta=-37) insts=124 status=2
+      mul16    MATCH cycles=455 (delta=0) insts=124 status=2
+      mul32    MATCH cycles=455 (delta=0) insts=124 status=2
+      mul4     MATCH cycles=455 (delta=0) insts=124 status=2
+      mul2     MATCH cycles=455 (delta=0) insts=124 status=2
+  g20-cmp-branch-illegal       base=(ok) cycles=2364 insts=563 status=3
+      earlyld  MATCH cycles=2364 (delta=0) insts=563 status=3
+      bid      MATCH cycles=2355 (delta=-9) insts=563 status=3
+      nohaz    MATCH cycles=2364 (delta=0) insts=563 status=3
+      alusub   MATCH cycles=2364 (delta=0) insts=563 status=3
+      combo    MATCH cycles=2355 (delta=-9) insts=563 status=3
+      mul16    MATCH cycles=2364 (delta=0) insts=563 status=3
+      mul32    MATCH cycles=2364 (delta=0) insts=563 status=3
+      mul4     MATCH cycles=2376 (delta=12) insts=563 status=3
+      mul2     MATCH cycles=2392 (delta=28) insts=563 status=3
+  n21-mixed                    base=(ok) cycles=924 insts=266 status=2
+      earlyld  MATCH cycles=927 (delta=3) insts=266 status=2
+      bid      MATCH cycles=881 (delta=-43) insts=266 status=2
+      nohaz    MATCH cycles=924 (delta=0) insts=266 status=2
+      alusub   MATCH cycles=924 (delta=0) insts=266 status=2
+      combo    MATCH cycles=885 (delta=-39) insts=266 status=2
+      mul16    MATCH cycles=938 (delta=14) insts=266 status=2
+      mul32    MATCH cycles=930 (delta=6) insts=266 status=2
+      mul4     MATCH cycles=1113 (delta=189) insts=266 status=2
+      mul2     MATCH cycles=1353 (delta=429) insts=266 status=2
+  n22-mixed                    base=(ok) cycles=537 insts=144 status=2
+      earlyld  MATCH cycles=536 (delta=-1) insts=144 status=2
+      bid      MATCH cycles=522 (delta=-15) insts=144 status=2
+      nohaz    MATCH cycles=537 (delta=0) insts=144 status=2
+      alusub   MATCH cycles=537 (delta=0) insts=144 status=2
+      combo    MATCH cycles=521 (delta=-16) insts=144 status=2
+      mul16    MATCH cycles=560 (delta=23) insts=144 status=2
+      mul32    MATCH cycles=547 (delta=10) insts=144 status=2
+      mul4     MATCH cycles=718 (delta=181) insts=144 status=2
+      mul2     MATCH cycles=942 (delta=405) insts=144 status=2
+  n23-mixed                    base=(ok) cycles=703 insts=185 status=2
+      earlyld  MATCH cycles=695 (delta=-8) insts=185 status=2
+      bid      MATCH cycles=689 (delta=-14) insts=185 status=2
+      nohaz    MATCH cycles=703 (delta=0) insts=185 status=2
+      alusub   MATCH cycles=703 (delta=0) insts=185 status=2
+      combo    MATCH cycles=681 (delta=-22) insts=185 status=2
+      mul16    MATCH cycles=719 (delta=16) insts=185 status=2
+      mul32    MATCH cycles=709 (delta=6) insts=185 status=2
+      mul4     MATCH cycles=927 (delta=224) insts=185 status=2
+      mul2     MATCH cycles=1215 (delta=512) insts=185 status=2
+  n24-mixed                    base=(ok) cycles=907 insts=261 status=2
+      earlyld  MATCH cycles=910 (delta=3) insts=261 status=2
+      bid      MATCH cycles=877 (delta=-30) insts=261 status=2
+      nohaz    MATCH cycles=907 (delta=0) insts=261 status=2
+      alusub   MATCH cycles=907 (delta=0) insts=261 status=2
+      combo    MATCH cycles=880 (delta=-27) insts=261 status=2
+      mul16    MATCH cycles=925 (delta=18) insts=261 status=2
+      mul32    MATCH cycles=917 (delta=10) insts=261 status=2
+      mul4     MATCH cycles=1128 (delta=221) insts=261 status=2
+      mul2     MATCH cycles=1416 (delta=509) insts=261 status=2
+  n25-mixed                    base=(ok) cycles=787 insts=207 status=2
+      earlyld  MATCH cycles=790 (delta=3) insts=207 status=2
+      bid      MATCH cycles=752 (delta=-35) insts=207 status=2
+      nohaz    MATCH cycles=787 (delta=0) insts=207 status=2
+      alusub   MATCH cycles=787 (delta=0) insts=207 status=2
+      combo    MATCH cycles=757 (delta=-30) insts=207 status=2
+      mul16    MATCH cycles=811 (delta=24) insts=207 status=2
+      mul32    MATCH cycles=796 (delta=9) insts=207 status=2
+      mul4     MATCH cycles=1024 (delta=237) insts=207 status=2
+      mul2     MATCH cycles=1328 (delta=541) insts=207 status=2
+  n26-mixed                    base=(ok) cycles=843 insts=249 status=2
+      earlyld  MATCH cycles=837 (delta=-6) insts=249 status=2
+      bid      MATCH cycles=819 (delta=-24) insts=249 status=2
+      nohaz    MATCH cycles=843 (delta=0) insts=249 status=2
+      alusub   MATCH cycles=843 (delta=0) insts=249 status=2
+      combo    MATCH cycles=813 (delta=-30) insts=249 status=2
+      mul16    MATCH cycles=859 (delta=16) insts=249 status=2
+      mul32    MATCH cycles=846 (delta=3) insts=249 status=2
+      mul4     MATCH cycles=1029 (delta=186) insts=249 status=2
+      mul2     MATCH cycles=1269 (delta=426) insts=249 status=2
+  n27-mixed                    base=(ok) cycles=652 insts=181 status=2
+      earlyld  MATCH cycles=648 (delta=-4) insts=181 status=2
+      bid      MATCH cycles=635 (delta=-17) insts=181 status=2
+      nohaz    MATCH cycles=652 (delta=0) insts=181 status=2
+      alusub   MATCH cycles=652 (delta=0) insts=181 status=2
+      combo    MATCH cycles=631 (delta=-21) insts=181 status=2
+      mul16    MATCH cycles=672 (delta=20) insts=181 status=2
+      mul32    MATCH cycles=660 (delta=8) insts=181 status=2
+      mul4     MATCH cycles=823 (delta=171) insts=181 status=2
+      mul2     MATCH cycles=1031 (delta=379) insts=181 status=2
+  n28-mixed                    base=(ok) cycles=844 insts=257 status=2
+      earlyld  MATCH cycles=844 (delta=0) insts=257 status=2
+      bid      MATCH cycles=808 (delta=-36) insts=257 status=2
+      nohaz    MATCH cycles=844 (delta=0) insts=257 status=2
+      alusub   MATCH cycles=844 (delta=0) insts=257 status=2
+      combo    MATCH cycles=808 (delta=-36) insts=257 status=2
+      mul16    MATCH cycles=860 (delta=16) insts=257 status=2
+      mul32    MATCH cycles=852 (delta=8) insts=257 status=2
+      mul4     MATCH cycles=1067 (delta=223) insts=257 status=2
+      mul2     MATCH cycles=1355 (delta=511) insts=257 status=2
+  n29-mul                      base=(ok) cycles=334 insts=91 status=2
+      earlyld  MATCH cycles=333 (delta=-1) insts=91 status=2
+      bid      MATCH cycles=331 (delta=-3) insts=91 status=2
+      nohaz    MATCH cycles=334 (delta=0) insts=91 status=2
+      alusub   MATCH cycles=334 (delta=0) insts=91 status=2
+      combo    MATCH cycles=330 (delta=-4) insts=91 status=2
+      mul16    MATCH cycles=413 (delta=79) insts=91 status=2
+      mul32    MATCH cycles=368 (delta=34) insts=91 status=2
+      mul4     MATCH cycles=805 (delta=471) insts=91 status=2
+      mul2     MATCH cycles=1349 (delta=1015) insts=91 status=2
+  n30-mul                      base=(ok) cycles=316 insts=86 status=2
+      earlyld  MATCH cycles=315 (delta=-1) insts=86 status=2
+      bid      MATCH cycles=313 (delta=-3) insts=86 status=2
+      nohaz    MATCH cycles=316 (delta=0) insts=86 status=2
+      alusub   MATCH cycles=316 (delta=0) insts=86 status=2
+      combo    MATCH cycles=312 (delta=-4) insts=86 status=2
+      mul16    MATCH cycles=390 (delta=74) insts=86 status=2
+      mul32    MATCH cycles=346 (delta=30) insts=86 status=2
+      mul4     MATCH cycles=747 (delta=431) insts=86 status=2
+      mul2     MATCH cycles=1243 (delta=927) insts=86 status=2

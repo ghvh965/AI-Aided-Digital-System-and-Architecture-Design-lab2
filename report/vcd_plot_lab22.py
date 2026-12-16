@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import bisect
+import re
 import sys
 from pathlib import Path
 
@@ -42,6 +43,128 @@ DEFAULT_VCD = HERE.parent / "results" / "vcd" / "lab22_C03.vcd"
 DEFAULT_OUT = HERE / "assets" / "lab22_wave_C03.png"
 
 STATE_NAMES = {"00": "IDLE", "01": "CALC", "10": "EMIT"}
+
+# --- typography and layout (figure inches / points) ------------------------
+# Print scale: the PNG is placed at 95% of the 182 mm A4 text column
+# (~173 mm = 6.81 in), so effective print size = fontsize * 6.81 / FIG_W.
+FIG_W = 17.0
+TEXT_MARGIN_IN = 0.25
+FS_TITLE = 18.8        # ~7.5 pt effective in print (bold)
+FS_SUBTITLE = 14.4     # ~5.8 pt effective
+FS_YTICK = 16.5        # ~6.6 pt effective (signal names, monospace)
+FS_XTICK = 14.2        # ~5.7 pt effective
+FS_XLABEL = 15.2       # ~6.1 pt effective
+FS_ANN = 13.6          # ~5.4 pt effective (STALL / handshake callouts)
+FS_LEGEND = 13.4       # ~5.4 pt effective
+FS_NOTES = 13.0        # ~5.2 pt effective
+FS_STATE = 15.0        # ~6.0 pt effective (in-bus state labels)
+FS_DATA = 14.2         # ~5.7 pt effective target (clamped to fit 7-cycle beat)
+ROW_UNIT_IN = 0.54     # inches per waveform row
+ANN_UNITS = 3.15       # row units reserved above the top row for callouts
+LEGEND_BOX_IN = 0.72   # vertical space reserved for the 2-row legend
+
+
+class _Measurer:
+    """Measure rendered text widths in inches so lines can be wrapped/fitted."""
+
+    def __init__(self) -> None:
+        self._fig = plt.figure(figsize=(2.0, 1.0), dpi=100)
+        self._renderer = self._fig.canvas.get_renderer()
+        self._cache: dict[tuple, float] = {}
+
+    def width_in(self, s: str, fontsize: float, family: str = "DejaVu Sans",
+                 weight: str = "normal") -> float:
+        if not s:
+            return 0.0
+        key = (s, round(fontsize, 3), family, weight)
+        val = self._cache.get(key)
+        if val is None:
+            t = self._fig.text(0.0, 0.0, s, fontsize=fontsize, family=family, fontweight=weight)
+            val = t.get_window_extent(self._renderer).width / 100.0
+            t.remove()
+            self._cache[key] = val
+        return val
+
+    def close(self) -> None:
+        plt.close(self._fig)
+
+
+def _wrap_balanced(text: str, fontsize: float, max_in: float, meas: _Measurer,
+                   family: str = "DejaVu Sans", weight: str = "normal",
+                   cont_indent: str | None = "    ") -> list[str]:
+    """Wrap text into the minimum number of lines <= max_in, then rebalance."""
+    if cont_indent is not None:
+        m = re.match(r"^(\s*\d+\.\s+|\s+)", text)
+        prefix = m.group(1) if m else ""
+        body = text[len(prefix):]
+    else:
+        prefix = ""
+        body = text
+    words = body.split()
+    if not words:
+        return [prefix.rstrip()]
+    width = lambda s: meas.width_in(s, fontsize, family, weight)
+    if width(prefix + " ".join(words)) <= max_in:
+        return [prefix + " ".join(words)]
+
+    def lines_at(limit: float) -> list[str]:
+        indent = cont_indent or ""
+        lines: list[str] = []
+        cur = prefix
+        started = False
+        for w in words:
+            if not started:
+                cur = prefix + w
+                started = True
+            elif cur == prefix or cur == indent:
+                cur = cur + w
+            else:
+                cand = cur + " " + w
+                if width(cand) <= limit:
+                    cur = cand
+                else:
+                    lines.append(cur)
+                    cur = indent + w
+        lines.append(cur)
+        return lines
+
+    k = len(lines_at(max_in))
+    lo, hi = 0.0, max_in
+    for _ in range(24):
+        mid = 0.5 * (lo + hi)
+        if len(lines_at(mid)) <= k:
+            hi = mid
+        else:
+            lo = mid
+    res = lines_at(hi)
+    if len(res) > k:
+        res = lines_at(max_in)
+    return res
+
+
+def _wrap_pipes(text: str, fontsize: float, max_in: float, meas: _Measurer,
+                family: str = "DejaVu Sans", weight: str = "normal") -> list[str]:
+    """Wrap at '  |  ' clause boundaries first; fall back to balanced words."""
+    sep = "  |  "
+    parts = text.split(sep)
+    lines: list[str] = []
+    cur: str | None = None
+    for part in parts:
+        cand = part if cur is None else cur + sep + part
+        if meas.width_in(cand, fontsize, family, weight) <= max_in:
+            cur = cand
+        else:
+            if cur is not None:
+                lines.append(cur)
+            if meas.width_in(part, fontsize, family, weight) <= max_in:
+                cur = part
+            else:
+                sub = _wrap_balanced(part, fontsize, max_in, meas, family, weight, cont_indent=None)
+                lines.extend(sub[:-1])
+                cur = sub[-1]
+    if cur is not None:
+        lines.append(cur)
+    return lines
 
 
 # --------------------------------------------------------------------------
@@ -326,7 +449,7 @@ def draw_bit_row(ax, segs, y0: float, line_color: str, fill_color: str, height: 
             else:
                 xs += [xa, xa, xb]
                 ys += [bit_level(pv, ylo, yhi), y, y]
-    ax.plot(xs, ys, color=line_color, lw=1.3, zorder=3, solid_joinstyle="miter", solid_capstyle="butt")
+    ax.plot(xs, ys, color=line_color, lw=1.8, zorder=3, solid_joinstyle="miter", solid_capstyle="butt")
 
 
 def draw_bus_row(ax, segs, y0: float, edge_color: str, fill_color: str, label_fn, height: float = 0.66):
@@ -359,7 +482,7 @@ def draw_bus_row(ax, segs, y0: float, edge_color: str, fill_color: str, label_fn
         else:
             pts.append((xa, ylo))
         ax.add_patch(
-            Polygon(pts, closed=True, facecolor=fill_color, edgecolor=edge_color, lw=1.15, zorder=2, joinstyle="miter")
+            Polygon(pts, closed=True, facecolor=fill_color, edgecolor=edge_color, lw=1.6, zorder=2, joinstyle="miter")
         )
         label = label_fn(v, width, xa, xb)
         if label is not None:
@@ -458,157 +581,39 @@ def render(vcd_path: Path, out_path: Path, pre: int = 29, post: int = 31, dpi: i
         "done": ("#b91c1c", "#fca5a5"),
     }
 
-    fig, ax = plt.subplots(figsize=(17.0, 9.4), dpi=dpi)
-    fig.subplots_adjust(left=0.072, right=0.988, top=0.888, bottom=0.205)
+    meas = _Measurer()
+    fig_w = FIG_W
+    text_max_in = fig_w - 2 * TEXT_MARGIN_IN
+
+    left_in = max(len(name) for name, _ in rows) * 0.602 * FS_YTICK / 72.0 + 0.28
+    right_in = 0.16
+    ax_w_in = fig_w - left_in - right_in
+    unit_in = ax_w_in / float(x1 - x0)
 
     row_y = {name: float(n_rows - 1 - i) for i, (name, _kind) in enumerate(rows)}
     top_of_rows = row_y["clk"] + 0.86
-    ylim_top = n_rows + 2.0  # room for annotations above the clk row
+    ylim_bottom = -0.42
+    ylim_top = top_of_rows + ANN_UNITS  # room for callouts above the clk row
+    ax_h_in = (ylim_top - ylim_bottom) * ROW_UNIT_IN
 
-    # Stall shading behind all rows.
-    for xa, xb in stall_spans:
-        ax.axvspan(xa, xb, color="#f97316", alpha=0.13, lw=0, zorder=0)
-
-    # Row separators / baselines.
-    for name, kind in rows:
-        y0 = row_y[name]
-        ax.axhline(y0 + 0.02, color="#e5e7eb", lw=0.6, zorder=0)
-        segs = to_segments(sig[name], x0, x1, t_start, period)
-        if kind == "bit":
-            lc, fc = bit_style[name]
-            draw_bit_row(ax, segs, y0, lc, fc)
-        elif name == "state":
-            def state_label(v, width, xa, xb, _y0=y0):
-                text = STATE_NAMES.get(v, v)
-                return (text, 8.6) if width >= 1.4 else None
-
-            draw_bus_row(ax, segs, y0, edge_color="#6d28d9", fill_color="#ede9fe", label_fn=state_label)
-        else:  # out_data
-            def data_label(v, width, xa, xb):
-                if width >= 4.0 and len(v) == 32 and all(c in "01" for c in v):
-                    return (fmt_hex_dec(v), 9.0)
-                return None
-
-            draw_bus_row(ax, segs, y0, edge_color="#334155", fill_color="#f8fafc", label_fn=data_label)
-
-    # Final handshake edge line (at x = final_hs_cycle).
-    ax.axvline(final_hs_cycle, color="#15803d", lw=2.2, ls="--", zorder=5)
-
-    # Annotations in the top margin.
-    ann_color = "#9a3412"
-    for idx, group in enumerate(win_stall_groups, start=1):
-        k0, k1 = group[0], group[-1]
-        span = next(((a, b) for a, b in stall_spans if a <= k0 and b >= k0), None)
-        span_lo, span_hi = span if span is not None else (k0 - 0.5, k1 + 0.5)
-        center = 0.5 * (span_lo + span_hi)
-        bits = sig["out_data"].bits_at(t_start + k1 * period - 1)
-        val_txt = fmt_hex_dec(bits) if bits and all(c in "01" for c in bits) else str(bits)
-        is_final = k1 == final_hs_cycle - 1 and idx == len(win_stall_groups)
-        tag = f"STALL {idx} (final beat)" if is_final else f"STALL {idx}"
-        text = f"{tag}: cycles {k0}\u2013{k1}\nout_valid=1, out_ready=0\nout_data={val_txt} held"
-        ax.annotate(
-            text,
-            xy=(center, top_of_rows + 0.08),
-            xytext=(center if not is_final else center - 2.0, top_of_rows + 1.35),
-            ha="center",
-            va="center",
-            fontsize=8.3,
-            color=ann_color,
-            linespacing=1.25,
-            arrowprops=dict(arrowstyle="->", color=ann_color, lw=1.2, shrinkA=0, shrinkB=0),
-            zorder=6,
-        )
+    title_text = (
+        "Lab 2.2 conv_accel (P_OC = 1) — Synopsys VCS VCD waveform, case C03 (padding_and_backpressure), frame 1"
+    )
+    subtitle_text = (
+        f"Window: frame cycles {int(x0) + 1}\u2013{int(x1)} ({int(x1 - x0)} cycles) ending shortly after the final "
+        f"output beat; frame 1 transfers 90 outputs in {frame_cycles} cycles (matches the Xcelium reference); "
+        f"start accepted at t = {t_start / 1000:.0f} ns; scope {case_scope}"
+    )
+    title_lines = _wrap_balanced(title_text, FS_TITLE, text_max_in, meas, weight="bold", cont_indent=None)
+    subtitle_lines = _wrap_pipes(subtitle_text, FS_SUBTITLE, text_max_in, meas)
+    title_h = len(title_lines) * FS_TITLE * 1.12 / 72.0
+    sub_h = len(subtitle_lines) * FS_SUBTITLE * 1.18 / 72.0
+    top_in = 0.12 + title_h + 0.06 + sub_h + 0.13
 
     bits_hs = sig["out_data"].bits_at(t_end - 1)
     hs_val = fmt_hex_dec(bits_hs) if bits_hs and all(c in "01" for c in bits_hs) else str(bits_hs)
-    hs_text = (
-        f"FINAL HANDSHAKE at rising edge k = {final_hs_cycle}\n"
-        f"out_valid=1 & out_ready=1 accepted ({hs_val}):\n"
-        f"busy 1->0, done 0->1, state -> IDLE\n"
-        f"done is high for one cycle (cycle {final_hs_cycle + 1})"
-    )
-    ax.annotate(
-        hs_text,
-        xy=(final_hs_cycle + 0.05, top_of_rows + 0.08),
-        xytext=(final_hs_cycle + 1.4, top_of_rows + 0.95),
-        ha="left",
-        va="center",
-        fontsize=8.3,
-        color="#166534",
-        linespacing=1.25,
-        arrowprops=dict(arrowstyle="->", color="#166534", lw=1.2, shrinkA=0, shrinkB=0),
-        zorder=6,
-    )
 
-    # Axes cosmetics.
-    ax.set_xlim(x0, x1)
-    ax.set_ylim(-0.25, ylim_top)
-    tick_step = 5
-    first_tick = int(x0) + 1  # first integer boundary inside window
-    first_tick += (-first_tick) % tick_step
-    ticks = list(range(first_tick, int(x1) + 1, tick_step))
-    ax.set_xticks(ticks)
-    ax.set_xticklabels([str(t) for t in ticks], fontsize=9)
-    minor = [t for t in range(int(x0) + 1, int(x1) + 1) if t not in ticks]
-    ax.set_xticks(minor, minor=True)
-    ax.grid(axis="x", which="major", color="#9ca3af", lw=0.7, alpha=0.55, zorder=0)
-    ax.grid(axis="x", which="minor", color="#d1d5db", lw=0.4, alpha=0.6, zorder=0)
-    ax.tick_params(axis="x", which="both", length=3, pad=4)
-
-    ax.set_yticks([row_y[name] + 0.5 for name, _ in rows])
-    ax.set_yticklabels([name for name, _ in rows], fontsize=10.5, family="monospace")
-    ax.tick_params(axis="y", length=0, pad=6)
-    for spine in ("top", "right", "left"):
-        ax.spines[spine].set_visible(False)
-    ax.spines["bottom"].set_color("#6b7280")
-
-    ax.set_xlabel(
-        "Frame cycle k  (k-th rising clock edge after `start` is accepted; 1 cycle = 10 ns / 10,000 ps; "
-        "final frame-1 edge at k = " + str(frame_cycles) + ")",
-        fontsize=10,
-        labelpad=6,
-    )
-
-    # Title / subtitle.
-    fig.suptitle(
-        "Lab 2.2 conv_accel (P_OC = 1) — Synopsys VCS VCD waveform, case C03 (padding_and_backpressure), frame 1",
-        fontsize=13.5,
-        fontweight="bold",
-        y=0.975,
-    )
-    fig.text(
-        0.5,
-        0.942,
-        f"Window: frame cycles {int(x0) + 1}\u2013{int(x1)} ({int(x1 - x0)} cycles) ending shortly after the final "
-        f"output beat; frame 1 transfers 90 outputs in {frame_cycles} cycles (matches the Xcelium reference); "
-        f"start accepted at t = {t_start / 1000:.0f} ns; scope {case_scope}",
-        ha="center",
-        va="center",
-        fontsize=9.2,
-        color="#374151",
-    )
-
-    # Legend below the axes.
-    legend_handles = [
-        Patch(facecolor="#f97316", alpha=0.25, edgecolor="#c2410c", label="Backpressure stall (out_valid=1 & out_ready=0, out_data held)"),
-        Line2D([0], [0], color="#15803d", lw=2.2, ls="--", label="Final handshake rising edge (busy 1->0, done 0->1)"),
-        Patch(facecolor="#f8fafc", edgecolor="#334155", label="out_data bus (hex + signed decimal labels on beats)"),
-        Patch(facecolor="#ede9fe", edgecolor="#6d28d9", label="state bus (00 IDLE / 01 CALC / 10 EMIT)"),
-    ]
-    ax.legend(
-        handles=legend_handles,
-        loc="upper center",
-        bbox_to_anchor=(0.5, -0.085),
-        ncol=2,
-        fontsize=8.4,
-        frameon=True,
-        framealpha=0.95,
-        edgecolor="#d1d5db",
-        handlelength=1.8,
-        columnspacing=1.6,
-    )
-
-    # Caption / reading notes at the bottom of the figure.
+    # Caption / reading notes (built first: they determine the bottom margin).
     lines = [
         "Cycle convention: frame cycle k is the k-th clock period after `start` acceptance; its ending rising edge is at r_x = k "
         "(C03 frame 1 spans k = 1..%d). rst_n stays 1 and start stays 0 throughout this window." % frame_cycles,
@@ -640,16 +645,213 @@ def render(vcd_path: Path, out_path: Path, pre: int = 29, post: int = 31, dpi: i
         "During CALC (state=01) out_data follows the accumulator acc[0] and updates every clock, so only output-beat and idle "
         "values carry labels; state encoding 00=IDLE, 01=CALC, 10=EMIT."
     )
+    note_lines: list[str] = []
+    for ln in lines:
+        note_lines.extend(_wrap_balanced(ln, FS_NOTES, text_max_in, meas, cont_indent=None))
+    notes_h = len(note_lines) * FS_NOTES * 1.42 / 72.0
+
+    tick_region_in = (8.0 + FS_XTICK * 1.08 + 6.0) / 72.0 + FS_XLABEL * 1.15 / 72.0
+    legend_gap_above_in = 0.12
+    legend_gap_below_in = 0.10
+    bottom_in = (tick_region_in + legend_gap_above_in + LEGEND_BOX_IN
+                 + legend_gap_below_in + notes_h + 0.10)
+    fig_h = top_in + ax_h_in + bottom_in
+
+    fig = plt.figure(figsize=(fig_w, fig_h), dpi=dpi)
+    fig.patch.set_facecolor("white")
+    ax = fig.add_axes([left_in / fig_w, bottom_in / fig_h,
+                       ax_w_in / fig_w, ax_h_in / fig_h])
+
+    # Stall shading behind all rows.
+    for xa, xb in stall_spans:
+        ax.axvspan(xa, xb, color="#f97316", alpha=0.13, lw=0, zorder=0)
+
+    # Largest fontsize <= target for which every labelled cell still fits.
+    def fit_row_fs(segs, min_width, target_fs, kind):
+        best = target_fs
+        for xa, xb, v in segs:
+            width = xb - xa
+            if kind == "state":
+                if width < min_width:
+                    continue
+                txt = STATE_NAMES.get(v, v)
+            else:
+                if width < min_width or len(v) != 32 or any(c not in "01" for c in v):
+                    continue
+                txt = fmt_hex_dec(v)
+            avail = width * unit_in - 0.05
+            w_t = meas.width_in(txt, target_fs)
+            if avail > 0 and w_t > 0:
+                best = min(best, target_fs * avail / w_t * 0.99)
+        return best
+
+    state_fs = fit_row_fs(to_segments(sig["state"], x0, x1, t_start, period), 1.4, FS_STATE, "state")
+    data_fs = fit_row_fs(to_segments(sig["out_data"], x0, x1, t_start, period), 4.0, FS_DATA, "data")
+
+    # Row separators / baselines.
+    for name, kind in rows:
+        y0 = row_y[name]
+        ax.axhline(y0 + 0.02, color="#e5e7eb", lw=0.8, zorder=0)
+        segs = to_segments(sig[name], x0, x1, t_start, period)
+        if kind == "bit":
+            lc, fc = bit_style[name]
+            draw_bit_row(ax, segs, y0, lc, fc)
+        elif name == "state":
+            def state_label(v, width, xa, xb, _fs=state_fs):
+                text = STATE_NAMES.get(v, v)
+                return (text, _fs) if width >= 1.4 else None
+
+            draw_bus_row(ax, segs, y0, edge_color="#6d28d9", fill_color="#ede9fe", label_fn=state_label)
+        else:  # out_data
+            def data_label(v, width, xa, xb, _fs=data_fs):
+                if width >= 4.0 and len(v) == 32 and all(c in "01" for c in v):
+                    return (fmt_hex_dec(v), _fs)
+                return None
+
+            draw_bus_row(ax, segs, y0, edge_color="#334155", fill_color="#f8fafc", label_fn=data_label)
+
+    # Final handshake edge line (at x = final_hs_cycle).
+    ax.axvline(final_hs_cycle, color="#15803d", lw=2.8, ls="--", zorder=5)
+
+    # Annotations in the top margin.
+    ann_color = "#9a3412"
+    for idx, group in enumerate(win_stall_groups, start=1):
+        k0, k1 = group[0], group[-1]
+        span = next(((a, b) for a, b in stall_spans if a <= k0 and b >= k0), None)
+        span_lo, span_hi = span if span is not None else (k0 - 0.5, k1 + 0.5)
+        center = 0.5 * (span_lo + span_hi)
+        bits = sig["out_data"].bits_at(t_start + k1 * period - 1)
+        val_txt = fmt_hex_dec(bits) if bits and all(c in "01" for c in bits) else str(bits)
+        is_final = k1 == final_hs_cycle - 1 and idx == len(win_stall_groups)
+        tag = f"STALL {idx} (final beat)" if is_final else f"STALL {idx}"
+        text = f"{tag}: cycles {k0}\u2013{k1}\nout_valid=1, out_ready=0\nout_data={val_txt} held"
+        ax.annotate(
+            text,
+            xy=(center, top_of_rows + 0.08),
+            xytext=(center if not is_final else center - 6.0,
+                    top_of_rows + (1.35 if not is_final else 2.05)),
+            ha="center",
+            va="center",
+            fontsize=FS_ANN,
+            color=ann_color,
+            linespacing=1.26,
+            arrowprops=dict(arrowstyle="->", color=ann_color, lw=1.6, shrinkA=0, shrinkB=0),
+            zorder=6,
+        )
+
+    hs_text = (
+        f"FINAL HANDSHAKE at rising edge k = {final_hs_cycle}\n"
+        f"out_valid=1 & out_ready=1 accepted ({hs_val}):\n"
+        f"busy 1->0, done 0->1, state -> IDLE\n"
+        f"done is high for one cycle (cycle {final_hs_cycle + 1})"
+    )
+    ax.annotate(
+        hs_text,
+        xy=(final_hs_cycle + 0.05, top_of_rows + 0.08),
+        xytext=(final_hs_cycle + 4.4, top_of_rows + 1.15),
+        ha="left",
+        va="center",
+        fontsize=FS_ANN,
+        color="#166534",
+        linespacing=1.26,
+        arrowprops=dict(arrowstyle="->", color="#166534", lw=1.6, shrinkA=0, shrinkB=0),
+        zorder=6,
+    )
+
+    # Axes cosmetics.
+    ax.set_xlim(x0, x1)
+    ax.set_ylim(ylim_bottom, ylim_top)
+    tick_step = 5
+    first_tick = int(x0) + 1  # first integer boundary inside window
+    first_tick += (-first_tick) % tick_step
+    ticks = list(range(first_tick, int(x1) + 1, tick_step))
+    ax.set_xticks(ticks)
+    ax.set_xticklabels([str(t) for t in ticks], fontsize=FS_XTICK)
+    minor = [t for t in range(int(x0) + 1, int(x1) + 1) if t not in ticks]
+    ax.set_xticks(minor, minor=True)
+    ax.grid(axis="x", which="major", color="#9ca3af", lw=0.9, alpha=0.55, zorder=0)
+    ax.grid(axis="x", which="minor", color="#d1d5db", lw=0.55, alpha=0.6, zorder=0)
+    ax.tick_params(axis="x", which="both", length=3.5, pad=4)
+
+    ax.set_yticks([row_y[name] + 0.5 for name, _ in rows])
+    ax.set_yticklabels([name for name, _ in rows], fontsize=FS_YTICK, family="monospace")
+    ax.tick_params(axis="y", length=0, pad=6)
+    for spine in ("top", "right", "left"):
+        ax.spines[spine].set_visible(False)
+    ax.spines["bottom"].set_color("#6b7280")
+    ax.spines["bottom"].set_linewidth(1.0)
+
+    ax.set_xlabel(
+        "Frame cycle k  (k-th rising clock edge after `start` is accepted; 1 cycle = 10 ns / 10,000 ps; "
+        "final frame-1 edge at k = " + str(frame_cycles) + ")",
+        fontsize=FS_XLABEL,
+        labelpad=6,
+    )
+
+    # Title / subtitle.
     fig.text(
-        0.072,
-        0.018,
-        "\n".join(lines),
+        0.5,
+        1.0 - 0.12 / fig_h,
+        "\n".join(title_lines),
+        ha="center",
+        va="top",
+        fontsize=FS_TITLE,
+        fontweight="bold",
+        linespacing=1.12,
+    )
+    fig.text(
+        0.5,
+        1.0 - (0.12 + title_h + 0.06) / fig_h,
+        "\n".join(subtitle_lines),
+        ha="center",
+        va="top",
+        fontsize=FS_SUBTITLE,
+        color="#374151",
+        linespacing=1.18,
+    )
+
+    # Legend below the axes.
+    legend_handles = [
+        Patch(facecolor="#f97316", alpha=0.25, edgecolor="#c2410c", label="Backpressure stall (out_valid=1 & out_ready=0, out_data held)"),
+        Line2D([0], [0], color="#15803d", lw=2.8, ls="--", label="Final handshake rising edge (busy 1->0, done 0->1)"),
+        Patch(facecolor="#f8fafc", edgecolor="#334155", label="out_data bus (hex + signed decimal labels on beats)"),
+        Patch(facecolor="#ede9fe", edgecolor="#6d28d9", label="state bus (00 IDLE / 01 CALC / 10 EMIT)"),
+    ]
+    legend_anchor_y = -(tick_region_in + legend_gap_above_in) / ax_h_in
+    leg = ax.legend(
+        handles=legend_handles,
+        loc="upper center",
+        bbox_to_anchor=(0.5, legend_anchor_y),
+        ncol=2,
+        fontsize=FS_LEGEND,
+        frameon=True,
+        framealpha=0.95,
+        edgecolor="#d1d5db",
+        handlelength=1.8,
+        columnspacing=1.6,
+    )
+
+    # Caption / reading notes at the bottom of the figure.
+    fig.text(
+        TEXT_MARGIN_IN / fig_w,
+        0.10 / fig_h,
+        "\n".join(note_lines),
         ha="left",
         va="bottom",
-        fontsize=8.1,
+        fontsize=FS_NOTES,
         color="#1f2937",
-        linespacing=1.45,
+        linespacing=1.42,
     )
+
+    fig.canvas.draw()
+    leg_bb = leg.get_window_extent(fig.canvas.get_renderer())
+    print(
+        f"Layout           : fig {fig_w:.2f} x {fig_h:.2f} in, left {left_in:.2f} in, "
+        f"ax {ax_w_in:.2f} x {ax_h_in:.2f} in, legend h {leg_bb.height / dpi:.2f} in, "
+        f"title {len(title_lines)} sub {len(subtitle_lines)} notes {len(note_lines)} lines"
+    )
+    print(f"In-bus label fs  : state {state_fs:.1f} pt, out_data {data_fs:.1f} pt")
+    meas.close()
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=dpi, facecolor="white")

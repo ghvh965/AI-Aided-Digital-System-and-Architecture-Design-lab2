@@ -10,9 +10,10 @@
 - Per-case vs baseline: 47 strictly faster, 9 equal, **0 slower/regressed**
 - Run directory on node: `~/var_combo/build/sim/xrun/combo_20261216T131702Z_1af785dc/`
 - Local results: `results/lab2_1/sim_pipe-combo/{summary.json,cases.csv}`
-- Synthesis was not run (node reserved for other syntheses); area is expected to
-  remain near baseline: alusub removes area, earlyld adds only 4 small registers
-  plus a bus mux and dependency comparators.
+- Synthesis (Genus, 30 ns, GPDK045): Cell Area 148,249.758 um^2, 32,996 cells,
+  worst slack +12.356 ns (MET), eligible=true. Local results: results/lab2_1/dse_pipe-combo/.
+  Area is slightly below baseline (150,491.32 um^2): alusub removes area, earlyld/bid add
+  only small registers and comparators.
 
 ## Features merged (all four kept; none dropped)
 

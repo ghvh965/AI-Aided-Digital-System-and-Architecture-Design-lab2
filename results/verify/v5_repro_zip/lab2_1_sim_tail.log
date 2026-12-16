@@ -1,0 +1,30 @@
+[PASS] char_at_test.s cycles=3362 instructions=962 CPI=3.494802
+[PASS] copy.s cycles=276 instructions=131 CPI=2.106870
+[PASS] copy_long.s cycles=841 instructions=591 CPI=1.423012
+[PASS] evens.s cycles=162 instructions=83 CPI=1.951807
+[PASS] evens_long.s cycles=494 instructions=319 CPI=1.548589
+[PASS] factorial.s cycles=12017 instructions=4454 CPI=2.698024
+[PASS] fib.s cycles=352 instructions=148 CPI=2.378378
+[PASS] fib_long.s cycles=1010 instructions=628 CPI=1.608280
+[PASS] fib_rec.s cycles=27641 instructions=12943 CPI=2.135595
+[PASS] halt.s cycles=10 instructions=1 CPI=10.000000
+[PASS] insertion.s cycles=1298 instructions=599 CPI=2.166945
+[PASS] merge_sort.s cycles=95492 instructions=32203 CPI=2.965314
+[PASS] mult.s cycles=447 instructions=326 CPI=1.371166
+[PASS] mult_noLSQ_nobranch.s cycles=432 instructions=279 CPI=1.548387
+[PASS] objsort.s cycles=73493 instructions=19705 CPI=3.729663
+[PASS] parallel.s cycles=276 instructions=195 CPI=1.415385
+[PASS] parallel_long.s cycles=1160 instructions=911 CPI=1.273326
+[PASS] parsort.s cycles=17093 instructions=11107 CPI=1.538939
+[PASS] power_JL.s cycles=8642 instructions=2496 CPI=3.462340
+[PASS] queue_mod.s cycles=67 instructions=13 CPI=5.153846
+[PASS] saxpy.s cycles=452 instructions=186 CPI=2.430108
+[PASS] simplew.s cycles=816 instructions=280 CPI=2.914286
+[PASS] sort.s cycles=3038 instructions=1350 CPI=2.250370
+[PASS] strcmpw.s cycles=556 instructions=211 CPI=2.635071
+[PASS] strcpyw.s cycles=8256 instructions=2725 CPI=3.029725
+[PASS] strlenw.s cycles=475 instructions=105 CPI=4.523810
+ALL TEST CASES PASSED (56/56)
+Mean CPI (56 equally weighted cases): 3.160133088
+Summary: /home/s2400012891/v5_zip21/build/sim/xrun/v5zip_20261216T141838Z_335bf379/summary.json
+PY_EXIT=0

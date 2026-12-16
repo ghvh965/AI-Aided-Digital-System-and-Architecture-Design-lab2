@@ -231,3 +231,20 @@ Real RTL functional bugs found: **none** (0 blockers, 0 majors). Summary of note
 ## 5. Conclusion
 
 All 9 requested variants (`P_OC1`, `P_OC2`, `P_OC3`, `P_OC3_TK2`, `P_OC3_TK3`, `P_OC3_TK5`, `P_OC3_TK9`, `P_OC2_TK2`, `P_OC3_TK2_OVL`) were present and each has a passing full-suite log (`ALL TEST CASES PASSED (10/10)`, 0 errors/warnings on the RTL). Cycle counts match the closed-form cost model in every case: `1710, 1170, 630, 390, 270, 210, 150, 690` for the non-overlapped variants (`Σ_pixels Σ_groups (IN_C*ceil(NTAPS/P_K) + active_c)`) and `303` for the overlapped OVL variant (`NGROUPS*CALC + active_last = 30*10 + 3`). The `P_OC2`/`P_OC3` clones differ from `P_OC1` only at line 19; the TK variants are a single clean parameterized tap-parallel refactor with correct masking/loop-exit for non-divisible `K_H*K_W` (9/2, 4/3, 6/5, 2/3, etc.); the OVL variant's double-buffer bookkeeping, ordering, freeze, reset-cancel and done-pulse logic are sound by static trace, with the freeze corner flagged as untested. No SUSPECT variants; remaining items are documentation (stale comments in TK9/P_OC2_TK2), test coverage (OVL freeze test), and pending synthesis artifacts/timing for the six TK/OVL variants.
+
+---
+
+## Post-audit addendum (2026-12-16, appended at final packaging)
+
+This addendum records the state after the audit snapshot above; the audit body is kept as written.
+
+- V3/V4 are resolved observationally: all six TK/OVL variants were synthesized with Genus/GPDK045 at 10 ns and are
+  timing-MET (P_OC3_TK2 slack +0.521 ns, P_OC3_TK3 +0.002 ns, P_OC3_TK5 +0.000 ns, P_OC3_TK9 +0.000 ns,
+  P_OC2_TK2 +0.005 ns, P_OC3_TK2_OVL +0.023 ns; areas 30,123.4 / 39,591.9 / 58,228.1 / 95,090.1 / 25,149.5 /
+  33,151.4 um^2). Complete `dse_<cfg>/` archives exist for all 9 configurations, with 10/10-passing sim logs.
+- V1 (stale header comment "default 2*3 = 6 multipliers" in P_OC3_TK9 and P_OC2_TK2) remains in the frozen RTL
+  snapshots; we kept the RTL files byte-identical to the simulated/synthesized versions rather than editing comments
+  after synthesis. The actual defaults (P_OC3_TK9: 3x9=27; P_OC2_TK2: 2x2=4) are correctly described in the report.
+- V2 (OVL CALC bank-busy freeze path not exercised by the public 10-case suite) remains an untested corner in the
+  public testbench; it is unchanged and documented, no functional failure was observed.
+- V5/V6 remain as NOTE-level documentation observations. All 9 variants passed the full 10/10 suite.

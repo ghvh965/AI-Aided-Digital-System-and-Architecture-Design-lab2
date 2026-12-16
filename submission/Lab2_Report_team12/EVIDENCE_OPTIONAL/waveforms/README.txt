@@ -49,9 +49,10 @@ $dumpvars(0, pipeline_0). VCD timescale: 100 ps; clock period = 50 VCD units = 5
             (mem2proc_response=1 in cycle 51); cycle 51 dmem BUS_LOAD 0x1008 (load-use
             hazard already gave load_use_stall=1 in cycle 50 and id_ex_valid_inst=0 in
             cycles 51-55); cycle 52 mem2proc_response=2 -> load accepted with tag 2
-            (mem_stage_0.state=S_WAIT, tag=2); cycles 52-55 mem_stall_w=1 freezes the
-            pipeline (if_stage_pc=0x18 held, IF/ID and EX/MEM held, mem_wb_valid_inst=0
-            bubble); cycle 56 mem2proc_tag=2 returns mem2proc_data=0xa, mem_stall_w=0 and
+            (mem_stage_0.state=S_WAIT, tag=2); cycles 51-55 mem_stall_w=1 for the load
+            (cycle 51 request + cycles 52-55 wait): if_stage_pc=0x18 held, IF/ID and
+            EX/MEM held (cycles 51-55), mem_wb_valid_inst=0 bubble (cycles 52-55);
+            cycle 56 mem2proc_tag=2 returns mem2proc_data=0xa, mem_stall_w=0 and
             the load commits (pipeline_commit_wr_en=1, pipeline_commit_wr_data=0xa).
             In the waveform mem_stall_w is high over cycles 50-55 (continuous intervals
             50.0-50.7 and 51.0-55.7; it dips for 0.3 cycle at the end of the store when the
@@ -60,12 +61,15 @@ $dumpvars(0, pipeline_0). VCD timescale: 100 ps; clock period = 50 VCD units = 5
 
 4. Files and sizes (bytes)
    results/vcd/lab21_04-branch.vcd          1447607
-   results/vcd/lab21_05-loop.vcd            1181835
-   results/vcd/lab21_12-copy.vcd             263883
+   results/vcd/lab21_05-loop.vcd            1181675
+   results/vcd/lab21_12-copy.vcd             263724
+   results/vcd/lab22_C03.vcd                 736564  (Synopsys VCS dump; provenance in EVIDENCE_OPTIONAL/lab2_2/vcs_check/README.txt)
    results/vcd/README.txt                    this file
-   report/vcd_plot_lab21.py                   27377  (604 lines)
-   report/assets/wave_lab21_branch.png       171223  (2400 x 999 px, 150 dpi)
-   report/assets/wave_lab21_mem.png          276063  (2400 x 1468 px, 150 dpi)
+   report/vcd_plot_lab21.py                   34804  (791 lines)
+   report/vcd_plot_lab22.py                   34439  (889 lines)
+   report/assets/wave_lab21_branch.png       288173  (2400 x 1187 px, 150 dpi)
+   report/assets/wave_lab21_mem.png          506560  (2400 x 1812 px, 150 dpi)
+   report/assets/lab22_wave_C03.png          478083  (2550 x 1729 px, 150 dpi)
 
 5. Regeneration
    python report/vcd_plot_lab21.py             # both figures (also runs sanity assertions)

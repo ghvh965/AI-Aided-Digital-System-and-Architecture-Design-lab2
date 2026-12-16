@@ -53,7 +53,7 @@ Optimized version:
   cycles/instructions to baseline `sim_pipe-fwd`, CPI identical)
 - Results saved at `results/lab2_1/sim_pipe-alusub/{summary.json,cases.csv}`.
 
-## Expected area impact (synthesis not run here)
+## Synthesis result (Genus, 30 ns, GPDK045: Cell Area 147,743.906 um^2, 32,774 cells, worst slack +19.194 ns, MET, eligible=true; results/lab2_1/dse_pipe-alusub/)
 - Removes 4 of 5 dedicated comparators (~64-bit each), one dedicated subtractor
   mux, two of three barrel shifters (left + arithmetic), and duplicated bitwise
   gates; adds a small control/mux network and 65-bit adder width (+1 bit).

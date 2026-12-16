@@ -10,3 +10,4 @@ simv*
 
 # large reference data (~560 MB) stays in Downloads, not tracked in git
 lab2/lab2_1/golden_result/
+results/verify/*_repro_zip/extracted/

@@ -1,0 +1,112 @@
+{
+  "programs": [
+    {
+      "name": "h01-ble",
+      "assembled": true,
+      "sim_rc": 0,
+      "elapsed_s": 0.57,
+      "ok": true,
+      "metrics": {
+        "cycles": 214,
+        "instructions": 51,
+        "terminal_status": 2
+      }
+    },
+    {
+      "name": "h02-jmp",
+      "assembled": true,
+      "sim_rc": 0,
+      "elapsed_s": 0.57,
+      "ok": true,
+      "metrics": {
+        "cycles": 150,
+        "instructions": 31,
+        "terminal_status": 2
+      }
+    },
+    {
+      "name": "h03-shift-edge",
+      "assembled": true,
+      "sim_rc": 0,
+      "elapsed_s": 0.57,
+      "ok": true,
+      "metrics": {
+        "cycles": 170,
+        "instructions": 41,
+        "terminal_status": 2
+      }
+    },
+    {
+      "name": "h04-cmp-edge",
+      "assembled": true,
+      "sim_rc": 0,
+      "elapsed_s": 0.57,
+      "ok": true,
+      "metrics": {
+        "cycles": 194,
+        "instructions": 47,
+        "terminal_status": 2
+      }
+    },
+    {
+      "name": "h05-mem-negdisp",
+      "assembled": true,
+      "sim_rc": 0,
+      "elapsed_s": 0.57,
+      "ok": true,
+      "metrics": {
+        "cycles": 141,
+        "instructions": 29,
+        "terminal_status": 2
+      }
+    },
+    {
+      "name": "h06-pseudos",
+      "assembled": true,
+      "sim_rc": 0,
+      "elapsed_s": 0.57,
+      "ok": true,
+      "metrics": {
+        "cycles": 229,
+        "instructions": 50,
+        "terminal_status": 2
+      }
+    },
+    {
+      "name": "h07-large-branch",
+      "assembled": true,
+      "sim_rc": 0,
+      "elapsed_s": 0.57,
+      "ok": true,
+      "metrics": {
+        "cycles": 37,
+        "instructions": 6,
+        "terminal_status": 2
+      }
+    },
+    {
+      "name": "h08-illegal-ldah",
+      "assembled": true,
+      "sim_rc": 0,
+      "elapsed_s": 0.57,
+      "ok": true,
+      "metrics": {
+        "cycles": 18,
+        "instructions": 2,
+        "terminal_status": 3
+      }
+    },
+    {
+      "name": "h09-illegal-cmoveq",
+      "assembled": true,
+      "sim_rc": 0,
+      "elapsed_s": 0.57,
+      "ok": true,
+      "metrics": {
+        "cycles": 18,
+        "instructions": 2,
+        "terminal_status": 3
+      }
+    }
+  ]
+}

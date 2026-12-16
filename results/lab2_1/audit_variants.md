@@ -575,3 +575,19 @@ timing assumption is the same as baseline F-03.
   (`all_cases_passed=true`, `test_count=56`, 0 failed cases in every `summary.json`).
 - `sim_pipe-fwd_vcs` (baseline cross-simulator run, VCS, mean CPI 3.1601, 56/56) exists as an additional
   sanity check of the baseline; no VCS cross-run exists for the variants.
+
+---
+
+## Post-audit addendum (2026-12-16, appended at final packaging)
+
+This addendum records the state after the audit snapshot above; the audit body is kept as written.
+
+- The audit snapshot covered 12 variants; the final DSE set has 14 configurations. The late-arriving 4-way combined
+  variant `pipe-combo` (alusub+bid+earlyld+nohaz) was **not** part of this variant audit; it was reviewed separately
+  (see `results/verify/rtl_review_final_lab21.md`) and passed the full 56/56 suite (mean CPI 2.824732).
+- Findings N-08 and N-10 (no synthesis results for variants yet) are resolved: all 14 configurations were synthesized
+  with Genus/GPDK045 at 30 ns; all are timing-MET and eligible (`results/lab2_1/dse_<cfg>/`), and the final report
+  compares them. `pipe-alusub` synthesis: 147,743.906 um^2, 32,774 cells, slack +19.194 ns.
+- Findings N-01..N-07 and N-09 are RTL observations that remain as recorded; no RTL was changed after the audit.
+- Wall-clock note: the "variants appeared progressively" section describes the audit-time workspace; the final
+  workspace contains all 14 config RTL snapshots and simulation/synthesis summaries.

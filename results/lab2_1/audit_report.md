@@ -110,3 +110,15 @@
 **PASS with notes（级联通过，附 1 项 MINOR 潜在健壮性问题与 7 项 NOTE）。**
 
 被审 `rtl_pipe-fwd` 快照与规范在顶层接口、提交/错误语义、指令集子集译码执行、5 级流水冒险/前递/停顿/重定向、总线仲裁、icache 填充门控、mem FSM、DSE 边界、可综合风格及验收规则上均一致；已有 56/56 全通过记录（`mean_cpi=3.1601`，面积 `150491.32 µm²`，时序 `MET`，`worst_slack=18.944 ns`），且无作弊迹象、给定模块未修改。唯一 MINOR 项 F-01（HALT/非法后未冻结年轻指令，理论上允许紧随其后的 store 在报错同拍产生内存副作用）未被 56 例触发，不阻塞验收，但建议在后续版本修复以提升体系结构严谨性。
+
+---
+
+## Post-audit addendum (2026-12-16, appended after final packaging)
+
+- The audit-time F-07 observation has been resolved: the workspace `lab2/lab2_1/verilog/pipeline.v` (and the whole 9-file
+  `lab2/lab2_1/verilog/` tree) was restored to the audited baseline snapshot `results/lab2_1/rtl_pipe-fwd/`
+  (sha256 of pipeline.v `03b0386f...`), matching `sim_pipe-fwd`/`dse_pipe-fwd` (`rtl_fingerprint 06bee11...`).
+  The clean-room reproduction and the VCS cross-check both ran on exactly this audited baseline.
+- `lab2/lab2_1/golden_result` is intentionally absent from the local mirror (a symlink on the node); the original
+  given package remains in `Downloads/lab2/lab2`.
+- All findings F-01 (MINOR) and F-02..F-08 (NOTE) remain as recorded; no RTL changes were made after the audit.

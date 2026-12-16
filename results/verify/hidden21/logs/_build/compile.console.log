@@ -1,0 +1,85 @@
+COMMAND: ['xrun', '-64bit', '-sv', '-elaborate', '-top', 'testbench', '-snapshot', 'hid', '-xmlibdirname', '/home/s2400012891/vfy_hidden21/build_hidden/xcelium.d', '-l', '/home/s2400012891/vfy_hidden21/build_hidden/compile.log', '+incdir+/home/s2400012891/vfy_hidden21', '+incdir+/home/s2400012891/vfy_hidden21/verilog', '+incdir+/home/s2400012891/vfy_hidden21/testbench', '/home/s2400012891/vfy_hidden21/build_hidden/compile_unit.sv']
+TOOL:	xrun(64)	21.09-s013: Started on Dec 16, 2026 at 13:38:48 UTC
+xrun(64): 21.09-s013: (c) Copyright 1995-2022 Cadence Design Systems, Inc.
+file: /home/s2400012891/vfy_hidden21/build_hidden/compile_unit.sv
+	module worklib.pipeline:v
+		errors: 0, warnings: 0
+	module worklib.regfile:v
+		errors: 0, warnings: 0
+	module worklib.icache:v
+		errors: 0, warnings: 0
+	module worklib.if_stage:v
+		errors: 0, warnings: 0
+	module worklib.id_stage:v
+		errors: 0, warnings: 0
+	module worklib.ex_stage:v
+		errors: 0, warnings: 0
+	module worklib.mem_stage:v
+		errors: 0, warnings: 0
+	module worklib.wb_stage:v
+		errors: 0, warnings: 0
+	module worklib.cachemem128x64:v
+		errors: 0, warnings: 0
+	module worklib.mem:v
+		errors: 0, warnings: 0
+	module worklib.testbench:sv
+		errors: 0, warnings: 0
+xmvlog: *W,SPDUSD: Include directory /home/s2400012891/vfy_hidden21 given but not used.
+xmvlog: *W,SPDUSD: Include directory /home/s2400012891/vfy_hidden21/verilog given but not used.
+xmvlog: *W,SPDUSD: Include directory /home/s2400012891/vfy_hidden21/testbench given but not used.
+	Total errors/warnings found outside modules and primitives:
+		errors: 0, warnings: 3
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		testbench
+xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+    $readmemh(program_path, memory.unified_memory);
+                                                |
+xmelab: *W,MEMODR (../testbench/testbench.sv,117|48): $readmem default memory order incompatible with IEEE1364.
+	Building instance overlay tables: .
+        loaded_data[i]     = unified_memory[proc2mem_addr[63:3]];
+                                                        |
+xmelab: *W,BIGWIX (../testbench/mem.v,81|56): Memory index truncation.
+        unified_memory[proc2mem_addr[63:3]]=proc2mem_data;
+                                   |
+xmelab: *W,BIGWIX (../testbench/mem.v,85|35): Memory index truncation.
+................... Done
+	Generating native compiled code:
+		worklib.wb_stage:v <0x4e92eccf>
+			streams:   2, words:   427
+		worklib.mem_stage:v <0x58bbb1df>
+			streams:  10, words:  3018
+		worklib.ex_stage:v <0x1b2a6261>
+			streams:  12, words:  8257
+		worklib.regfile:v <0x3811c3de>
+			streams:   6, words:  2800
+		worklib.id_stage:v <0x5b316b3e>
+			streams:   2, words: 15472
+		worklib.cachemem128x64:v <0x2d562563>
+			streams:   7, words:  3382
+		worklib.icache:v <0x3c4aed9d>
+			streams:  11, words:  4920
+		worklib.if_stage:v <0x2dc8a9b3>
+			streams:   4, words:  1663
+		worklib.pipeline:v <0x74504622>
+			streams:  71, words: 32531
+		worklib.testbench:sv <0x744788ed>
+			streams:  11, words: 25428
+		worklib.mem:v <0x3a2b02fc>
+			streams:   4, words:  3897
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                   Instances  Unique
+		Modules:                  11      11
+		Registers:               101     101
+		Scalar wires:             60       -
+		Vectored wires:           88       -
+		Always blocks:            22      22
+		Initial blocks:            7       7
+		Cont. assignments:        51     116
+		Pseudo assignments:       12      12
+		Simulation timescale:  100ps
+	Writing initial simulation snapshot: worklib.hid:sv
+TOOL:	xrun(64)	21.09-s013: Exiting on Dec 16, 2026 at 13:38:48 UTC  (total: 00:00:00)

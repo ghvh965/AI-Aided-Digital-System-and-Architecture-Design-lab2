@@ -115,4 +115,4 @@ Other frame lines:
 -------------------------
 C:\Users\DELL\Documents\Qoder\2026-12-16\347c81ab\results\lab2_2\cleanroom_repro\README.txt   (this file)
 C:\Users\DELL\Documents\Qoder\2026-12-16\347c81ab\results\lab2_2\cleanroom_repro\sim.log
-  sha256: 1d1e41110ebec99405559dc049d19c7575b35c50efa63964b610149fa2c101a4 (108 lines, warning lines filtered)
+  sha256: 1d1e41110ebec99405559dc049d19c7575b35c50efa63964b610149fa2c101a4 (108 lines; extracted with grep -v warning, 3 testbench *W lines remain in sim.log)

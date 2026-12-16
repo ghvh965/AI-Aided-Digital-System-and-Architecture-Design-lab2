@@ -1,0 +1,92 @@
+xrun(64): 21.09-s013: (c) Copyright 1995-2022 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	21.09-s013: Started on Dec 16, 2026 at 13:36:49 UTC
+xrun
+	-64bit
+	-sv
+	-top tb_hidden
+	-define P_IN_H=4
+	-define P_IN_W=4
+	-define P_IN_C=2
+	-define P_OUT_C=2
+	-define P_K_H=3
+	-define P_K_W=3
+	-define P_STRIDE=1
+	-define P_PAD=1
+	-f files.f
+		../../conv_accel.v
+		../../tb_hidden.sv
+	-l run.log
+file: ../../conv_accel.v
+	module worklib.conv_accel:v
+		errors: 0, warnings: 0
+file: ../../tb_hidden.sv
+	module worklib.tb_hidden:sv
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_hidden
+xmelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.conv_accel:v <0x599761f9>
+			streams:  22, words: 12771
+		worklib.tb_hidden:sv <0x0fc2edcb>
+			streams:   8, words: 29877
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 2       2
+		Registers:              51      51
+		Scalar wires:            9       -
+		Vectored wires:          3       -
+		Always blocks:           3       3
+		Initial blocks:          2       2
+		Cont. assignments:       1       4
+		Pseudo assignments:      1       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_hidden:sv
+Loading snapshot worklib.tb_hidden:sv .................... Done
+xmsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+xcelium> source /opt/eda/Cadence/XCELIUM2109/tools/xcelium/files/xmsimrc
+xcelium> run
+[CASE] IN_H=4 IN_W=4 IN_C=2 OUT_C=2 K_H=3 K_W=3 STRIDE=1 PAD=1 P_OC=1 OUT_H=4 OUT_W=4 NUM_X=32 NUM_W=36 NUM_OUT=32 SEED_X=3 SEED_W=7 BP=0
+[BEAT] idx=0 val=6824 hex=00001aa8
+[BEAT] idx=1 val=16568 hex=000040b8
+[BEAT] idx=2 val=24447 hex=00005f7f
+[BEAT] idx=3 val=-28932 hex=ffff8efc
+[BEAT] idx=4 val=-31391 hex=ffff8561
+[BEAT] idx=5 val=-382 hex=fffffe82
+[BEAT] idx=6 val=-11197 hex=ffffd443
+[BEAT] idx=7 val=39111 hex=000098c7
+[BEAT] idx=8 val=10681 hex=000029b9
+[BEAT] idx=9 val=6576 hex=000019b0
+[BEAT] idx=10 val=-11915 hex=ffffd175
+[BEAT] idx=11 val=-23430 hex=ffffa47a
+[BEAT] idx=12 val=-25907 hex=ffff9acd
+[BEAT] idx=13 val=26159 hex=0000662f
+[BEAT] idx=14 val=340 hex=00000154
+[BEAT] idx=15 val=1108 hex=00000454
+[BEAT] idx=16 val=7907 hex=00001ee3
+[BEAT] idx=17 val=-10046 hex=ffffd8c2
+[BEAT] idx=18 val=-1117 hex=fffffba3
+[BEAT] idx=19 val=-12822 hex=ffffcdea
+[BEAT] idx=20 val=-22388 hex=ffffa88c
+[BEAT] idx=21 val=29488 hex=00007330
+[BEAT] idx=22 val=10818 hex=00002a42
+[BEAT] idx=23 val=1754 hex=000006da
+[BEAT] idx=24 val=-2651 hex=fffff5a5
+[BEAT] idx=25 val=-6351 hex=ffffe731
+[BEAT] idx=26 val=-11202 hex=ffffd43e
+[BEAT] idx=27 val=-6686 hex=ffffe5e2
+[BEAT] idx=28 val=-14682 hex=ffffc6a6
+[BEAT] idx=29 val=11221 hex=00002bd5
+[BEAT] idx=30 val=12592 hex=00003130
+[BEAT] idx=31 val=-15804 hex=ffffc244
+[SUMMARY] received=32 expected=32 stalls=0 cycles=608 errors=0
+[RESULT] PASS
+Simulation complete via $finish(1) at time 6816 NS + 0
+/home/s2400012891/vfy_hidden22/tb_hidden.sv:268         $finish;
+xcelium> exit
+TOOL:	xrun(64)	21.09-s013: Exiting on Dec 16, 2026 at 13:36:49 UTC  (total: 00:00:00)

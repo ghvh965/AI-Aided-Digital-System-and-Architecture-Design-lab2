@@ -364,7 +364,7 @@ def representative_matrices(cfgs):
     base = cfgs["pipe-fwd"]
     sel = ["05-loop.s", "07-btest1.s", "12-copy.s", "06-mult-lda.s",
            "10-mult-ldq.s", "13-matrix.s", "objsort.s", "bubble_test.s",
-           "all_JL.s", "merge_sort.s", "strcpyw.s", "03-mult-add_short.s",
+           "all_JL.s", "merge_sort.s", "strcpyw.s", "00-mult-add_short.s",
            "03-mult-add.s", "03-mult-stall.s", "03-mult-add-parallel.s",
            "01-noop.s", "04-branch.s"]
     pv = [v for v in ("pipe-earlyld", "pipe-bid", "pipe-nohaz", "pipe-nofwd", "serial") if v in cfgs]
