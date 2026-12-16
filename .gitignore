@@ -1,0 +1,12 @@
+# simulation / synthesis outputs
+build/
+__pycache__/
+*.pyc
+*.vcd
+csrc/
+*.daidir/
+xcelium.d/
+simv*
+
+# large reference data (~560 MB) stays in Downloads, not tracked in git
+lab2/lab2_1/golden_result/

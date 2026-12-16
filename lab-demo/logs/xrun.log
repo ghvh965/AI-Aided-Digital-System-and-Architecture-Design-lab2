@@ -1,0 +1,57 @@
+xrun(64): 21.09-s013: (c) Copyright 1995-2022 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	21.09-s013: Started on Dec 16, 2026 at 11:50:23 UTC
+xrun
+	-64bit
+	../rtl/counter4.v
+	../tb/tb_counter4.v
+	-l xrun.log
+file: ../rtl/counter4.v
+	module worklib.counter4:v
+		errors: 0, warnings: 0
+file: ../tb/tb_counter4.v
+	module worklib.tb_counter4:v
+		errors: 0, warnings: 0
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		tb_counter4
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.counter4:v <0x4f51270a>
+			streams:   2, words:   463
+		worklib.tb_counter4:v <0x520703d0>
+			streams:   5, words: 13049
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 2       2
+		Registers:               8       8
+		Scalar wires:            3       -
+		Vectored wires:          1       -
+		Always blocks:           2       2
+		Initial blocks:          2       2
+		Pseudo assignments:      1       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_counter4:v
+Loading snapshot worklib.tb_counter4:v .................... Done
+xcelium> source /opt/eda/Cadence/XCELIUM2109/tools/xcelium/files/xmsimrc
+xcelium> run
+pass  [reset] @12000: q=0000
+pass  [hold_en0] @40000: q=0000
+pass  [count1] @50000: q=0001
+pass  [count2] @60000: q=0010
+pass  [count3] @70000: q=0011
+pass  [pause] @80000: q=0011
+pass  [count4] @90000: q=0100
+pass  [countF] @200000: q=1111
+pass  [wrap0] @210000: q=0000
+pass  [wrap1] @220000: q=0001
+pass  [async_rst] @233000: q=0000
+----------------------------------
+RESULT: PASS (11 checks)
+----------------------------------
+Simulation complete via $finish(1) at time 233 NS + 0
+../tb/tb_counter4.v:75         $finish;
+xcelium> exit
+TOOL:	xrun(64)	21.09-s013: Exiting on Dec 16, 2026 at 11:50:28 UTC  (total: 00:00:05)

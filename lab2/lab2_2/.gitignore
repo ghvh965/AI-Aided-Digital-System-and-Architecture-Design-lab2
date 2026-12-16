@@ -1,0 +1,6 @@
+/build/
+/conv_sim
+/conv_accel.vcd
+/xrun.history
+/xrun.key
+__pycache__/
