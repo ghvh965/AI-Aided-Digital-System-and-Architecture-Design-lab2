@@ -1,0 +1,2 @@
+name,status,cell_count,cell_area_um2,worst_slack_ns,timing_met,clock_period_ns,mean_cpi,eligible,rtl_fingerprint,comparison_fingerprint,run_directory
+iter-mul8,ok,32208,144848.474,19.354,True,30.0,3.6307777361059905,True,14f3b7f0d67e5c674fe119002f06d7c3c4e5422e1ea67abe0333400c06d6300c,93bc617972ec7ed8107d6d33767297c5fc3ff5a202b526f07903b3e59f45b085,/home/s2400012891/var_mul8/build/dse/runs/iter-mul8_20261216T125144Z_30bb3d9a

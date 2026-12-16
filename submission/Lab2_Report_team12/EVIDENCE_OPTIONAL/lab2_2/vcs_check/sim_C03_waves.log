@@ -1,0 +1,14 @@
+Command: /home/s2400012891/var_vcs22/build/vcs/./simv +case=C03 +vcd -l sim.log
+Chronologic VCS simulator copyright 1991-2020
+Contains Synopsys proprietary information.
+Compiler version Q-2020.03-SP2-7_Full64; Runtime version Q-2020.03-SP2-7_Full64;  Dec 16 12:48 2026
+[FRAME] C03 frame 1: 90 outputs in 1973 cycles
+[FRAME] C03 frame 2: 90 outputs in 1973 cycles
+[PASS] C03 padding_and_backpressure
+TEST CASE C03 PASSED
+$finish called from file "src/conv_accel_tb.sv", line 499.
+$finish at simulation time 41306 ns
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 41306000 ps
+CPU Time:      0.960 seconds;       Data structure size:   0.1Mb
+Wed Dec 16 12:48:33 2026

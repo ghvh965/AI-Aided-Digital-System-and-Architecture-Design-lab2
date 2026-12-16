@@ -1,0 +1,2 @@
+name,status,cell_count,cell_area_um2,worst_slack_ns,timing_met,clock_period_ns,architecture_params,run_directory
+P_OC3_TK2_OVL,ok,11000,33151.36,0.023,True,10.0,{},/home/s2400012891/var_ovl22/build/dse/runs/P_OC3_TK2_OVL_20261216T130336Z_6bd93725

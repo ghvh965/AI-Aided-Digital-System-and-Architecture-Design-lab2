@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "pipe-alusub",
+  "status": "ok",
+  "clock_period_ns": 30.0,
+  "rtl_fingerprint": "f86a995557e134045504838cd7de9fbd268f644740856774b2b2961ecb5e6805",
+  "run_directory": "/home/s2400012891/var_alusub/build/dse/runs/pipe-alusub_20261216T130008Z_8f206d46",
+  "library_reused": false,
+  "mean_cpi": 3.160133088038037,
+  "eligible": true,
+  "functional_test": "passed_56_of_56",
+  "eligibility_reasons": [],
+  "validation_fingerprint": "bedbd8b4b8569f295087aafaed367ce0ee30e0c5a8d8eb9b51d6b24cbe152b67",
+  "simulation_summary_sha256": "5c58ec5740ff188e8ca16a5dc085a97b1f00466d04bb8c42a56abb81256a5e1b",
+  "comparison_fingerprint": "93bc617972ec7ed8107d6d33767297c5fc3ff5a202b526f07903b3e59f45b085",
+  "mapped_top": "core_area",
+  "cell_count": 32774,
+  "cell_area_um2": 147743.906,
+  "worst_slack_ns": 19.194,
+  "timing_met": true
+}

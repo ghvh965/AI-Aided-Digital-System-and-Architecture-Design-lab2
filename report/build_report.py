@@ -18,7 +18,7 @@ REP = ROOT / "report"
 ASSETS = REP / "assets"
 ASSETS.mkdir(parents=True, exist_ok=True)
 OUT_HTML = REP / "lab2_report.html"
-OUT_PDF = REP / "Lab2_Report_teamXX.pdf"
+OUT_PDF = REP / "Lab2_Report_team12.pdf"
 
 
 def lj(p):
@@ -292,11 +292,11 @@ li { margin:2px 0; }
 today = date.today().isoformat()
 
 body = f"""
-<h1>基于 AI 的数字系统设计 —— Lab 2 实验报告</h1>
-<div class="meta">Team XX（提交前请替换为本组编号） · 日期 {today} · 工具链：Qoder AI Agent（本机）+ XLAB 节点（Cadence Xcelium / Synopsys VCS / Cadence Genus, GPDK045）</div>
+<h1>基于 AI 的数字系统设计：Lab 2 实验报告</h1>
+<div class="meta">第 12 组（Team 12） · 日期 {today} · 工具链：Qoder AI Agent（本机）+ XLAB 节点（Cadence Xcelium / Synopsys VCS / Cadence Genus, GPDK045）</div>
 
 <h2>1. 概述与 AI 协作方式</h2>
-<p>本实验完成 Lab 2 的两部分内容：<b>lab2_1</b> —— 用 AI 实现 Alpha 教学指令子集的 5 级流水 CPU（if/id/ex/mem/wb/pipeline 六个模块，56 个公开测试程序全量通过）；<b>lab2_2</b> —— 参数化二维卷积加速核（输出驻留寄存器缓冲 + 参数化并行 MAC 阵列，10 个公开测试用例全量通过）。在功能实现之外，两部分均按统一约束（lab2_1: 30 ns 理想时钟；lab2_2: 10 ns 理想时钟；GPDK045 typical 1.2 V 25°C，Genus medium effort）完成设计空间探索（DSE），给出面积-性能帕累托前沿及取舍分析。</p>
+<p>本实验完成 Lab 2 的两部分内容：<b>lab2_1</b>：用 AI 实现 Alpha 教学指令子集的 5 级流水 CPU（if/id/ex/mem/wb/pipeline 六个模块，56 个公开测试程序全量通过）；<b>lab2_2</b>：参数化二维卷积加速核（输出驻留寄存器缓冲 + 参数化并行 MAC 阵列，10 个公开测试用例全量通过）。在功能实现之外，两部分均按统一约束（lab2_1: 30 ns 理想时钟；lab2_2: 10 ns 理想时钟；GPDK045 typical 1.2 V 25°C，Genus medium effort）完成设计空间探索（DSE），给出面积-性能帕累托前沿及取舍分析。</p>
 <p><b>AI 工作流</b>：本机 Qoder Agent 编写/审查 RTL 与脚本 → scp 同步至 XLAB 节点 → Cadence Xcelium（主仿真器）逐例运行并对照 golden 提交记录/内存/终止状态 → 失败时解析 commit.diff、pipeline.out 与内存总线监视定位根因并迭代修复 → Synopsys VCS 交叉验证与洁净室复现 → Cadence Genus 综合测量面积/时序 → 多子 agent 并行探索微架构与参数变体（流水线转发/停顿、分支解析阶段、提前访存、迭代乘法器位宽扫描、ALU 资源共享；卷积核输出通道并行度 P_OC × 核抽头并行度 P_K × 双缓冲重叠）。全程使用 git 管理（本地仓库 + GitHub 远端，LF 规范），关键里程碑提交。</p>
 <p><b>合规性</b>：未修改任何给定支持模块（regfile.v / icache.v / cachemem.v）、sys_defs.vh、testbench、mem.v、run/dse 脚本或 golden_result；节点与工作区 22 个给定文件的 SHA-256 与原始包逐一比对一致；lab2_1/lab2_2 均通过洁净室复现（仅覆盖提交模块到原始包，结果与提交一致）。</p>
 
@@ -307,9 +307,9 @@ body = f"""
 <h3>2.2 微架构（基线 pipe-fwd）</h3>
 <ul>
 <li><b>流水级</b>：IF（icache 取指、按 PC[2] 选指令字、taken 分支冲刷与 PC 重定向）→ ID（译码 + 内嵌 regfile，读端口含 WB 内部前递）→ EX（操作数选择、64 位 ALU、分支条件/目标、链接值）→ MEM（共享总线访存 FSM）→ WB（写回与提交记录/终止状态）。</li>
-<li><b>转发</b>：EX 操作数三路转发——EX/MEM 的 <code>mem_result_w</code>（load 数据在释放拍有效）、MEM/WB 的 <code>mem_wb_result</code>、以及 <code>wb_hold</code>（最近一次提交写回值的保持寄存器，保证 mem_stall 冻结期间转发源不丢失）。</li>
-<li><b>冒险与停顿</b>：load-use 1 拍气泡（<code>load_use_stall</code>）；访存等待期 <code>mem_stall_w</code> 全局冻结 IF/ID、ID/EX、EX/MEM 并给 MEM/WB 插气泡；分支在 EX 解析，taken 时冲刷 IF/ID+ID/EX 并重定向（惩罚 2 拍）；取指未命中时保持 PC、向 IF/ID 注入气泡。</li>
-<li><b>存储器接口</b>：单一共享总线，dmem 优先仲裁；响应按归属门控（<code>imem_resp_gated</code> 仅在 icache 命令实际获准的周期有效）；icache 128 行×8 B 直接映射（cachemem128x64）；填充门控——顶层记录已接受的取指请求行地址与 tag（<code>imem_fill_pending/tag/line</code>），只有当返回数据仍匹配当前取指行时才写 cachemem。</li>
+<li><b>转发</b>：EX 操作数三路转发，分别是 EX/MEM 的 <code>mem_result_w</code>（load 数据在释放拍有效）、MEM/WB 的 <code>mem_wb_result</code>、以及 <code>wb_hold</code>（最近一次提交写回值的保持寄存器，保证 mem_stall 冻结期间转发源不丢失）。</li>
+<li><b>冒险与停顿</b>：load-use 1 拍气泡（<code>load_use_stall</code>）；访存等待期 <code>mem_stall_w</code> 全局冻结 IF/ID、ID/EX、EX/MEM 并给 MEM/WB 插气泡；分支在 EX 解析，taken 时冲刷 IF/ID+ID/EX 并重定向（惩罚 2 拍）；取指未命中时保持 PC、向 IF/ID 注入气泡）。</li>
+<li><b>存储器接口</b>：单一共享总线，dmem 优先仲裁；响应按归属门控（<code>imem_resp_gated</code> 仅在 icache 命令实际获准的周期有效）；icache 128 行×8 B 直接映射（cachemem128x64）；填充门控（顶层记录已接受的取指请求行地址与 tag（<code>imem_fill_pending/tag/line</code>），只有当返回数据仍匹配当前取指行时才写 cachemem。</li>
 <li><b>访存 FSM</b>：mem_stage 两态（S_IDLE/S_WAIT）：请求在 S_IDLE 周期发出，store 在内存接受（response≠0）当拍完成，load 记录 tag 后等 <code>Dmem2proc_tag==tag</code> 取数（4 拍存储延迟）；load 在 MEM 级停留 5 拍、store 1 拍。</li>
 <li><b>提交/终止</b>：MEM/WB 级输出 <code>pipeline_completed_insts</code>（0/1）、<code>pipeline_commit_NPC=PC+4</code>、wr_en/idx/data；HALT 作为一条提交指令（无写回）并在同拍给出 <code>pipeline_error_status=HALTED_ON_HALT</code>；非法指令不提交并给出 <code>HALTED_ON_ILLEGAL</code>。</li>
 </ul>
@@ -327,8 +327,10 @@ body = f"""
 
 <h3>2.4 全量测试结果</h3>
 <p>基线 pipe-fwd 在 Xcelium 下 <b>ALL TEST CASES PASSED (56/56)</b>，56 例等权 <b>mean CPI = {f3(base21.get('cpi'), 9)}</b>（总指令数 169,659；4 例以非法指令终止的用例不计非法指令，HALT 计入）。错误注入与测试覆盖了：加载-使用相关、分支依赖 load、存储数据前递、X 传播检查、存储器对齐/范围检查、HALT 提交与错误状态语义等。</p>
+<p><b>CPI 结构分析</b>（详见 results 下笔记 lab21_case_cpi_analysis）：等权平均下短程序的固定流水开销权重很大（如 00-halt/halt 单条 HALT 指令 CPI=10，前 10 个高 CPI 用例贡献 mean CPI 的约 34%）；长程序中 <b>I-cache 行缺失是最大结构性开销</b>（128 行×8 B 直接映射，每次缺失约 6 拍；例如 03-mult-add-parallel 的 40115 周期中约 30078 拍为取指缺失）；<b>访存密集的编译型程序是第二大类</b>（load 占 MEM 5 拍、store 1 拍）；取指流中的 not-taken 分支（如 04-branch 500 条 bne）零代价。这解释了各 DSE 变体的收益来源：earlyld/nohaz 针对访存停顿，bid 针对 taken 分支 2→1 拍，iter-mul* 的代价集中在 mulq 密集用例（iter-mul4 与该例 mulq 占比秩相关 ρ=+0.997）。</p>
 {img_tag(f21_cases_png, "图 2-1 基线 pipe-fwd 每例 CPI（最高的 24 例）：分支密集（btest1/2）、取指未命中密集（大程序）、装载/存储密集的编译型程序为主要 CPI 来源", "85%")}
 
+<p><b>交叉验证与审计汇总</b>：lab2_1：Synopsys VCS 全量 56/56 且逐例 cycles/instructions/CPI 与 Xcelium 完全相同（mean CPI 3.160133088038037 逐位一致，rtl_fingerprint/validation_fingerprint 一致）；20 个自造随机汇编程序（算术/逻辑/移位边界/访存/分支/乘法链/mulq 大数/非法指令终止）在 pipe-nofwd、iter-mul8、iter-mul1 上与基线逐拍 writeback.out/memory.out 文本完全一致（0 失配）；洁净室复现（原始给定文件 + 仅覆盖提交的六个模块）56/56 且 cases.csv 逐字节一致；独立审计 0 BLOCKER / 0 MAJOR（1 MINOR：HALT/非法指令后未冻结其后 1 条在途指令可能的访存，56 例未触发；另有 wb_hold 冗余转发源、store 完成判定依赖仿真器时序等 NOTE 级说明）。lab2_2：VCS 10/10 且帧周期与 Xcelium 一致（1710/1710/1710）；洁净室复现 10/10；行为模型随机验证覆盖 2220 组合法参数与非整除掩码情形，周期精确；变体审计 6 PASS-with-tests + 3 PASS-with-notes、0 SUSPECT。</p>
 <h3>2.5 设计空间探索（面积 vs 平均 CPI）</h3>
 <p>统一条件：Genus GPDK045 typical 1.2 V 25°C、30 ns 理想时钟、medium effort、2 CPU、综合边界 <code>core_area.v</code>；仅将 56/56 全通过且 <code>timing_met=true</code> 的配置计入比较。共完成 <b>{n21}</b> 个配置的综合（另有仿真完成但尚未综合的配置：{sim_only_txt}）。</p>
 <table>
@@ -337,7 +339,7 @@ body = f"""
 </table>
 {img_tag(f21_png, "图 2-2 lab2_1 面积–平均 CPI 散点与帕累托前沿（★为前沿配置）", "78%")}
 <p><b>结论与取舍</b>：本次候选的帕累托前沿为 <b>{front21_s}</b>。最低 CPI 配置：{best_cpi_txt}；最小面积配置：{min_area_txt}。
-普遍规律：(1) <b>转发/冒险</b>：取消转发（pipe-nofwd）仅省去少量多路器与 wb_hold 触发器，面积降幅很小而 CPI 明显上升；取消 load-use 气泡（pipe-nohaz）与分支提前到 ID（pipe-bid）以极小面积代价显著降低 CPI（CPI 分别下降约 {f3(None if not (l21.get('pipe-nohaz',{}).get('cpi')) else 100.0*(1-l21['pipe-nohaz']['cpi']/base21['cpi']),1)}% / {f3(None if not (l21.get('pipe-bid',{}).get('cpi')) else 100.0*(1-l21['pipe-bid']['cpi']/base21['cpi']),1)}%），是最“划算”的性能改进方向；(2) <b>乘法器结构</b>：迭代移位加乘法器用 64/MUL_BITS 拍换取大幅组合乘法器面积节省，MUL_BITS 越小面积越低、乘密集用例 CPI 上升越多（iter-mul1 CPI≈7.82 → iter-mul32≈3.25），呈平滑的帕累托曲线，可按面积预算选点；(3) <b>ALU 资源共享</b>（pipe-alusub）保持 CPI 逐例不变，用于检验组合逻辑复用的面积收益；(4) <b>串行多周期核</b>（serial）省去四组流水寄存器与转发网络，是“最小面积”极端点，CPI≈5.0。</p>
+普遍规律：(1) <b>转发/冒险</b>：取消转发（pipe-nofwd）仅省去少量多路器与 wb_hold 触发器，面积降幅很小而 CPI 明显上升；取消 load-use 气泡（pipe-nohaz）与分支提前到 ID（pipe-bid）以极小面积代价明显降低 CPI（CPI 分别下降约 {f3(None if not (l21.get('pipe-nohaz',{}).get('cpi')) else 100.0*(1-l21['pipe-nohaz']['cpi']/base21['cpi']),1)}% / {f3(None if not (l21.get('pipe-bid',{}).get('cpi')) else 100.0*(1-l21['pipe-bid']['cpi']/base21['cpi']),1)}%），是最“划算”的性能改进方向；(2) <b>乘法器结构</b>：迭代移位加乘法器用 64/MUL_BITS 拍换取大幅组合乘法器面积节省，MUL_BITS 越小面积越低、乘密集用例 CPI 上升越多（iter-mul1 CPI≈7.82 → iter-mul32≈3.25），呈平滑的帕累托曲线，可按面积预算选点；(3) <b>ALU 资源共享</b>（pipe-alusub）保持 CPI 逐例不变，用于检验组合逻辑复用的面积收益；(4) <b>串行多周期核</b>（serial）省去四组流水寄存器与转发网络，是“最小面积”极端点，CPI≈5.0。</p>
 
 <h2 class="pb">3. lab2_2：参数化二维卷积加速核</h2>
 <h3>3.1 计算规则与接口时序</h3>
@@ -357,8 +359,8 @@ body = f"""
 <h3>3.4 全量功能测试结果与波形</h3>
 <p>Xcelium 全量：<b>ALL TEST CASES PASSED (10/10)</b>（C01–C10 全部 PASS；含 C04 忙时忽略写/启动探针、C05 输出停顿中途复位恢复、C03/C06/C07 反压停顿、C06 旧帧残差清零、C07 稀疏角点、C08 正负抵消等）。P_OC=1 基线三帧平均 <b>1710 周期</b>（C09 帧 1 / C10 帧 1 / C10 帧 2 均为 1710）。</p>
 {img_tag(ASSETS/'lab22_wave_C03.png', "图 3-1 卷积核 C03 波形（P_OC=1，窗口 cycles 1945–2004）：两次反压停顿（out_valid=1 且 out_ready=0，out_data 保持 0x34E=846 与 0x3AC=940）与最终握手沿 1973（busy 1→0，done 单拍脉冲）", "95%")}
-{img_tag(ASSETS/'wave_lab21_branch.png', "图 3-2 lab2_1 波形：taken 分支重定向（IF/ID 与 ID/EX 气泡、PC 跳转；baseline 分支 EX 解析 2 拍惩罚）", "92%")}
-{img_tag(ASSETS/'wave_lab21_mem.png', "图 3-3 lab2_1 波形：load 访存握手与 mem_stall 冻结（load 在 MEM 级 5 拍：请求接受→4 拍后数据返回→释放）", "92%")}
+{img_tag(ASSETS/'wave_lab21_branch.png', "图 3-2 lab2_1 波形（05-loop，cycles 21–60）：bgt 指令每 4 拍 taken 一次（redirect=1，黄底），下一拍 IF/ID 与 ID/EX 同时清零（气泡，蓝底），PC 由错误路径 0x10 跳到目标 0x4 并重新填充，这就是 EX 解析分支的 2 拍惩罚", "92%")}
+{img_tag(ASSETS/'wave_lab21_mem.png', "图 3-3 lab2_1 波形（12-copy，cycles 47–56）：cycle 50 STORE 0xa→0x1008；cycle 51 BUS_LOAD 0x1008，cycle 52 mem2proc_response=2 接受并记录 tag，cycles 52–55 mem_stall_w=1 冻结 IF/ID/EX 并给 MEM/WB 插气泡，cycle 56 mem2proc_tag=2 返回 0xa，停顿撤销并提交（注：cycle 50 的 tag 1/0x555 为后台 I-cache 填充）", "92%")}
 
 <h3>3.5 设计空间探索（面积 vs 平均周期数）</h3>
 <p>统一条件：GPDK045 typical 1.2 V 25°C、10 ns 理想时钟、顶层 conv_accel、8 个功能参数固定为默认 benchmark 尺寸（5×6×2, OUT_C=3, 3×3, S=1, PAD=1）；周期指标为 C09 帧 1 / C10 帧 1 / C10 帧 2 三帧平均；仅 10/10 通过且 10 ns 时序满足的配置纳入比较。共综合 <b>{n22}</b> 个配置。</p>
@@ -369,10 +371,10 @@ body = f"""
 {img_tag(f22_png, "图 3-2 lab2_2 面积–平均周期散点与帕累托前沿（★）", "78%")}
 <p><b>周期模型验证</b>：每帧 30 个空间位置（OUT_H=5,OUT_W=6）；每空间位置分 G=⌈OUT_C/P_OC⌉ 组，每组 CALC 拍数 = IN_C·⌈K_H·K_W/P_K⌉，EMIT 拍数 = 该组有效通道数（out_ready=1 时）。默认配置下：P_OC1 = 30×(18+1)=1710；P_OC2 = 30×(18+2)+30×(18+1)=1170；P_OC3 = 30×(18+3)=630；TK2=30×(10+3)=390；TK3=30×(6+3)=270；TK5=30×(4+3)=210；TK9=30×(2+3)=150；P_OC2_TK2=30×(10+2+10+1)=690；OVL=30×10+3=303。全部与实测值逐一吻合（反压用例 C03/C06/C07 因停顿拍数更多，见各配置 sim.log）。</p>
 <p><b>结论与取舍</b>：本次候选的帕累托前沿为 <b>{front22_s}</b>。最小面积配置：{min_area22_txt}；最快周期配置：{best_cyc_txt}。
-(1) <b>P_OC 并行</b>：面积随并行度近线性增长（每通道增加乘法器、权重读多路器、累加器与控制），周期约按 1/P_OC 下降；P_OC=2 因 OUT_C=3 的余数组（1 通道）效率略低。(2) <b>P_K 抽头并行</b>：周期按 ⌈9/P_K⌉ 阶梯下降（390→270→210→150），乘加器数量 P_K·P_OC 与权重读端口面积线性增加，寄存器缓冲（约 912 个存储触发器）在总面积中占较大固定份额，因此并行度越高相对面积增幅越明显。(3) <b>双缓冲重叠 OVL</b>：仅增加一组累加器 bank 与少量控制，把 3 拍 EMIT 开销隐藏到下一组 CALC 中（390→303，-22.3%），面积代价很小，是性价比最高的优化之一；反压时通过冻结 CALC 保证不覆盖未发射结果。(4) 整体上 P_OC×P_K 组合形成清晰的多点帕累托前沿，可按“吞吐优先（TK9 类）/ 均衡（TK2+OVL）/ 省面积（P_OC1）”选择。</p>
+(1) <b>P_OC 并行</b>：面积随并行度近线性增长（每通道增加乘法器、权重读多路器、累加器与控制），周期约按 1/P_OC 下降；P_OC=2 因 OUT_C=3 的余数组（1 通道）效率略低。(2) <b>P_K 抽头并行</b>：周期按 ⌈9/P_K⌉ 阶梯下降（390→270→210→150），乘加器数量 P_K·P_OC 与权重读端口面积线性增加，寄存器缓冲（约 912 个存储触发器）在总面积中占较大固定份额，因此并行度越高相对面积增幅越明显。(3) <b>双缓冲重叠 OVL</b>：仅增加一组累加器 bank 与少量控制，把 3 拍 EMIT 开销隐藏到下一组 CALC 中（390→303，-22.3%），面积代价很小，是性价比最高的优化之一；反压时通过冻结 CALC 保证不覆盖未发射结果。(4) 整体上 P_OC×P_K 组合形成清晰的多点帕累托前沿，可按“吞吐优先（TK9 类）/ 均衡（TK2+OVL）/ 省面积（P_OC1）”选择。(5) <b>时序瓶颈</b>：抽头并行变体的 slack 随 P_K 增大而急剧收窄（TK2:+1.68 ns → TK3:+0.002 ns → TK5:0.000 ns），说明每拍 P_K 深的串行累加链 + 15~27 个并行乘法器已触及 10 ns 约束；若继续提高并行度需改用平衡加法树或插入流水级（审计与 lint 同样提示 constant 除法/取模与深累加链为面积/时序风险点）。
 
 <h2 class="pb">4. 交付物、验证与复现</h2>
-<h3>4.1 提交包内容（Lab2_Report_teamXX.zip）</h3>
+<h3>4.1 提交包内容（Lab2_Report_team12.zip）</h3>
 <ul>
 <li><b>lab2_1/rtl/</b>：六个学生模块（pipeline.v、if_stage.v、id_stage.v、ex_stage.v、mem_stage.v、wb_stage.v，最终基线版本）与 dse_rtl.f（与原始一致）；给定支持模块（regfile.v/icache.v/cachemem.v/sys_defs.vh）未修改（哈希校验记录于 GIVEN_SUPPORT_NOTES.txt）。</li>
 <li><b>lab2_1/configs/&lt;cfg&gt;/</b>：每组 DSE 配置的源码快照（9 文件或差异文件 + 基线补齐）、全量仿真 summary.json/cases.csv、综合 summary.json/summary.csv、run_manifest.json（及 area/timing 报告）。</li>

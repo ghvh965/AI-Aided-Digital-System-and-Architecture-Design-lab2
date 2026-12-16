@@ -1,0 +1,1082 @@
+{
+  "created_utc": "20261216T125248Z",
+  "root": "/home/s2400012891/var_diff1",
+  "variants": [
+    "base",
+    "nofwd",
+    "mul8",
+    "mul1"
+  ],
+  "baseline": "base",
+  "variants_compared": [
+    "nofwd",
+    "mul8",
+    "mul1"
+  ],
+  "max_cycles": 200000,
+  "programs": [
+    {
+      "name": "g01-mixed",
+      "mem": "/home/s2400012891/var_diff1/progs/g01-mixed.mem",
+      "comparisons": {
+        "nofwd": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 689,
+          "cycles_variant": 743,
+          "cycle_delta": 54
+        },
+        "mul8": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 689,
+          "cycles_variant": 743,
+          "cycle_delta": 54
+        },
+        "mul1": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 689,
+          "cycles_variant": 1471,
+          "cycle_delta": 782
+        }
+      },
+      "variant_metrics": {
+        "nofwd": {
+          "cycles": 743,
+          "instructions": 216,
+          "terminal_status": 2
+        },
+        "mul8": {
+          "cycles": 743,
+          "instructions": 216,
+          "terminal_status": 2
+        },
+        "mul1": {
+          "cycles": 1471,
+          "instructions": 216,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 689,
+        "instructions": 216,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.62
+    },
+    {
+      "name": "g02-mixed",
+      "mem": "/home/s2400012891/var_diff1/progs/g02-mixed.mem",
+      "comparisons": {
+        "nofwd": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 862,
+          "cycles_variant": 936,
+          "cycle_delta": 74
+        },
+        "mul8": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 862,
+          "cycles_variant": 963,
+          "cycle_delta": 101
+        },
+        "mul1": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 862,
+          "cycles_variant": 2195,
+          "cycle_delta": 1333
+        }
+      },
+      "variant_metrics": {
+        "nofwd": {
+          "cycles": 936,
+          "instructions": 252,
+          "terminal_status": 2
+        },
+        "mul8": {
+          "cycles": 963,
+          "instructions": 252,
+          "terminal_status": 2
+        },
+        "mul1": {
+          "cycles": 2195,
+          "instructions": 252,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 862,
+        "instructions": 252,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.569
+    },
+    {
+      "name": "g03-mixed",
+      "mem": "/home/s2400012891/var_diff1/progs/g03-mixed.mem",
+      "comparisons": {
+        "nofwd": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 609,
+          "cycles_variant": 633,
+          "cycle_delta": 24
+        },
+        "mul8": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 609,
+          "cycles_variant": 665,
+          "cycle_delta": 56
+        },
+        "mul1": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 609,
+          "cycles_variant": 1449,
+          "cycle_delta": 840
+        }
+      },
+      "variant_metrics": {
+        "nofwd": {
+          "cycles": 633,
+          "instructions": 162,
+          "terminal_status": 2
+        },
+        "mul8": {
+          "cycles": 665,
+          "instructions": 162,
+          "terminal_status": 2
+        },
+        "mul1": {
+          "cycles": 1449,
+          "instructions": 162,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 609,
+        "instructions": 162,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.619
+    },
+    {
+      "name": "g04-mixed",
+      "mem": "/home/s2400012891/var_diff1/progs/g04-mixed.mem",
+      "comparisons": {
+        "nofwd": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 861,
+          "cycles_variant": 907,
+          "cycle_delta": 46
+        },
+        "mul8": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 861,
+          "cycles_variant": 931,
+          "cycle_delta": 70
+        },
+        "mul1": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 861,
+          "cycles_variant": 1939,
+          "cycle_delta": 1078
+        }
+      },
+      "variant_metrics": {
+        "nofwd": {
+          "cycles": 907,
+          "instructions": 251,
+          "terminal_status": 2
+        },
+        "mul8": {
+          "cycles": 931,
+          "instructions": 251,
+          "terminal_status": 2
+        },
+        "mul1": {
+          "cycles": 1939,
+          "instructions": 251,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 861,
+        "instructions": 251,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.569
+    },
+    {
+      "name": "g05-mixed",
+      "mem": "/home/s2400012891/var_diff1/progs/g05-mixed.mem",
+      "comparisons": {
+        "nofwd": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 949,
+          "cycles_variant": 1009,
+          "cycle_delta": 60
+        },
+        "mul8": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 949,
+          "cycles_variant": 1019,
+          "cycle_delta": 70
+        },
+        "mul1": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 949,
+          "cycles_variant": 1971,
+          "cycle_delta": 1022
+        }
+      },
+      "variant_metrics": {
+        "nofwd": {
+          "cycles": 1009,
+          "instructions": 283,
+          "terminal_status": 2
+        },
+        "mul8": {
+          "cycles": 1019,
+          "instructions": 283,
+          "terminal_status": 2
+        },
+        "mul1": {
+          "cycles": 1971,
+          "instructions": 283,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 949,
+        "instructions": 283,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.57
+    },
+    {
+      "name": "g06-mixed",
+      "mem": "/home/s2400012891/var_diff1/progs/g06-mixed.mem",
+      "comparisons": {
+        "nofwd": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 910,
+          "cycles_variant": 968,
+          "cycle_delta": 58
+        },
+        "mul8": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 910,
+          "cycles_variant": 1009,
+          "cycle_delta": 99
+        },
+        "mul1": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 910,
+          "cycles_variant": 2185,
+          "cycle_delta": 1275
+        }
+      },
+      "variant_metrics": {
+        "nofwd": {
+          "cycles": 968,
+          "instructions": 258,
+          "terminal_status": 2
+        },
+        "mul8": {
+          "cycles": 1009,
+          "instructions": 258,
+          "terminal_status": 2
+        },
+        "mul1": {
+          "cycles": 2185,
+          "instructions": 258,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 910,
+        "instructions": 258,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.619
+    },
+    {
+      "name": "g07-mixed",
+      "mem": "/home/s2400012891/var_diff1/progs/g07-mixed.mem",
+      "comparisons": {
+        "nofwd": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 771,
+          "cycles_variant": 807,
+          "cycle_delta": 36
+        },
+        "mul8": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 771,
+          "cycles_variant": 851,
+          "cycle_delta": 80
+        },
+        "mul1": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 771,
+          "cycles_variant": 1971,
+          "cycle_delta": 1200
+        }
+      },
+      "variant_metrics": {
+        "nofwd": {
+          "cycles": 807,
+          "instructions": 207,
+          "terminal_status": 2
+        },
+        "mul8": {
+          "cycles": 851,
+          "instructions": 207,
+          "terminal_status": 2
+        },
+        "mul1": {
+          "cycles": 1971,
+          "instructions": 207,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 771,
+        "instructions": 207,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.67
+    },
+    {
+      "name": "g08-mixed",
+      "mem": "/home/s2400012891/var_diff1/progs/g08-mixed.mem",
+      "comparisons": {
+        "nofwd": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 663,
+          "cycles_variant": 677,
+          "cycle_delta": 14
+        },
+        "mul8": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 663,
+          "cycles_variant": 733,
+          "cycle_delta": 70
+        },
+        "mul1": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 663,
+          "cycles_variant": 1573,
+          "cycle_delta": 910
+        }
+      },
+      "variant_metrics": {
+        "nofwd": {
+          "cycles": 677,
+          "instructions": 158,
+          "terminal_status": 2
+        },
+        "mul8": {
+          "cycles": 733,
+          "instructions": 158,
+          "terminal_status": 2
+        },
+        "mul1": {
+          "cycles": 1573,
+          "instructions": 158,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 663,
+        "instructions": 158,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.62
+    },
+    {
+      "name": "g09-mixed",
+      "mem": "/home/s2400012891/var_diff1/progs/g09-mixed.mem",
+      "comparisons": {
+        "nofwd": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 700,
+          "cycles_variant": 742,
+          "cycle_delta": 42
+        },
+        "mul8": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 700,
+          "cycles_variant": 746,
+          "cycle_delta": 46
+        },
+        "mul1": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 700,
+          "cycles_variant": 1306,
+          "cycle_delta": 606
+        }
+      },
+      "variant_metrics": {
+        "nofwd": {
+          "cycles": 742,
+          "instructions": 199,
+          "terminal_status": 2
+        },
+        "mul8": {
+          "cycles": 746,
+          "instructions": 199,
+          "terminal_status": 2
+        },
+        "mul1": {
+          "cycles": 1306,
+          "instructions": 199,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 700,
+        "instructions": 199,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.62
+    },
+    {
+      "name": "g10-mixed",
+      "mem": "/home/s2400012891/var_diff1/progs/g10-mixed.mem",
+      "comparisons": {
+        "nofwd": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 889,
+          "cycles_variant": 933,
+          "cycle_delta": 44
+        },
+        "mul8": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 889,
+          "cycles_variant": 970,
+          "cycle_delta": 81
+        },
+        "mul1": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 889,
+          "cycles_variant": 2034,
+          "cycle_delta": 1145
+        }
+      },
+      "variant_metrics": {
+        "nofwd": {
+          "cycles": 933,
+          "instructions": 254,
+          "terminal_status": 2
+        },
+        "mul8": {
+          "cycles": 970,
+          "instructions": 254,
+          "terminal_status": 2
+        },
+        "mul1": {
+          "cycles": 2034,
+          "instructions": 254,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 889,
+        "instructions": 254,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.57
+    },
+    {
+      "name": "g11-mixed",
+      "mem": "/home/s2400012891/var_diff1/progs/g11-mixed.mem",
+      "comparisons": {
+        "nofwd": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 743,
+          "cycles_variant": 803,
+          "cycle_delta": 60
+        },
+        "mul8": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 743,
+          "cycles_variant": 838,
+          "cycle_delta": 95
+        },
+        "mul1": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 743,
+          "cycles_variant": 1958,
+          "cycle_delta": 1215
+        }
+      },
+      "variant_metrics": {
+        "nofwd": {
+          "cycles": 803,
+          "instructions": 212,
+          "terminal_status": 2
+        },
+        "mul8": {
+          "cycles": 838,
+          "instructions": 212,
+          "terminal_status": 2
+        },
+        "mul1": {
+          "cycles": 1958,
+          "instructions": 212,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 743,
+        "instructions": 212,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.62
+    },
+    {
+      "name": "g12-mixed",
+      "mem": "/home/s2400012891/var_diff1/progs/g12-mixed.mem",
+      "comparisons": {
+        "nofwd": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 833,
+          "cycles_variant": 889,
+          "cycle_delta": 56
+        },
+        "mul8": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 833,
+          "cycles_variant": 873,
+          "cycle_delta": 40
+        },
+        "mul1": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 833,
+          "cycles_variant": 1433,
+          "cycle_delta": 600
+        }
+      },
+      "variant_metrics": {
+        "nofwd": {
+          "cycles": 889,
+          "instructions": 256,
+          "terminal_status": 2
+        },
+        "mul8": {
+          "cycles": 873,
+          "instructions": 256,
+          "terminal_status": 2
+        },
+        "mul1": {
+          "cycles": 1433,
+          "instructions": 256,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 833,
+        "instructions": 256,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.619
+    },
+    {
+      "name": "g13-mul",
+      "mem": "/home/s2400012891/var_diff1/progs/g13-mul.mem",
+      "comparisons": {
+        "nofwd": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 362,
+          "cycles_variant": 376,
+          "cycle_delta": 14
+        },
+        "mul8": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 362,
+          "cycles_variant": 590,
+          "cycle_delta": 228
+        },
+        "mul1": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 362,
+          "cycles_variant": 2718,
+          "cycle_delta": 2356
+        }
+      },
+      "variant_metrics": {
+        "nofwd": {
+          "cycles": 376,
+          "instructions": 94,
+          "terminal_status": 2
+        },
+        "mul8": {
+          "cycles": 590,
+          "instructions": 94,
+          "terminal_status": 2
+        },
+        "mul1": {
+          "cycles": 2718,
+          "instructions": 94,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 362,
+        "instructions": 94,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.569
+    },
+    {
+      "name": "g14-mul",
+      "mem": "/home/s2400012891/var_diff1/progs/g14-mul.mem",
+      "comparisons": {
+        "nofwd": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 328,
+          "cycles_variant": 341,
+          "cycle_delta": 13
+        },
+        "mul8": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 328,
+          "cycles_variant": 511,
+          "cycle_delta": 183
+        },
+        "mul1": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 328,
+          "cycles_variant": 2247,
+          "cycle_delta": 1919
+        }
+      },
+      "variant_metrics": {
+        "nofwd": {
+          "cycles": 341,
+          "instructions": 85,
+          "terminal_status": 2
+        },
+        "mul8": {
+          "cycles": 511,
+          "instructions": 85,
+          "terminal_status": 2
+        },
+        "mul1": {
+          "cycles": 2247,
+          "instructions": 85,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 328,
+        "instructions": 85,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.62
+    },
+    {
+      "name": "g15-mul",
+      "mem": "/home/s2400012891/var_diff1/progs/g15-mul.mem",
+      "comparisons": {
+        "nofwd": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 368,
+          "cycles_variant": 392,
+          "cycle_delta": 24
+        },
+        "mul8": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 368,
+          "cycles_variant": 610,
+          "cycle_delta": 242
+        },
+        "mul1": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 368,
+          "cycles_variant": 2850,
+          "cycle_delta": 2482
+        }
+      },
+      "variant_metrics": {
+        "nofwd": {
+          "cycles": 392,
+          "instructions": 102,
+          "terminal_status": 2
+        },
+        "mul8": {
+          "cycles": 610,
+          "instructions": 102,
+          "terminal_status": 2
+        },
+        "mul1": {
+          "cycles": 2850,
+          "instructions": 102,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 368,
+        "instructions": 102,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.57
+    },
+    {
+      "name": "g16-mul",
+      "mem": "/home/s2400012891/var_diff1/progs/g16-mul.mem",
+      "comparisons": {
+        "nofwd": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 354,
+          "cycle_delta": 18
+        },
+        "mul8": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 542,
+          "cycle_delta": 206
+        },
+        "mul1": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 2446,
+          "cycle_delta": 2110
+        }
+      },
+      "variant_metrics": {
+        "nofwd": {
+          "cycles": 354,
+          "instructions": 91,
+          "terminal_status": 2
+        },
+        "mul8": {
+          "cycles": 542,
+          "instructions": 91,
+          "terminal_status": 2
+        },
+        "mul1": {
+          "cycles": 2446,
+          "instructions": 91,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 336,
+        "instructions": 91,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.619
+    },
+    {
+      "name": "g17-mul",
+      "mem": "/home/s2400012891/var_diff1/progs/g17-mul.mem",
+      "comparisons": {
+        "nofwd": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 348,
+          "cycle_delta": 12
+        },
+        "mul8": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 523,
+          "cycle_delta": 187
+        },
+        "mul1": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 336,
+          "cycles_variant": 2315,
+          "cycle_delta": 1979
+        }
+      },
+      "variant_metrics": {
+        "nofwd": {
+          "cycles": 348,
+          "instructions": 86,
+          "terminal_status": 2
+        },
+        "mul8": {
+          "cycles": 523,
+          "instructions": 86,
+          "terminal_status": 2
+        },
+        "mul1": {
+          "cycles": 2315,
+          "instructions": 86,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 336,
+        "instructions": 86,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.569
+    },
+    {
+      "name": "g18-shift-edge",
+      "mem": "/home/s2400012891/var_diff1/progs/g18-shift-edge.mem",
+      "comparisons": {
+        "nofwd": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 1618,
+          "cycles_variant": 1618,
+          "cycle_delta": 0
+        },
+        "mul8": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 1618,
+          "cycles_variant": 1618,
+          "cycle_delta": 0
+        },
+        "mul1": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 1618,
+          "cycles_variant": 1618,
+          "cycle_delta": 0
+        }
+      },
+      "variant_metrics": {
+        "nofwd": {
+          "cycles": 1618,
+          "instructions": 403,
+          "terminal_status": 2
+        },
+        "mul8": {
+          "cycles": 1618,
+          "instructions": 403,
+          "terminal_status": 2
+        },
+        "mul1": {
+          "cycles": 1618,
+          "instructions": 403,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 1618,
+        "instructions": 403,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.62
+    },
+    {
+      "name": "g19-mem-edge",
+      "mem": "/home/s2400012891/var_diff1/progs/g19-mem-edge.mem",
+      "comparisons": {
+        "nofwd": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 455,
+          "cycles_variant": 471,
+          "cycle_delta": 16
+        },
+        "mul8": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 455,
+          "cycles_variant": 455,
+          "cycle_delta": 0
+        },
+        "mul1": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 455,
+          "cycles_variant": 455,
+          "cycle_delta": 0
+        }
+      },
+      "variant_metrics": {
+        "nofwd": {
+          "cycles": 471,
+          "instructions": 124,
+          "terminal_status": 2
+        },
+        "mul8": {
+          "cycles": 455,
+          "instructions": 124,
+          "terminal_status": 2
+        },
+        "mul1": {
+          "cycles": 455,
+          "instructions": 124,
+          "terminal_status": 2
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 455,
+        "instructions": 124,
+        "terminal_status": 2
+      },
+      "base_seconds": 0.62
+    },
+    {
+      "name": "g20-cmp-branch-illegal",
+      "mem": "/home/s2400012891/var_diff1/progs/g20-cmp-branch-illegal.mem",
+      "comparisons": {
+        "nofwd": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 2364,
+          "cycles_variant": 2364,
+          "cycle_delta": 0
+        },
+        "mul8": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 2364,
+          "cycles_variant": 2368,
+          "cycle_delta": 4
+        },
+        "mul1": {
+          "match": true,
+          "mismatches": [],
+          "cycles_base": 2364,
+          "cycles_variant": 2424,
+          "cycle_delta": 60
+        }
+      },
+      "variant_metrics": {
+        "nofwd": {
+          "cycles": 2364,
+          "instructions": 563,
+          "terminal_status": 3
+        },
+        "mul8": {
+          "cycles": 2368,
+          "instructions": 563,
+          "terminal_status": 3
+        },
+        "mul1": {
+          "cycles": 2424,
+          "instructions": 563,
+          "terminal_status": 3
+        }
+      },
+      "base_ok": true,
+      "base_metrics": {
+        "cycles": 2364,
+        "instructions": 563,
+        "terminal_status": 3
+      },
+      "base_seconds": 0.573
+    }
+  ],
+  "compile": {
+    "base": {
+      "status": "OK",
+      "seconds": 0.62,
+      "log": "/home/s2400012891/var_diff1/base/compile.log"
+    },
+    "nofwd": {
+      "status": "OK",
+      "seconds": 0.67,
+      "log": "/home/s2400012891/var_diff1/nofwd/compile.log"
+    },
+    "mul8": {
+      "status": "OK",
+      "seconds": 0.67,
+      "log": "/home/s2400012891/var_diff1/mul8/compile.log"
+    },
+    "mul1": {
+      "status": "OK",
+      "seconds": 0.67,
+      "log": "/home/s2400012891/var_diff1/mul1/compile.log"
+    }
+  },
+  "variant_totals": {
+    "nofwd": {
+      "programs_run": 20,
+      "matched": 20,
+      "mismatched": 0,
+      "base_errors": 0
+    },
+    "mul8": {
+      "programs_run": 20,
+      "matched": 20,
+      "mismatched": 0,
+      "base_errors": 0
+    },
+    "mul1": {
+      "programs_run": 20,
+      "matched": 20,
+      "mismatched": 0,
+      "base_errors": 0
+    }
+  },
+  "finished_utc": "20261216T125339Z"
+}

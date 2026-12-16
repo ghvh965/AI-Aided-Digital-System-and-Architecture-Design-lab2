@@ -1,0 +1,3608 @@
+{
+  "schema": 1,
+  "package": "Lab2_Report_team12",
+  "team": "team12",
+  "generated_utc": "2026-12-16T13:30:41Z",
+  "generator": "report/package_submission.py",
+  "workspace": "C:/Users/DELL/Documents/Qoder/2026-12-16/347c81ab",
+  "original_package_dir": "C:/Users/DELL/Downloads/lab2/lab2",
+  "policy": {
+    "vcd_max_bytes": 5242880,
+    "manifests_excluded_from_self_hash": [
+      "MANIFEST.txt",
+      "manifest.json"
+    ]
+  },
+  "lab2_1": {
+    "configs_discovered": [
+      "iter-mul1",
+      "iter-mul16",
+      "iter-mul2",
+      "iter-mul32",
+      "iter-mul4",
+      "iter-mul8",
+      "pipe-alusub",
+      "pipe-bid",
+      "pipe-combo",
+      "pipe-earlyld",
+      "pipe-fwd",
+      "pipe-nofwd",
+      "pipe-nohaz",
+      "serial"
+    ],
+    "configs": {
+      "iter-mul1": {
+        "rtl_mode": "configs_variant",
+        "rtl_source_dir": "configs/lab2_1/iter-mul1",
+        "rtl_files": [
+          "cachemem.v",
+          "ex_stage.v",
+          "icache.v",
+          "id_stage.v",
+          "if_stage.v",
+          "mem_stage.v",
+          "pipeline.v",
+          "regfile.v",
+          "wb_stage.v"
+        ],
+        "rtl_fallback_from_baseline": [],
+        "optional_dse_reports": [
+          "area.rpt",
+          "timing.rpt"
+        ],
+        "sim": {
+          "present": true,
+          "all_passed": true,
+          "test_count": 56,
+          "mean_cpi": 7.817824853556272,
+          "simulator": "xrun"
+        },
+        "dse": {
+          "present": true,
+          "status": "ok",
+          "cell_area_um2": 141910.848,
+          "worst_slack_ns": 19.352,
+          "timing_met": true,
+          "eligible": true,
+          "mean_cpi": 7.817824853556272
+        }
+      },
+      "iter-mul16": {
+        "rtl_mode": "configs_variant",
+        "rtl_source_dir": "configs/lab2_1/iter-mul16",
+        "rtl_files": [
+          "cachemem.v",
+          "ex_stage.v",
+          "icache.v",
+          "id_stage.v",
+          "if_stage.v",
+          "mem_stage.v",
+          "pipeline.v",
+          "regfile.v",
+          "wb_stage.v"
+        ],
+        "rtl_fallback_from_baseline": [],
+        "optional_dse_reports": [
+          "area.rpt",
+          "timing.rpt"
+        ],
+        "sim": {
+          "present": true,
+          "all_passed": true,
+          "test_count": 56,
+          "mean_cpi": 3.3473055811729924,
+          "simulator": "xrun"
+        },
+        "dse": {
+          "present": true,
+          "status": "ok",
+          "cell_area_um2": 146476.044,
+          "worst_slack_ns": 19.361,
+          "timing_met": true,
+          "eligible": true,
+          "mean_cpi": 3.3473055811729924
+        }
+      },
+      "iter-mul2": {
+        "rtl_mode": "configs_variant",
+        "rtl_source_dir": "configs/lab2_1/iter-mul2",
+        "rtl_files": [
+          "cachemem.v",
+          "ex_stage.v",
+          "icache.v",
+          "id_stage.v",
+          "if_stage.v",
+          "mem_stage.v",
+          "pipeline.v",
+          "regfile.v",
+          "wb_stage.v"
+        ],
+        "rtl_fallback_from_baseline": [],
+        "optional_dse_reports": [
+          "area.rpt",
+          "timing.rpt"
+        ],
+        "sim": {
+          "present": true,
+          "all_passed": true,
+          "test_count": 56,
+          "mean_cpi": 5.42522650072754,
+          "simulator": "xrun"
+        },
+        "dse": {
+          "present": true,
+          "status": "ok",
+          "cell_area_um2": 142421.001,
+          "worst_slack_ns": 19.336,
+          "timing_met": true,
+          "eligible": true,
+          "mean_cpi": 5.42522650072754
+        }
+      },
+      "iter-mul32": {
+        "rtl_mode": "configs_variant",
+        "rtl_source_dir": "configs/lab2_1/iter-mul32",
+        "rtl_files": [
+          "cachemem.v",
+          "ex_stage.v",
+          "icache.v",
+          "id_stage.v",
+          "if_stage.v",
+          "mem_stage.v",
+          "pipeline.v",
+          "regfile.v",
+          "wb_stage.v"
+        ],
+        "rtl_fallback_from_baseline": [],
+        "optional_dse_reports": [
+          "area.rpt",
+          "timing.rpt"
+        ],
+        "sim": {
+          "present": true,
+          "all_passed": true,
+          "test_count": 56,
+          "mean_cpi": 3.254401350040793,
+          "simulator": "xrun"
+        },
+        "dse": {
+          "present": true,
+          "status": "ok",
+          "cell_area_um2": 149609.926,
+          "worst_slack_ns": 19.331,
+          "timing_met": true,
+          "eligible": true,
+          "mean_cpi": 3.254401350040793
+        }
+      },
+      "iter-mul4": {
+        "rtl_mode": "configs_variant",
+        "rtl_source_dir": "configs/lab2_1/iter-mul4",
+        "rtl_files": [
+          "cachemem.v",
+          "ex_stage.v",
+          "icache.v",
+          "id_stage.v",
+          "if_stage.v",
+          "mem_stage.v",
+          "pipeline.v",
+          "regfile.v",
+          "wb_stage.v"
+        ],
+        "rtl_fallback_from_baseline": [],
+        "optional_dse_reports": [
+          "area.rpt",
+          "timing.rpt"
+        ],
+        "sim": {
+          "present": true,
+          "all_passed": true,
+          "test_count": 56,
+          "mean_cpi": 4.228927324313173,
+          "simulator": "xrun"
+        },
+        "dse": {
+          "present": true,
+          "status": "ok",
+          "cell_area_um2": 143467.196,
+          "worst_slack_ns": 19.356,
+          "timing_met": true,
+          "eligible": true,
+          "mean_cpi": 4.228927324313173
+        }
+      },
+      "iter-mul8": {
+        "rtl_mode": "configs_variant",
+        "rtl_source_dir": "configs/lab2_1/iter-mul8",
+        "rtl_files": [
+          "cachemem.v",
+          "ex_stage.v",
+          "icache.v",
+          "id_stage.v",
+          "if_stage.v",
+          "mem_stage.v",
+          "pipeline.v",
+          "regfile.v",
+          "wb_stage.v"
+        ],
+        "rtl_fallback_from_baseline": [],
+        "optional_dse_reports": [
+          "area.rpt",
+          "timing.rpt"
+        ],
+        "sim": {
+          "present": true,
+          "all_passed": true,
+          "test_count": 56,
+          "mean_cpi": 3.6307777361059905,
+          "simulator": "xrun"
+        },
+        "dse": {
+          "present": true,
+          "status": "ok",
+          "cell_area_um2": 144848.474,
+          "worst_slack_ns": 19.354,
+          "timing_met": true,
+          "eligible": true,
+          "mean_cpi": 3.6307777361059905
+        }
+      },
+      "pipe-alusub": {
+        "rtl_mode": "configs_variant",
+        "rtl_source_dir": "configs/lab2_1/pipe-alusub",
+        "rtl_files": [
+          "cachemem.v",
+          "ex_stage.v",
+          "icache.v",
+          "id_stage.v",
+          "if_stage.v",
+          "mem_stage.v",
+          "pipeline.v",
+          "regfile.v",
+          "wb_stage.v"
+        ],
+        "rtl_fallback_from_baseline": [],
+        "optional_dse_reports": [
+          "area.rpt",
+          "timing.rpt"
+        ],
+        "sim": {
+          "present": true,
+          "all_passed": true,
+          "test_count": 56,
+          "mean_cpi": 3.160133088038037,
+          "simulator": "xrun"
+        },
+        "dse": {
+          "present": true,
+          "status": "ok",
+          "cell_area_um2": 147743.906,
+          "worst_slack_ns": 19.194,
+          "timing_met": true,
+          "eligible": true,
+          "mean_cpi": 3.160133088038037
+        }
+      },
+      "pipe-bid": {
+        "rtl_mode": "configs_variant",
+        "rtl_source_dir": "configs/lab2_1/pipe-bid",
+        "rtl_files": [
+          "cachemem.v",
+          "ex_stage.v",
+          "icache.v",
+          "id_stage.v",
+          "if_stage.v",
+          "mem_stage.v",
+          "pipeline.v",
+          "regfile.v",
+          "wb_stage.v"
+        ],
+        "rtl_fallback_from_baseline": [],
+        "optional_dse_reports": [
+          "area.rpt",
+          "timing.rpt"
+        ],
+        "sim": {
+          "present": true,
+          "all_passed": true,
+          "test_count": 56,
+          "mean_cpi": 3.0564541642784797,
+          "simulator": "xrun"
+        },
+        "dse": {
+          "present": true,
+          "status": "ok",
+          "cell_area_um2": 150440.969,
+          "worst_slack_ns": 11.773,
+          "timing_met": true,
+          "eligible": true,
+          "mean_cpi": 3.0564541642784797
+        }
+      },
+      "pipe-combo": {
+        "rtl_mode": "configs_variant",
+        "rtl_source_dir": "configs/lab2_1/pipe-combo",
+        "rtl_files": [
+          "cachemem.v",
+          "ex_stage.v",
+          "icache.v",
+          "id_stage.v",
+          "if_stage.v",
+          "mem_stage.v",
+          "pipeline.v",
+          "regfile.v",
+          "wb_stage.v"
+        ],
+        "rtl_fallback_from_baseline": [],
+        "optional_dse_reports": [
+          "area.rpt",
+          "timing.rpt"
+        ],
+        "sim": {
+          "present": true,
+          "all_passed": true,
+          "test_count": 56,
+          "mean_cpi": 2.824731775204645,
+          "simulator": "xrun"
+        },
+        "dse": {
+          "present": true,
+          "status": "ok",
+          "cell_area_um2": 148249.758,
+          "worst_slack_ns": 12.356,
+          "timing_met": true,
+          "eligible": true,
+          "mean_cpi": 2.824731775204645
+        }
+      },
+      "pipe-earlyld": {
+        "rtl_mode": "configs_variant",
+        "rtl_source_dir": "configs/lab2_1/pipe-earlyld",
+        "rtl_files": [
+          "cachemem.v",
+          "ex_stage.v",
+          "icache.v",
+          "id_stage.v",
+          "if_stage.v",
+          "mem_stage.v",
+          "pipeline.v",
+          "regfile.v",
+          "wb_stage.v"
+        ],
+        "rtl_fallback_from_baseline": [],
+        "optional_dse_reports": [
+          "area.rpt",
+          "timing.rpt"
+        ],
+        "sim": {
+          "present": true,
+          "all_passed": true,
+          "test_count": 56,
+          "mean_cpi": 2.9666991483607688,
+          "simulator": "xrun"
+        },
+        "dse": {
+          "present": true,
+          "status": "ok",
+          "cell_area_um2": 150775.779,
+          "worst_slack_ns": 18.039,
+          "timing_met": true,
+          "eligible": true,
+          "mean_cpi": 2.9666991483607688
+        }
+      },
+      "pipe-fwd": {
+        "rtl_mode": "results_rtl_snapshot",
+        "rtl_source_dir": "results/lab2_1/rtl_pipe-fwd",
+        "rtl_files": [
+          "cachemem.v",
+          "ex_stage.v",
+          "icache.v",
+          "id_stage.v",
+          "if_stage.v",
+          "mem_stage.v",
+          "pipeline.v",
+          "regfile.v",
+          "wb_stage.v"
+        ],
+        "rtl_fallback_from_baseline": [],
+        "optional_dse_reports": [
+          "area.rpt",
+          "timing.rpt"
+        ],
+        "sim": {
+          "present": true,
+          "all_passed": true,
+          "test_count": 56,
+          "mean_cpi": 3.160133088038037,
+          "simulator": "xrun"
+        },
+        "dse": {
+          "present": true,
+          "status": "ok",
+          "cell_area_um2": 150491.32,
+          "worst_slack_ns": 18.944,
+          "timing_met": true,
+          "eligible": true,
+          "mean_cpi": 3.160133088038037
+        }
+      },
+      "pipe-nofwd": {
+        "rtl_mode": "configs_variant",
+        "rtl_source_dir": "configs/lab2_1/pipe-nofwd",
+        "rtl_files": [
+          "cachemem.v",
+          "ex_stage.v",
+          "icache.v",
+          "id_stage.v",
+          "if_stage.v",
+          "mem_stage.v",
+          "pipeline.v",
+          "regfile.v",
+          "wb_stage.v"
+        ],
+        "rtl_fallback_from_baseline": [
+          "regfile.v",
+          "icache.v",
+          "if_stage.v",
+          "id_stage.v",
+          "ex_stage.v",
+          "mem_stage.v",
+          "wb_stage.v",
+          "cachemem.v"
+        ],
+        "optional_dse_reports": [
+          "area.rpt",
+          "timing.rpt"
+        ],
+        "sim": {
+          "present": true,
+          "all_passed": true,
+          "test_count": 56,
+          "mean_cpi": 3.5458507843832296,
+          "simulator": "xrun"
+        },
+        "dse": {
+          "present": true,
+          "status": "ok",
+          "cell_area_um2": 148890.615,
+          "worst_slack_ns": 19.931,
+          "timing_met": true,
+          "eligible": true,
+          "mean_cpi": 3.5458507843832296
+        }
+      },
+      "pipe-nohaz": {
+        "rtl_mode": "configs_variant",
+        "rtl_source_dir": "configs/lab2_1/pipe-nohaz",
+        "rtl_files": [
+          "cachemem.v",
+          "ex_stage.v",
+          "icache.v",
+          "id_stage.v",
+          "if_stage.v",
+          "mem_stage.v",
+          "pipeline.v",
+          "regfile.v",
+          "wb_stage.v"
+        ],
+        "rtl_fallback_from_baseline": [],
+        "optional_dse_reports": [
+          "area.rpt",
+          "timing.rpt"
+        ],
+        "sim": {
+          "present": true,
+          "all_passed": true,
+          "test_count": 56,
+          "mean_cpi": 3.0973296658432132,
+          "simulator": "xrun"
+        },
+        "dse": {
+          "present": true,
+          "status": "ok",
+          "cell_area_um2": 150444.15,
+          "worst_slack_ns": 18.916,
+          "timing_met": true,
+          "eligible": true,
+          "mean_cpi": 3.0973296658432132
+        }
+      },
+      "serial": {
+        "rtl_mode": "configs_variant",
+        "rtl_source_dir": "configs/lab2_1/serial",
+        "rtl_files": [
+          "cachemem.v",
+          "ex_stage.v",
+          "icache.v",
+          "id_stage.v",
+          "if_stage.v",
+          "mem_stage.v",
+          "pipeline.v",
+          "regfile.v",
+          "wb_stage.v"
+        ],
+        "rtl_fallback_from_baseline": [],
+        "optional_dse_reports": [
+          "area.rpt",
+          "timing.rpt"
+        ],
+        "sim": {
+          "present": true,
+          "all_passed": true,
+          "test_count": 56,
+          "mean_cpi": 4.996969954025212,
+          "simulator": "xrun"
+        },
+        "dse": {
+          "present": true,
+          "status": "ok",
+          "cell_area_um2": 145943.806,
+          "worst_slack_ns": 17.571,
+          "timing_met": true,
+          "eligible": true,
+          "mean_cpi": 4.996969954025212
+        }
+      }
+    },
+    "final_rtl": {
+      "pipeline.v": "results/lab2_1/rtl_pipe-fwd/pipeline.v",
+      "if_stage.v": "results/lab2_1/rtl_pipe-fwd/if_stage.v",
+      "id_stage.v": "results/lab2_1/rtl_pipe-fwd/id_stage.v",
+      "ex_stage.v": "results/lab2_1/rtl_pipe-fwd/ex_stage.v",
+      "mem_stage.v": "results/lab2_1/rtl_pipe-fwd/mem_stage.v",
+      "wb_stage.v": "results/lab2_1/rtl_pipe-fwd/wb_stage.v"
+    },
+    "vcs_crosscheck_dirs": [
+      "sim_pipe-fwd_vcs"
+    ]
+  },
+  "lab2_2": {
+    "configs_discovered": [
+      "P_OC1",
+      "P_OC2",
+      "P_OC2_TK2",
+      "P_OC3",
+      "P_OC3_TK2",
+      "P_OC3_TK2_OVL",
+      "P_OC3_TK3",
+      "P_OC3_TK5",
+      "P_OC3_TK9"
+    ],
+    "configs": {
+      "P_OC1": {
+        "extra_rtl": [],
+        "conv_accel_present": true,
+        "sim": {
+          "present": true,
+          "all_passed": true
+        },
+        "dse": {
+          "present": true,
+          "status": "ok",
+          "cell_area_um2": 14198.258,
+          "worst_slack_ns": 2.467,
+          "timing_met": true
+        },
+        "frame_cycles_avg": 1710.0
+      },
+      "P_OC2": {
+        "extra_rtl": [],
+        "conv_accel_present": true,
+        "sim": {
+          "present": true,
+          "all_passed": true
+        },
+        "dse": {
+          "present": true,
+          "status": "ok",
+          "cell_area_um2": 16009.644,
+          "worst_slack_ns": 2.441,
+          "timing_met": true
+        },
+        "frame_cycles_avg": 1170.0
+      },
+      "P_OC2_TK2": {
+        "extra_rtl": [],
+        "conv_accel_present": true,
+        "sim": {
+          "present": true,
+          "all_passed": true
+        },
+        "dse": {
+          "present": true,
+          "status": "ok",
+          "cell_area_um2": 25149.483,
+          "worst_slack_ns": 0.005,
+          "timing_met": true
+        },
+        "frame_cycles_avg": 690.0
+      },
+      "P_OC3": {
+        "extra_rtl": [],
+        "conv_accel_present": true,
+        "sim": {
+          "present": true,
+          "all_passed": true
+        },
+        "dse": {
+          "present": true,
+          "status": "ok",
+          "cell_area_um2": 18146.982,
+          "worst_slack_ns": 2.273,
+          "timing_met": true
+        },
+        "frame_cycles_avg": 630.0
+      },
+      "P_OC3_TK2": {
+        "extra_rtl": [],
+        "conv_accel_present": true,
+        "sim": {
+          "present": true,
+          "all_passed": true
+        },
+        "dse": {
+          "present": true,
+          "status": "ok",
+          "cell_area_um2": 30123.36,
+          "worst_slack_ns": 0.521,
+          "timing_met": true
+        },
+        "frame_cycles_avg": 390.0
+      },
+      "P_OC3_TK2_OVL": {
+        "extra_rtl": [],
+        "conv_accel_present": true,
+        "sim": {
+          "present": true,
+          "all_passed": true
+        },
+        "dse": {
+          "present": true,
+          "status": "ok",
+          "cell_area_um2": 33151.36,
+          "worst_slack_ns": 0.023,
+          "timing_met": true
+        },
+        "frame_cycles_avg": 303.0
+      },
+      "P_OC3_TK3": {
+        "extra_rtl": [],
+        "conv_accel_present": true,
+        "sim": {
+          "present": true,
+          "all_passed": true
+        },
+        "dse": {
+          "present": true,
+          "status": "ok",
+          "cell_area_um2": 39591.946,
+          "worst_slack_ns": 0.002,
+          "timing_met": true
+        },
+        "frame_cycles_avg": 270.0
+      },
+      "P_OC3_TK5": {
+        "extra_rtl": [],
+        "conv_accel_present": true,
+        "sim": {
+          "present": true,
+          "all_passed": true
+        },
+        "dse": {
+          "present": true,
+          "status": "ok",
+          "cell_area_um2": 58228.074,
+          "worst_slack_ns": 0.0,
+          "timing_met": true
+        },
+        "frame_cycles_avg": 210.0
+      },
+      "P_OC3_TK9": {
+        "extra_rtl": [],
+        "conv_accel_present": true,
+        "sim": {
+          "present": true,
+          "all_passed": true
+        },
+        "dse": {
+          "present": true,
+          "status": "ok",
+          "cell_area_um2": 95090.133,
+          "worst_slack_ns": 0.0,
+          "timing_met": true
+        },
+        "frame_cycles_avg": 150.0
+      }
+    },
+    "final_rtl_source": "results/lab2_2/rtl_P_OC1/conv_accel.v"
+  },
+  "optional_evidence": [
+    {
+      "item": "lab2_1/audit_report.md",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/audit_report.md",
+      "source": "results/lab2_1/audit_report.md",
+      "size": 20465
+    },
+    {
+      "item": "lab2_2/audit_report.md",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_2/audit_report.md",
+      "source": "results/lab2_2/audit_report.md",
+      "size": 29182
+    },
+    {
+      "item": "lab2_1/difftest/difftest.py",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/difftest.py",
+      "source": "results/lab2_1/difftest/difftest.py",
+      "size": 16401
+    },
+    {
+      "item": "lab2_1/difftest/difftest_summary.json",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/difftest_summary.json",
+      "source": "results/lab2_1/difftest/difftest_summary.json",
+      "size": 25377
+    },
+    {
+      "item": "lab2_1/difftest/difftest_summary.txt",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/difftest_summary.txt",
+      "source": "results/lab2_1/difftest/difftest_summary.txt",
+      "size": 5869
+    },
+    {
+      "item": "lab2_1/difftest/gen_progs.py",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/gen_progs.py",
+      "source": "results/lab2_1/difftest/gen_progs.py",
+      "size": 17646
+    },
+    {
+      "item": "lab2_1/difftest/progs/g01-mixed.s",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g01-mixed.s",
+      "source": "results/lab2_1/difftest/progs/g01-mixed.s",
+      "size": 3283
+    },
+    {
+      "item": "lab2_1/difftest/progs/g02-mixed.s",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g02-mixed.s",
+      "source": "results/lab2_1/difftest/progs/g02-mixed.s",
+      "size": 4112
+    },
+    {
+      "item": "lab2_1/difftest/progs/g03-mixed.s",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g03-mixed.s",
+      "source": "results/lab2_1/difftest/progs/g03-mixed.s",
+      "size": 3100
+    },
+    {
+      "item": "lab2_1/difftest/progs/g04-mixed.s",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g04-mixed.s",
+      "source": "results/lab2_1/difftest/progs/g04-mixed.s",
+      "size": 4194
+    },
+    {
+      "item": "lab2_1/difftest/progs/g05-mixed.s",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g05-mixed.s",
+      "source": "results/lab2_1/difftest/progs/g05-mixed.s",
+      "size": 4499
+    },
+    {
+      "item": "lab2_1/difftest/progs/g06-mixed.s",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g06-mixed.s",
+      "source": "results/lab2_1/difftest/progs/g06-mixed.s",
+      "size": 4566
+    },
+    {
+      "item": "lab2_1/difftest/progs/g07-mixed.s",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g07-mixed.s",
+      "source": "results/lab2_1/difftest/progs/g07-mixed.s",
+      "size": 3842
+    },
+    {
+      "item": "lab2_1/difftest/progs/g08-mixed.s",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g08-mixed.s",
+      "source": "results/lab2_1/difftest/progs/g08-mixed.s",
+      "size": 3613
+    },
+    {
+      "item": "lab2_1/difftest/progs/g09-mixed.s",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g09-mixed.s",
+      "source": "results/lab2_1/difftest/progs/g09-mixed.s",
+      "size": 3345
+    },
+    {
+      "item": "lab2_1/difftest/progs/g10-mixed.s",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g10-mixed.s",
+      "source": "results/lab2_1/difftest/progs/g10-mixed.s",
+      "size": 4273
+    },
+    {
+      "item": "lab2_1/difftest/progs/g11-mixed.s",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g11-mixed.s",
+      "source": "results/lab2_1/difftest/progs/g11-mixed.s",
+      "size": 3681
+    },
+    {
+      "item": "lab2_1/difftest/progs/g12-mixed.s",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g12-mixed.s",
+      "source": "results/lab2_1/difftest/progs/g12-mixed.s",
+      "size": 3917
+    },
+    {
+      "item": "lab2_1/difftest/progs/g13-mul.s",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g13-mul.s",
+      "source": "results/lab2_1/difftest/progs/g13-mul.s",
+      "size": 1830
+    },
+    {
+      "item": "lab2_1/difftest/progs/g14-mul.s",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g14-mul.s",
+      "source": "results/lab2_1/difftest/progs/g14-mul.s",
+      "size": 1629
+    },
+    {
+      "item": "lab2_1/difftest/progs/g15-mul.s",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g15-mul.s",
+      "source": "results/lab2_1/difftest/progs/g15-mul.s",
+      "size": 1791
+    },
+    {
+      "item": "lab2_1/difftest/progs/g16-mul.s",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g16-mul.s",
+      "source": "results/lab2_1/difftest/progs/g16-mul.s",
+      "size": 1664
+    },
+    {
+      "item": "lab2_1/difftest/progs/g17-mul.s",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g17-mul.s",
+      "source": "results/lab2_1/difftest/progs/g17-mul.s",
+      "size": 1698
+    },
+    {
+      "item": "lab2_1/difftest/progs/g18-shift-edge.s",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g18-shift-edge.s",
+      "source": "results/lab2_1/difftest/progs/g18-shift-edge.s",
+      "size": 7544
+    },
+    {
+      "item": "lab2_1/difftest/progs/g19-mem-edge.s",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g19-mem-edge.s",
+      "source": "results/lab2_1/difftest/progs/g19-mem-edge.s",
+      "size": 1783
+    },
+    {
+      "item": "lab2_1/difftest/progs/g20-cmp-branch-illegal.s",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g20-cmp-branch-illegal.s",
+      "source": "results/lab2_1/difftest/progs/g20-cmp-branch-illegal.s",
+      "size": 13854
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/base/verilog/cachemem.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/base/verilog/cachemem.v",
+      "source": "results/lab2_1/difftest/rtl_snap/base/verilog/cachemem.v",
+      "size": 1038
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/base/verilog/ex_stage.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/base/verilog/ex_stage.v",
+      "source": "results/lab2_1/difftest/rtl_snap/base/verilog/ex_stage.v",
+      "size": 3381
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/base/verilog/icache.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/base/verilog/icache.v",
+      "source": "results/lab2_1/difftest/rtl_snap/base/verilog/icache.v",
+      "size": 2888
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/base/verilog/id_stage.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/base/verilog/id_stage.v",
+      "source": "results/lab2_1/difftest/rtl_snap/base/verilog/id_stage.v",
+      "size": 8234
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/base/verilog/if_stage.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/base/verilog/if_stage.v",
+      "source": "results/lab2_1/difftest/rtl_snap/base/verilog/if_stage.v",
+      "size": 966
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/base/verilog/mem_stage.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/base/verilog/mem_stage.v",
+      "source": "results/lab2_1/difftest/rtl_snap/base/verilog/mem_stage.v",
+      "size": 1935
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/base/verilog/pipeline.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/base/verilog/pipeline.v",
+      "source": "results/lab2_1/difftest/rtl_snap/base/verilog/pipeline.v",
+      "size": 19005
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/base/verilog/regfile.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/base/verilog/regfile.v",
+      "source": "results/lab2_1/difftest/rtl_snap/base/verilog/regfile.v",
+      "size": 1764
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/base/verilog/wb_stage.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/base/verilog/wb_stage.v",
+      "source": "results/lab2_1/difftest/rtl_snap/base/verilog/wb_stage.v",
+      "size": 746
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/mul1/verilog/cachemem.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul1/verilog/cachemem.v",
+      "source": "results/lab2_1/difftest/rtl_snap/mul1/verilog/cachemem.v",
+      "size": 1038
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/mul1/verilog/ex_stage.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul1/verilog/ex_stage.v",
+      "source": "results/lab2_1/difftest/rtl_snap/mul1/verilog/ex_stage.v",
+      "size": 4866
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/mul1/verilog/icache.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul1/verilog/icache.v",
+      "source": "results/lab2_1/difftest/rtl_snap/mul1/verilog/icache.v",
+      "size": 2888
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/mul1/verilog/id_stage.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul1/verilog/id_stage.v",
+      "source": "results/lab2_1/difftest/rtl_snap/mul1/verilog/id_stage.v",
+      "size": 8234
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/mul1/verilog/if_stage.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul1/verilog/if_stage.v",
+      "source": "results/lab2_1/difftest/rtl_snap/mul1/verilog/if_stage.v",
+      "size": 966
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/mul1/verilog/mem_stage.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul1/verilog/mem_stage.v",
+      "source": "results/lab2_1/difftest/rtl_snap/mul1/verilog/mem_stage.v",
+      "size": 1935
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/mul1/verilog/pipeline.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul1/verilog/pipeline.v",
+      "source": "results/lab2_1/difftest/rtl_snap/mul1/verilog/pipeline.v",
+      "size": 19602
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/mul1/verilog/regfile.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul1/verilog/regfile.v",
+      "source": "results/lab2_1/difftest/rtl_snap/mul1/verilog/regfile.v",
+      "size": 1764
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/mul1/verilog/wb_stage.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul1/verilog/wb_stage.v",
+      "source": "results/lab2_1/difftest/rtl_snap/mul1/verilog/wb_stage.v",
+      "size": 746
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/mul8/verilog/cachemem.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul8/verilog/cachemem.v",
+      "source": "results/lab2_1/difftest/rtl_snap/mul8/verilog/cachemem.v",
+      "size": 1038
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/mul8/verilog/ex_stage.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul8/verilog/ex_stage.v",
+      "source": "results/lab2_1/difftest/rtl_snap/mul8/verilog/ex_stage.v",
+      "size": 4866
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/mul8/verilog/icache.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul8/verilog/icache.v",
+      "source": "results/lab2_1/difftest/rtl_snap/mul8/verilog/icache.v",
+      "size": 2888
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/mul8/verilog/id_stage.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul8/verilog/id_stage.v",
+      "source": "results/lab2_1/difftest/rtl_snap/mul8/verilog/id_stage.v",
+      "size": 8234
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/mul8/verilog/if_stage.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul8/verilog/if_stage.v",
+      "source": "results/lab2_1/difftest/rtl_snap/mul8/verilog/if_stage.v",
+      "size": 966
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/mul8/verilog/mem_stage.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul8/verilog/mem_stage.v",
+      "source": "results/lab2_1/difftest/rtl_snap/mul8/verilog/mem_stage.v",
+      "size": 1935
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/mul8/verilog/pipeline.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul8/verilog/pipeline.v",
+      "source": "results/lab2_1/difftest/rtl_snap/mul8/verilog/pipeline.v",
+      "size": 19602
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/mul8/verilog/regfile.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul8/verilog/regfile.v",
+      "source": "results/lab2_1/difftest/rtl_snap/mul8/verilog/regfile.v",
+      "size": 1764
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/mul8/verilog/wb_stage.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul8/verilog/wb_stage.v",
+      "source": "results/lab2_1/difftest/rtl_snap/mul8/verilog/wb_stage.v",
+      "size": 746
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/nofwd/verilog/cachemem.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/nofwd/verilog/cachemem.v",
+      "source": "results/lab2_1/difftest/rtl_snap/nofwd/verilog/cachemem.v",
+      "size": 1038
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/nofwd/verilog/ex_stage.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/nofwd/verilog/ex_stage.v",
+      "source": "results/lab2_1/difftest/rtl_snap/nofwd/verilog/ex_stage.v",
+      "size": 3381
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/nofwd/verilog/icache.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/nofwd/verilog/icache.v",
+      "source": "results/lab2_1/difftest/rtl_snap/nofwd/verilog/icache.v",
+      "size": 2888
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/nofwd/verilog/id_stage.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/nofwd/verilog/id_stage.v",
+      "source": "results/lab2_1/difftest/rtl_snap/nofwd/verilog/id_stage.v",
+      "size": 8234
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/nofwd/verilog/if_stage.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/nofwd/verilog/if_stage.v",
+      "source": "results/lab2_1/difftest/rtl_snap/nofwd/verilog/if_stage.v",
+      "size": 966
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/nofwd/verilog/mem_stage.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/nofwd/verilog/mem_stage.v",
+      "source": "results/lab2_1/difftest/rtl_snap/nofwd/verilog/mem_stage.v",
+      "size": 1935
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/nofwd/verilog/pipeline.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/nofwd/verilog/pipeline.v",
+      "source": "results/lab2_1/difftest/rtl_snap/nofwd/verilog/pipeline.v",
+      "size": 18007
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/nofwd/verilog/regfile.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/nofwd/verilog/regfile.v",
+      "source": "results/lab2_1/difftest/rtl_snap/nofwd/verilog/regfile.v",
+      "size": 1764
+    },
+    {
+      "item": "lab2_1/difftest/rtl_snap/nofwd/verilog/wb_stage.v",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/nofwd/verilog/wb_stage.v",
+      "source": "results/lab2_1/difftest/rtl_snap/nofwd/verilog/wb_stage.v",
+      "size": 746
+    },
+    {
+      "item": "lab2_1/sim_pipe-fwd_vcs/cases.csv",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/sim_pipe-fwd_vcs/cases.csv",
+      "source": "results/lab2_1/sim_pipe-fwd_vcs/cases.csv",
+      "size": 2780
+    },
+    {
+      "item": "lab2_1/sim_pipe-fwd_vcs/README.txt",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/sim_pipe-fwd_vcs/README.txt",
+      "source": "results/lab2_1/sim_pipe-fwd_vcs/README.txt",
+      "size": 1460
+    },
+    {
+      "item": "lab2_1/sim_pipe-fwd_vcs/summary.json",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_1/sim_pipe-fwd_vcs/summary.json",
+      "source": "results/lab2_1/sim_pipe-fwd_vcs/summary.json",
+      "size": 65936
+    },
+    {
+      "item": "lab2_2/vcs_check/README.txt",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_2/vcs_check/README.txt",
+      "source": "results/lab2_2/vcs_check/README.txt",
+      "size": 4620
+    },
+    {
+      "item": "lab2_2/vcs_check/sim.log",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_2/vcs_check/sim.log",
+      "source": "results/lab2_2/vcs_check/sim.log",
+      "size": 1607
+    },
+    {
+      "item": "lab2_2/vcs_check/sim_C03_waves.log",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/lab2_2/vcs_check/sim_C03_waves.log",
+      "source": "results/lab2_2/vcs_check/sim_C03_waves.log",
+      "size": 677
+    },
+    {
+      "item": "results/vcd/lab21_04-branch.vcd",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/waveforms/lab21_04-branch.vcd",
+      "source": "results/vcd/lab21_04-branch.vcd",
+      "size": 1447607
+    },
+    {
+      "item": "results/vcd/lab21_05-loop.vcd",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/waveforms/lab21_05-loop.vcd",
+      "source": "results/vcd/lab21_05-loop.vcd",
+      "size": 1181835
+    },
+    {
+      "item": "results/vcd/lab21_12-copy.vcd",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/waveforms/lab21_12-copy.vcd",
+      "source": "results/vcd/lab21_12-copy.vcd",
+      "size": 263883
+    },
+    {
+      "item": "results/vcd/lab22_C03.vcd",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/waveforms/lab22_C03.vcd",
+      "source": "results/vcd/lab22_C03.vcd",
+      "size": 736564
+    },
+    {
+      "item": "results/vcd/README.txt",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/waveforms/README.txt",
+      "source": "results/vcd/README.txt",
+      "size": 5576
+    },
+    {
+      "item": "report/assets/fig_lab21_cpi_cases.png",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/report_assets/fig_lab21_cpi_cases.png",
+      "source": "report/assets/fig_lab21_cpi_cases.png",
+      "size": 76108
+    },
+    {
+      "item": "report/assets/fig_lab21_pareto.png",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/report_assets/fig_lab21_pareto.png",
+      "source": "report/assets/fig_lab21_pareto.png",
+      "size": 78078
+    },
+    {
+      "item": "report/assets/fig_lab22_pareto.png",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/report_assets/fig_lab22_pareto.png",
+      "source": "report/assets/fig_lab22_pareto.png",
+      "size": 86697
+    },
+    {
+      "item": "report/assets/lab22_wave_C03.png",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/report_assets/lab22_wave_C03.png",
+      "source": "report/assets/lab22_wave_C03.png",
+      "size": 299269
+    },
+    {
+      "item": "report/assets/wave_lab21_branch.png",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/report_assets/wave_lab21_branch.png",
+      "source": "report/assets/wave_lab21_branch.png",
+      "size": 171223
+    },
+    {
+      "item": "report/assets/wave_lab21_mem.png",
+      "status": "included",
+      "path": "EVIDENCE_OPTIONAL/report_assets/wave_lab21_mem.png",
+      "source": "report/assets/wave_lab21_mem.png",
+      "size": 276063
+    }
+  ],
+  "pending": [],
+  "notes": [
+    "lab2_1/pipe-nofwd: rtl/ filled from baseline results/lab2_1/rtl_pipe-fwd for regfile.v, icache.v, if_stage.v, id_stage.v, ex_stage.v, mem_stage.v, wb_stage.v, cachemem.v"
+  ],
+  "totals": {
+    "payload_files": 387,
+    "payload_bytes": 8756705,
+    "pending_items": 0
+  },
+  "files": [
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/audit_report.md",
+      "size": 20465,
+      "sha256": "1c279b196179f642ca22ad256bdd27c647402005c33c6469258eb9accc268b98",
+      "source": "results/lab2_1/audit_report.md"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/difftest.py",
+      "size": 16401,
+      "sha256": "5d8e06896c7160496b97126e1f919fb1d2e4d67d78ef45c3e2588046f96efbb2",
+      "source": "results/lab2_1/difftest/difftest.py"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/difftest_summary.json",
+      "size": 25377,
+      "sha256": "044a0017e23eac6002c03bd1dd0ffe6ba43110339feb830a2fe5b92e06bc2706",
+      "source": "results/lab2_1/difftest/difftest_summary.json"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/difftest_summary.txt",
+      "size": 5869,
+      "sha256": "5ed9dccdbd2944f4a2e047ecf63b010f77b9f16cfa3474b90a8bf9aef884b61a",
+      "source": "results/lab2_1/difftest/difftest_summary.txt"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/gen_progs.py",
+      "size": 17646,
+      "sha256": "6ff4de42fd1dfe3d02fb0ea72c11e1193b89e9e7e8ac6d8af888dc221375a386",
+      "source": "results/lab2_1/difftest/gen_progs.py"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g01-mixed.s",
+      "size": 3283,
+      "sha256": "aca217b7cd10805b06d9e31f922f269458a03308a0465c47f40dd1a851565166",
+      "source": "results/lab2_1/difftest/progs/g01-mixed.s"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g02-mixed.s",
+      "size": 4112,
+      "sha256": "2421d122dfb0998aa97f4885cae3fe5c21af89729d54bfb681a7d7cd9bdd36ba",
+      "source": "results/lab2_1/difftest/progs/g02-mixed.s"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g03-mixed.s",
+      "size": 3100,
+      "sha256": "530a66107cda1db5298d0a9cf30cb065a53720a958e0ffa2095cbc325a6ba64a",
+      "source": "results/lab2_1/difftest/progs/g03-mixed.s"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g04-mixed.s",
+      "size": 4194,
+      "sha256": "ee19e7da33db675eae4bc63cd4a0f7404671f5ee40407521ef0146edd50f1447",
+      "source": "results/lab2_1/difftest/progs/g04-mixed.s"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g05-mixed.s",
+      "size": 4499,
+      "sha256": "1a6ce148756572b26f37bae6c68a547892b0d6ebf885335e8642ec94ae169b51",
+      "source": "results/lab2_1/difftest/progs/g05-mixed.s"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g06-mixed.s",
+      "size": 4566,
+      "sha256": "eeb41e3f867b1369d81a5d485b98ef38054337ba2771e26c1225014a4613b0e3",
+      "source": "results/lab2_1/difftest/progs/g06-mixed.s"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g07-mixed.s",
+      "size": 3842,
+      "sha256": "0859f656864a07c74432fa1c40a01fc219884f7a9aa77c09a53a7a25b1e7e2d2",
+      "source": "results/lab2_1/difftest/progs/g07-mixed.s"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g08-mixed.s",
+      "size": 3613,
+      "sha256": "71805f843b8f10b35e2d9de017aba98320d3d190e58f6557d6b7cff60708cad8",
+      "source": "results/lab2_1/difftest/progs/g08-mixed.s"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g09-mixed.s",
+      "size": 3345,
+      "sha256": "693e8939d6a6b38d1d54776c986e7d48441b6d5bae29e6d022a3a0cb7df89f89",
+      "source": "results/lab2_1/difftest/progs/g09-mixed.s"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g10-mixed.s",
+      "size": 4273,
+      "sha256": "50ad0004303eccb53250c99cbca532a1c66e10cccb1ac88930329b1ac45c958d",
+      "source": "results/lab2_1/difftest/progs/g10-mixed.s"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g11-mixed.s",
+      "size": 3681,
+      "sha256": "eb29f4b8a878d617a948b2001453ebb2823df6bd5bdc468cbf6632b35930b6cf",
+      "source": "results/lab2_1/difftest/progs/g11-mixed.s"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g12-mixed.s",
+      "size": 3917,
+      "sha256": "9fcc172676f9cb052929e6c4b25e62210d4b0bdcee806d8e6eec85a5811908eb",
+      "source": "results/lab2_1/difftest/progs/g12-mixed.s"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g13-mul.s",
+      "size": 1830,
+      "sha256": "85fda9a0c3b5fc9e7e6ec020967bbe6f7dea6b47a0c2a2a28581317fe45852e4",
+      "source": "results/lab2_1/difftest/progs/g13-mul.s"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g14-mul.s",
+      "size": 1629,
+      "sha256": "9e3639a763bf63e586cfe9b5ec2c433816dd2d351d32efae9c1bef887f5ff2f3",
+      "source": "results/lab2_1/difftest/progs/g14-mul.s"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g15-mul.s",
+      "size": 1791,
+      "sha256": "51170f3545cb45cbd09b0124862e661c4d4caf7327200d288fcddc3852b77a2b",
+      "source": "results/lab2_1/difftest/progs/g15-mul.s"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g16-mul.s",
+      "size": 1664,
+      "sha256": "78fd9e5e65a10263536bef808bcda1ea6753b117bec84dfaa36efb409907dcdb",
+      "source": "results/lab2_1/difftest/progs/g16-mul.s"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g17-mul.s",
+      "size": 1698,
+      "sha256": "5033f97f9b1c0a6373d4c971f677862e077a3084ecb7d687b249a629dab20b94",
+      "source": "results/lab2_1/difftest/progs/g17-mul.s"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g18-shift-edge.s",
+      "size": 7544,
+      "sha256": "eea5b9aaa224bf5029d9c48233fe6d016e0534e0c419be78ea63c08dceeb6cc9",
+      "source": "results/lab2_1/difftest/progs/g18-shift-edge.s"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g19-mem-edge.s",
+      "size": 1783,
+      "sha256": "fa658ddcc1327ecc9dce083ad0a77e7d866f056e1f1cf2f84a603016f93086e4",
+      "source": "results/lab2_1/difftest/progs/g19-mem-edge.s"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/progs/g20-cmp-branch-illegal.s",
+      "size": 13854,
+      "sha256": "72d7eaaef986e1e5c242c0663957131b60ac13a74309d4b6950cc9cad174ca4b",
+      "source": "results/lab2_1/difftest/progs/g20-cmp-branch-illegal.s"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/base/verilog/cachemem.v",
+      "size": 1038,
+      "sha256": "36ee837a06e0dab85f13b37222381b6f7187867496f123d9f0261a80c3ccb508",
+      "source": "results/lab2_1/difftest/rtl_snap/base/verilog/cachemem.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/base/verilog/ex_stage.v",
+      "size": 3381,
+      "sha256": "15e55cf07920a8deae4b089f61548ccedf2a8d736a25057f44b0915851637dfe",
+      "source": "results/lab2_1/difftest/rtl_snap/base/verilog/ex_stage.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/base/verilog/icache.v",
+      "size": 2888,
+      "sha256": "c2b46862dbfeb647401eedf8fd7b55606205b963a0430d355d70179c032da8d1",
+      "source": "results/lab2_1/difftest/rtl_snap/base/verilog/icache.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/base/verilog/id_stage.v",
+      "size": 8234,
+      "sha256": "5e4135193f5399efe8e8298226681d044da4dea4841a6d61c3a3b1261359d6aa",
+      "source": "results/lab2_1/difftest/rtl_snap/base/verilog/id_stage.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/base/verilog/if_stage.v",
+      "size": 966,
+      "sha256": "f09f60726e77697ab051cfaa4c1a80d598160bdc29696a9c1e1cbffbe004b1c0",
+      "source": "results/lab2_1/difftest/rtl_snap/base/verilog/if_stage.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/base/verilog/mem_stage.v",
+      "size": 1935,
+      "sha256": "a56914a1d094823c45a92e821accba66e6dc51dbde33a79b2712b1f20bbd8559",
+      "source": "results/lab2_1/difftest/rtl_snap/base/verilog/mem_stage.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/base/verilog/pipeline.v",
+      "size": 19005,
+      "sha256": "03b0386f06ff7774f2ddd739bd1b63b2111362ce1955b779da445c71b858ca9c",
+      "source": "results/lab2_1/difftest/rtl_snap/base/verilog/pipeline.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/base/verilog/regfile.v",
+      "size": 1764,
+      "sha256": "1b83b2e12e73110bf211ae75709cc44e0a0db19d2a523e2ce42589ff3647d9fa",
+      "source": "results/lab2_1/difftest/rtl_snap/base/verilog/regfile.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/base/verilog/wb_stage.v",
+      "size": 746,
+      "sha256": "bf6e0a0837037dc0c082b3085927d4cf83e10026feb83521ff6798af3367b7e4",
+      "source": "results/lab2_1/difftest/rtl_snap/base/verilog/wb_stage.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul1/verilog/cachemem.v",
+      "size": 1038,
+      "sha256": "36ee837a06e0dab85f13b37222381b6f7187867496f123d9f0261a80c3ccb508",
+      "source": "results/lab2_1/difftest/rtl_snap/mul1/verilog/cachemem.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul1/verilog/ex_stage.v",
+      "size": 4866,
+      "sha256": "9fa2af82e62c74fb3fd677fd4ce80bb115e05f579e552efc0b260bd949ccfe16",
+      "source": "results/lab2_1/difftest/rtl_snap/mul1/verilog/ex_stage.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul1/verilog/icache.v",
+      "size": 2888,
+      "sha256": "c2b46862dbfeb647401eedf8fd7b55606205b963a0430d355d70179c032da8d1",
+      "source": "results/lab2_1/difftest/rtl_snap/mul1/verilog/icache.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul1/verilog/id_stage.v",
+      "size": 8234,
+      "sha256": "5e4135193f5399efe8e8298226681d044da4dea4841a6d61c3a3b1261359d6aa",
+      "source": "results/lab2_1/difftest/rtl_snap/mul1/verilog/id_stage.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul1/verilog/if_stage.v",
+      "size": 966,
+      "sha256": "f09f60726e77697ab051cfaa4c1a80d598160bdc29696a9c1e1cbffbe004b1c0",
+      "source": "results/lab2_1/difftest/rtl_snap/mul1/verilog/if_stage.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul1/verilog/mem_stage.v",
+      "size": 1935,
+      "sha256": "a56914a1d094823c45a92e821accba66e6dc51dbde33a79b2712b1f20bbd8559",
+      "source": "results/lab2_1/difftest/rtl_snap/mul1/verilog/mem_stage.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul1/verilog/pipeline.v",
+      "size": 19602,
+      "sha256": "58c4262c1dfa29ee1df3e13991ed3884f192845069ae4fea9b0778390dc0ff75",
+      "source": "results/lab2_1/difftest/rtl_snap/mul1/verilog/pipeline.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul1/verilog/regfile.v",
+      "size": 1764,
+      "sha256": "1b83b2e12e73110bf211ae75709cc44e0a0db19d2a523e2ce42589ff3647d9fa",
+      "source": "results/lab2_1/difftest/rtl_snap/mul1/verilog/regfile.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul1/verilog/wb_stage.v",
+      "size": 746,
+      "sha256": "bf6e0a0837037dc0c082b3085927d4cf83e10026feb83521ff6798af3367b7e4",
+      "source": "results/lab2_1/difftest/rtl_snap/mul1/verilog/wb_stage.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul8/verilog/cachemem.v",
+      "size": 1038,
+      "sha256": "36ee837a06e0dab85f13b37222381b6f7187867496f123d9f0261a80c3ccb508",
+      "source": "results/lab2_1/difftest/rtl_snap/mul8/verilog/cachemem.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul8/verilog/ex_stage.v",
+      "size": 4866,
+      "sha256": "74ab42f089c3e18d2725f12db57a6ce3c7132b71a19b80bfa352b27a28027076",
+      "source": "results/lab2_1/difftest/rtl_snap/mul8/verilog/ex_stage.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul8/verilog/icache.v",
+      "size": 2888,
+      "sha256": "c2b46862dbfeb647401eedf8fd7b55606205b963a0430d355d70179c032da8d1",
+      "source": "results/lab2_1/difftest/rtl_snap/mul8/verilog/icache.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul8/verilog/id_stage.v",
+      "size": 8234,
+      "sha256": "5e4135193f5399efe8e8298226681d044da4dea4841a6d61c3a3b1261359d6aa",
+      "source": "results/lab2_1/difftest/rtl_snap/mul8/verilog/id_stage.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul8/verilog/if_stage.v",
+      "size": 966,
+      "sha256": "f09f60726e77697ab051cfaa4c1a80d598160bdc29696a9c1e1cbffbe004b1c0",
+      "source": "results/lab2_1/difftest/rtl_snap/mul8/verilog/if_stage.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul8/verilog/mem_stage.v",
+      "size": 1935,
+      "sha256": "a56914a1d094823c45a92e821accba66e6dc51dbde33a79b2712b1f20bbd8559",
+      "source": "results/lab2_1/difftest/rtl_snap/mul8/verilog/mem_stage.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul8/verilog/pipeline.v",
+      "size": 19602,
+      "sha256": "171f17aff9e250f722f67102d99b2ebc83de69ecf281d202b3bef7969784564f",
+      "source": "results/lab2_1/difftest/rtl_snap/mul8/verilog/pipeline.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul8/verilog/regfile.v",
+      "size": 1764,
+      "sha256": "1b83b2e12e73110bf211ae75709cc44e0a0db19d2a523e2ce42589ff3647d9fa",
+      "source": "results/lab2_1/difftest/rtl_snap/mul8/verilog/regfile.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/mul8/verilog/wb_stage.v",
+      "size": 746,
+      "sha256": "bf6e0a0837037dc0c082b3085927d4cf83e10026feb83521ff6798af3367b7e4",
+      "source": "results/lab2_1/difftest/rtl_snap/mul8/verilog/wb_stage.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/nofwd/verilog/cachemem.v",
+      "size": 1038,
+      "sha256": "36ee837a06e0dab85f13b37222381b6f7187867496f123d9f0261a80c3ccb508",
+      "source": "results/lab2_1/difftest/rtl_snap/nofwd/verilog/cachemem.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/nofwd/verilog/ex_stage.v",
+      "size": 3381,
+      "sha256": "15e55cf07920a8deae4b089f61548ccedf2a8d736a25057f44b0915851637dfe",
+      "source": "results/lab2_1/difftest/rtl_snap/nofwd/verilog/ex_stage.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/nofwd/verilog/icache.v",
+      "size": 2888,
+      "sha256": "c2b46862dbfeb647401eedf8fd7b55606205b963a0430d355d70179c032da8d1",
+      "source": "results/lab2_1/difftest/rtl_snap/nofwd/verilog/icache.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/nofwd/verilog/id_stage.v",
+      "size": 8234,
+      "sha256": "5e4135193f5399efe8e8298226681d044da4dea4841a6d61c3a3b1261359d6aa",
+      "source": "results/lab2_1/difftest/rtl_snap/nofwd/verilog/id_stage.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/nofwd/verilog/if_stage.v",
+      "size": 966,
+      "sha256": "f09f60726e77697ab051cfaa4c1a80d598160bdc29696a9c1e1cbffbe004b1c0",
+      "source": "results/lab2_1/difftest/rtl_snap/nofwd/verilog/if_stage.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/nofwd/verilog/mem_stage.v",
+      "size": 1935,
+      "sha256": "a56914a1d094823c45a92e821accba66e6dc51dbde33a79b2712b1f20bbd8559",
+      "source": "results/lab2_1/difftest/rtl_snap/nofwd/verilog/mem_stage.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/nofwd/verilog/pipeline.v",
+      "size": 18007,
+      "sha256": "7755ae2562d019cba514a52d82315278e74f681f069aaf4adb777565cbda282e",
+      "source": "results/lab2_1/difftest/rtl_snap/nofwd/verilog/pipeline.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/nofwd/verilog/regfile.v",
+      "size": 1764,
+      "sha256": "1b83b2e12e73110bf211ae75709cc44e0a0db19d2a523e2ce42589ff3647d9fa",
+      "source": "results/lab2_1/difftest/rtl_snap/nofwd/verilog/regfile.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/difftest/rtl_snap/nofwd/verilog/wb_stage.v",
+      "size": 746,
+      "sha256": "bf6e0a0837037dc0c082b3085927d4cf83e10026feb83521ff6798af3367b7e4",
+      "source": "results/lab2_1/difftest/rtl_snap/nofwd/verilog/wb_stage.v"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/sim_pipe-fwd_vcs/README.txt",
+      "size": 1460,
+      "sha256": "bfd0e072b6b17481a3c35e232552219691e34e4ccbb74c514493e34c80495eba",
+      "source": "results/lab2_1/sim_pipe-fwd_vcs/README.txt"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/sim_pipe-fwd_vcs/cases.csv",
+      "size": 2780,
+      "sha256": "dc2df03f21600dc40fa3c909b1e1be4dd2105c8d247b8fcc107ad7c7e6ac6f5d",
+      "source": "results/lab2_1/sim_pipe-fwd_vcs/cases.csv"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_1/sim_pipe-fwd_vcs/summary.json",
+      "size": 65936,
+      "sha256": "48dc3bec82e9761720df8a6e750b7fecd3f2dd0f694b39e68d81442f86e7d02e",
+      "source": "results/lab2_1/sim_pipe-fwd_vcs/summary.json"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_2/audit_report.md",
+      "size": 29182,
+      "sha256": "cf41f2576316676a4c92453f01b06797d4dea24794a126d2dafb6a4b5f30efde",
+      "source": "results/lab2_2/audit_report.md"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_2/vcs_check/README.txt",
+      "size": 4620,
+      "sha256": "c0a3a3067d4fe0ead10c69229861c699f660c8e242d148c0aa7ab85156847bcc",
+      "source": "results/lab2_2/vcs_check/README.txt"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_2/vcs_check/sim.log",
+      "size": 1607,
+      "sha256": "66dc3fe7d8dbd6fd85e39d3b148e4763c31b9b24b587b463b733c68d9e91f28e",
+      "source": "results/lab2_2/vcs_check/sim.log"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/lab2_2/vcs_check/sim_C03_waves.log",
+      "size": 677,
+      "sha256": "cff4b5acd4872e3d7a5fd035aec07566164606ef1dee3c1c9bbc1fc544f9ba75",
+      "source": "results/lab2_2/vcs_check/sim_C03_waves.log"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/report_assets/fig_lab21_cpi_cases.png",
+      "size": 76108,
+      "sha256": "fde6e20665a6691ee8820012ef74e36837016802c006c644b8e5fce9420a9b46",
+      "source": "report/assets/fig_lab21_cpi_cases.png"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/report_assets/fig_lab21_pareto.png",
+      "size": 78078,
+      "sha256": "d735345cf77411cdef1a1105d45c7a5600aae06d1fa106d1ffce24656f003cf3",
+      "source": "report/assets/fig_lab21_pareto.png"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/report_assets/fig_lab22_pareto.png",
+      "size": 86697,
+      "sha256": "1a36812e5090aed50b7ef65fc10293bfc4d6de66d30bd3344adbe01d6982d31e",
+      "source": "report/assets/fig_lab22_pareto.png"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/report_assets/lab22_wave_C03.png",
+      "size": 299269,
+      "sha256": "c3d893e08f26d9ef00b0cb73c9400aa5109c426aef9577fc6fc401043d2f6f5d",
+      "source": "report/assets/lab22_wave_C03.png"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/report_assets/wave_lab21_branch.png",
+      "size": 171223,
+      "sha256": "3fbc47074de90dd2ae809a932bd9c3960d01b2764488100dbbd14cf49934d0a5",
+      "source": "report/assets/wave_lab21_branch.png"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/report_assets/wave_lab21_mem.png",
+      "size": 276063,
+      "sha256": "b277fbe76082c1ab9b919fb4453d09e8db291756ac2c41a9bf1df3c9d2a9a5fd",
+      "source": "report/assets/wave_lab21_mem.png"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/waveforms/README.txt",
+      "size": 5576,
+      "sha256": "6d7fb6bc7eaa63606b183344dae8de861bdf1c851a48cdb9d106afd2ec0c2c3f",
+      "source": "results/vcd/README.txt"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/waveforms/lab21_04-branch.vcd",
+      "size": 1447607,
+      "sha256": "e9fc7784ec357d2849e68c82926497b764cc15401e796a79611bb3cfa4d26892",
+      "source": "results/vcd/lab21_04-branch.vcd"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/waveforms/lab21_05-loop.vcd",
+      "size": 1181835,
+      "sha256": "b8f3341c2acbd185c05e4586d1c6e122b249f429f96e7a85855cbbe13c182b77",
+      "source": "results/vcd/lab21_05-loop.vcd"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/waveforms/lab21_12-copy.vcd",
+      "size": 263883,
+      "sha256": "196594baaec42b29c7285db9687107700177b5e14b176e5ad7ae92f800e57a85",
+      "source": "results/vcd/lab21_12-copy.vcd"
+    },
+    {
+      "path": "EVIDENCE_OPTIONAL/waveforms/lab22_C03.vcd",
+      "size": 736564,
+      "sha256": "6808e209cffa4491d13d466436c1b441c3c2bc8a09e8b9b830c47a51d2c2969b",
+      "source": "results/vcd/lab22_C03.vcd"
+    },
+    {
+      "path": "Lab2_Report_team12.pdf",
+      "size": 1559561,
+      "sha256": "773bab714895d40842ebd2f493632f350607c23793b3c349358e1a0f4c04fda8",
+      "source": "report/Lab2_Report_team12.pdf"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul1/area.rpt",
+      "size": 1380,
+      "sha256": "9e76eeebfa0b2d71271eff4165891867162ae67fd9b1f27f9557fa89610d2bce",
+      "source": "results/lab2_1/dse_iter-mul1/area.rpt"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul1/dse_summary.csv",
+      "size": 430,
+      "sha256": "ba71c2744a37df44c8d067c90ff4e2359b78c0107d760ab358168fc1dc80e627",
+      "source": "results/lab2_1/dse_iter-mul1/summary.csv"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul1/dse_summary.json",
+      "size": 876,
+      "sha256": "f047d00328ad930fa9b35259fe752dc151314765654d5bc3ab5627d771c04a27",
+      "source": "results/lab2_1/dse_iter-mul1/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul1/rtl/cachemem.v",
+      "size": 1038,
+      "sha256": "36ee837a06e0dab85f13b37222381b6f7187867496f123d9f0261a80c3ccb508",
+      "source": "configs/lab2_1/iter-mul1/cachemem.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul1/rtl/ex_stage.v",
+      "size": 4866,
+      "sha256": "9fa2af82e62c74fb3fd677fd4ce80bb115e05f579e552efc0b260bd949ccfe16",
+      "source": "configs/lab2_1/iter-mul1/ex_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul1/rtl/icache.v",
+      "size": 2888,
+      "sha256": "c2b46862dbfeb647401eedf8fd7b55606205b963a0430d355d70179c032da8d1",
+      "source": "configs/lab2_1/iter-mul1/icache.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul1/rtl/id_stage.v",
+      "size": 8234,
+      "sha256": "5e4135193f5399efe8e8298226681d044da4dea4841a6d61c3a3b1261359d6aa",
+      "source": "configs/lab2_1/iter-mul1/id_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul1/rtl/if_stage.v",
+      "size": 966,
+      "sha256": "f09f60726e77697ab051cfaa4c1a80d598160bdc29696a9c1e1cbffbe004b1c0",
+      "source": "configs/lab2_1/iter-mul1/if_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul1/rtl/mem_stage.v",
+      "size": 1935,
+      "sha256": "a56914a1d094823c45a92e821accba66e6dc51dbde33a79b2712b1f20bbd8559",
+      "source": "configs/lab2_1/iter-mul1/mem_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul1/rtl/pipeline.v",
+      "size": 19602,
+      "sha256": "58c4262c1dfa29ee1df3e13991ed3884f192845069ae4fea9b0778390dc0ff75",
+      "source": "configs/lab2_1/iter-mul1/pipeline.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul1/rtl/regfile.v",
+      "size": 1764,
+      "sha256": "1b83b2e12e73110bf211ae75709cc44e0a0db19d2a523e2ce42589ff3647d9fa",
+      "source": "configs/lab2_1/iter-mul1/regfile.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul1/rtl/wb_stage.v",
+      "size": 746,
+      "sha256": "bf6e0a0837037dc0c082b3085927d4cf83e10026feb83521ff6798af3367b7e4",
+      "source": "configs/lab2_1/iter-mul1/wb_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul1/run_manifest.json",
+      "size": 3346,
+      "sha256": "dd60556cab92584b5e26e0f81ab184c99855a3d812eb0e24a6ca17f2be82bc32",
+      "source": "results/lab2_1/dse_iter-mul1/run_manifest.json"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul1/sim_cases.csv",
+      "size": 2769,
+      "sha256": "83b65a50a8b77db2cbf8926bd768fc8e5433f6010cd6092fc3bd32a14eaac6b1",
+      "source": "results/lab2_1/sim_iter-mul1/cases.csv"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul1/sim_summary.json",
+      "size": 65755,
+      "sha256": "c70de5ba185eec9e6d7daf645ec794d9c6bfc062ef514b6033e157f21a546df0",
+      "source": "results/lab2_1/sim_iter-mul1/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul1/timing.rpt",
+      "size": 12059,
+      "sha256": "368f1dc7091e2e928030f8709b7f7f5c8c8f5d00fc14b5946a03c710dc3273f7",
+      "source": "results/lab2_1/dse_iter-mul1/timing.rpt"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul16/area.rpt",
+      "size": 1389,
+      "sha256": "06a62139cee40fd80c06bcee265f81d39b5da47685caf0c9b7a08d3b4296bd68",
+      "source": "results/lab2_1/dse_iter-mul16/area.rpt"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul16/dse_summary.csv",
+      "size": 435,
+      "sha256": "2cdcb80203e67c42d6fcdad9a0c0b2d2e97d9113545b5861e50d695ab7da5100",
+      "source": "results/lab2_1/dse_iter-mul16/summary.csv"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul16/dse_summary.json",
+      "size": 882,
+      "sha256": "e9960b35e6f8d683704d53990091d94bb75398a123b06fabd6c2bd13b516763f",
+      "source": "results/lab2_1/dse_iter-mul16/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul16/rtl/cachemem.v",
+      "size": 1038,
+      "sha256": "36ee837a06e0dab85f13b37222381b6f7187867496f123d9f0261a80c3ccb508",
+      "source": "configs/lab2_1/iter-mul16/cachemem.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul16/rtl/ex_stage.v",
+      "size": 4867,
+      "sha256": "5b5ae538294db1ba5b73e941a2c202999ba57a9890881515a57e382a7666dfbb",
+      "source": "configs/lab2_1/iter-mul16/ex_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul16/rtl/icache.v",
+      "size": 2888,
+      "sha256": "c2b46862dbfeb647401eedf8fd7b55606205b963a0430d355d70179c032da8d1",
+      "source": "configs/lab2_1/iter-mul16/icache.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul16/rtl/id_stage.v",
+      "size": 8234,
+      "sha256": "5e4135193f5399efe8e8298226681d044da4dea4841a6d61c3a3b1261359d6aa",
+      "source": "configs/lab2_1/iter-mul16/id_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul16/rtl/if_stage.v",
+      "size": 966,
+      "sha256": "f09f60726e77697ab051cfaa4c1a80d598160bdc29696a9c1e1cbffbe004b1c0",
+      "source": "configs/lab2_1/iter-mul16/if_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul16/rtl/mem_stage.v",
+      "size": 1935,
+      "sha256": "a56914a1d094823c45a92e821accba66e6dc51dbde33a79b2712b1f20bbd8559",
+      "source": "configs/lab2_1/iter-mul16/mem_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul16/rtl/pipeline.v",
+      "size": 19603,
+      "sha256": "1dc0b294a007a33af5e327a195679009b25400a9aefb1ebe9183ba5c05612621",
+      "source": "configs/lab2_1/iter-mul16/pipeline.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul16/rtl/regfile.v",
+      "size": 1764,
+      "sha256": "1b83b2e12e73110bf211ae75709cc44e0a0db19d2a523e2ce42589ff3647d9fa",
+      "source": "configs/lab2_1/iter-mul16/regfile.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul16/rtl/wb_stage.v",
+      "size": 746,
+      "sha256": "bf6e0a0837037dc0c082b3085927d4cf83e10026feb83521ff6798af3367b7e4",
+      "source": "configs/lab2_1/iter-mul16/wb_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul16/run_manifest.json",
+      "size": 3349,
+      "sha256": "f7a2fb776d10814eb2f128048f426fcf5412242cb74cf3ebcd1060dcc613c4c6",
+      "source": "results/lab2_1/dse_iter-mul16/run_manifest.json"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul16/sim_cases.csv",
+      "size": 2833,
+      "sha256": "a8065c2212ac36b9e423e73e58b65d7a5f536a7aa2dd402949106b098b577cba",
+      "source": "results/lab2_1/sim_iter-mul16/cases.csv"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul16/sim_summary.json",
+      "size": 65934,
+      "sha256": "c7e0a8f4b8c85a5181e4ffd32bac26a0692ffedc82440c3ef66fe61f9de48161",
+      "source": "results/lab2_1/sim_iter-mul16/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul16/timing.rpt",
+      "size": 12059,
+      "sha256": "73b431ee78264c69794c8add5374f98019469d3b5883b6a6db513fa9438fac91",
+      "source": "results/lab2_1/dse_iter-mul16/timing.rpt"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul2/area.rpt",
+      "size": 1380,
+      "sha256": "69e72da5b0fb699ffdcc33ab36c139bb3c2e431982be960634119253baff7dad",
+      "source": "results/lab2_1/dse_iter-mul2/area.rpt"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul2/dse_summary.csv",
+      "size": 430,
+      "sha256": "011849ebd501ce5de6d838859fd2ccace3c9806dd8574b75cf7cf72051f51e99",
+      "source": "results/lab2_1/dse_iter-mul2/summary.csv"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul2/dse_summary.json",
+      "size": 876,
+      "sha256": "33a239e117834b86de808d550aa1be50c18b34c54a8c35bffb5849de657807aa",
+      "source": "results/lab2_1/dse_iter-mul2/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul2/rtl/cachemem.v",
+      "size": 1038,
+      "sha256": "36ee837a06e0dab85f13b37222381b6f7187867496f123d9f0261a80c3ccb508",
+      "source": "configs/lab2_1/iter-mul2/cachemem.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul2/rtl/ex_stage.v",
+      "size": 4866,
+      "sha256": "9c09996f452a1b1feb24650637a6642a7341379ff371011e238eb10c8581a21f",
+      "source": "configs/lab2_1/iter-mul2/ex_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul2/rtl/icache.v",
+      "size": 2888,
+      "sha256": "c2b46862dbfeb647401eedf8fd7b55606205b963a0430d355d70179c032da8d1",
+      "source": "configs/lab2_1/iter-mul2/icache.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul2/rtl/id_stage.v",
+      "size": 8234,
+      "sha256": "5e4135193f5399efe8e8298226681d044da4dea4841a6d61c3a3b1261359d6aa",
+      "source": "configs/lab2_1/iter-mul2/id_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul2/rtl/if_stage.v",
+      "size": 966,
+      "sha256": "f09f60726e77697ab051cfaa4c1a80d598160bdc29696a9c1e1cbffbe004b1c0",
+      "source": "configs/lab2_1/iter-mul2/if_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul2/rtl/mem_stage.v",
+      "size": 1935,
+      "sha256": "a56914a1d094823c45a92e821accba66e6dc51dbde33a79b2712b1f20bbd8559",
+      "source": "configs/lab2_1/iter-mul2/mem_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul2/rtl/pipeline.v",
+      "size": 19602,
+      "sha256": "0cef337bb5faa0111c26efa50f2b103fc818e3526edf0539aa6426d2b00fc487",
+      "source": "configs/lab2_1/iter-mul2/pipeline.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul2/rtl/regfile.v",
+      "size": 1764,
+      "sha256": "1b83b2e12e73110bf211ae75709cc44e0a0db19d2a523e2ce42589ff3647d9fa",
+      "source": "configs/lab2_1/iter-mul2/regfile.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul2/rtl/wb_stage.v",
+      "size": 746,
+      "sha256": "bf6e0a0837037dc0c082b3085927d4cf83e10026feb83521ff6798af3367b7e4",
+      "source": "configs/lab2_1/iter-mul2/wb_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul2/run_manifest.json",
+      "size": 3347,
+      "sha256": "db74f2598089cfc2e96dd5baf036560d8d7798d768d1497e5817148071c53c5d",
+      "source": "results/lab2_1/dse_iter-mul2/run_manifest.json"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul2/sim_cases.csv",
+      "size": 2788,
+      "sha256": "61988931f6133f4005a0808ce08a47317c9e5a815e50243383a6d2afc65bf5c1",
+      "source": "results/lab2_1/sim_iter-mul2/cases.csv"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul2/sim_summary.json",
+      "size": 65887,
+      "sha256": "3fe3854e582e5f348aa182a8fd83dfa3c3d230bda2525ef4c1b227aa9fa1d912",
+      "source": "results/lab2_1/sim_iter-mul2/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul2/timing.rpt",
+      "size": 11936,
+      "sha256": "d6e9ab1a98a471c69f1af09d3a41806a7d3db92087f70f8ea8a10af1876af6ae",
+      "source": "results/lab2_1/dse_iter-mul2/timing.rpt"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul32/area.rpt",
+      "size": 1389,
+      "sha256": "2c7f779fb040cdc384a6772d259a6dcdef685bd35913599ad1b87acba1c5e83c",
+      "source": "results/lab2_1/dse_iter-mul32/area.rpt"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul32/dse_summary.csv",
+      "size": 434,
+      "sha256": "6d3e67d9d745bef38906d26c37cc159f88207c74ffcfe631f6dfb84e780337dc",
+      "source": "results/lab2_1/dse_iter-mul32/summary.csv"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul32/dse_summary.json",
+      "size": 880,
+      "sha256": "fc0514ea08c77fb00f91d963d092d991188f418500867d9dcc2700f9ec9626f0",
+      "source": "results/lab2_1/dse_iter-mul32/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul32/rtl/cachemem.v",
+      "size": 1038,
+      "sha256": "36ee837a06e0dab85f13b37222381b6f7187867496f123d9f0261a80c3ccb508",
+      "source": "configs/lab2_1/iter-mul32/cachemem.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul32/rtl/ex_stage.v",
+      "size": 4867,
+      "sha256": "3d05900d9d0d4e3c03d9d982da773b3c5bb9cd29944ceeb69ccf0ca6b2fd2a34",
+      "source": "configs/lab2_1/iter-mul32/ex_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul32/rtl/icache.v",
+      "size": 2888,
+      "sha256": "c2b46862dbfeb647401eedf8fd7b55606205b963a0430d355d70179c032da8d1",
+      "source": "configs/lab2_1/iter-mul32/icache.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul32/rtl/id_stage.v",
+      "size": 8234,
+      "sha256": "5e4135193f5399efe8e8298226681d044da4dea4841a6d61c3a3b1261359d6aa",
+      "source": "configs/lab2_1/iter-mul32/id_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul32/rtl/if_stage.v",
+      "size": 966,
+      "sha256": "f09f60726e77697ab051cfaa4c1a80d598160bdc29696a9c1e1cbffbe004b1c0",
+      "source": "configs/lab2_1/iter-mul32/if_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul32/rtl/mem_stage.v",
+      "size": 1935,
+      "sha256": "a56914a1d094823c45a92e821accba66e6dc51dbde33a79b2712b1f20bbd8559",
+      "source": "configs/lab2_1/iter-mul32/mem_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul32/rtl/pipeline.v",
+      "size": 19603,
+      "sha256": "deccb9af614fcf6e27d82d9d8df7da015e23c8f1e89dbcac5104905a58c81bbf",
+      "source": "configs/lab2_1/iter-mul32/pipeline.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul32/rtl/regfile.v",
+      "size": 1764,
+      "sha256": "1b83b2e12e73110bf211ae75709cc44e0a0db19d2a523e2ce42589ff3647d9fa",
+      "source": "configs/lab2_1/iter-mul32/regfile.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul32/rtl/wb_stage.v",
+      "size": 746,
+      "sha256": "bf6e0a0837037dc0c082b3085927d4cf83e10026feb83521ff6798af3367b7e4",
+      "source": "configs/lab2_1/iter-mul32/wb_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul32/run_manifest.json",
+      "size": 3349,
+      "sha256": "d4240b6a69d1d6044e753e9c38bca3b8140a141c9392f4e78a138234115582b8",
+      "source": "results/lab2_1/dse_iter-mul32/run_manifest.json"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul32/sim_cases.csv",
+      "size": 2831,
+      "sha256": "f832d22d9f721ba959d81cdbc3123ca6edf9cb42b87ef7feaf04a92c14af5f8b",
+      "source": "results/lab2_1/sim_iter-mul32/cases.csv"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul32/sim_summary.json",
+      "size": 65931,
+      "sha256": "7d6f24af055ab64201c55396a88a9bb3972839ab5a8476f6d6c91d1084372cd8",
+      "source": "results/lab2_1/sim_iter-mul32/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul32/timing.rpt",
+      "size": 12059,
+      "sha256": "12185be56d6becb3281dc2e4c617e64f90936fcce875bf5370d81dad47724429",
+      "source": "results/lab2_1/dse_iter-mul32/timing.rpt"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul4/area.rpt",
+      "size": 1380,
+      "sha256": "f1d5b1d51049adb141672a4c79fc2490dd7ad7945aaa429eee23eb6f013eab59",
+      "source": "results/lab2_1/dse_iter-mul4/area.rpt"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul4/dse_summary.csv",
+      "size": 432,
+      "sha256": "e54cc0314209c0f0b8630d88233689a3858a6f079d6ba9d20c98f93aa34bb21b",
+      "source": "results/lab2_1/dse_iter-mul4/summary.csv"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul4/dse_summary.json",
+      "size": 879,
+      "sha256": "d66320716193df397418dcf9df9083bd94fa00013f516d1f1ad1c7990c352ffb",
+      "source": "results/lab2_1/dse_iter-mul4/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul4/rtl/cachemem.v",
+      "size": 1038,
+      "sha256": "36ee837a06e0dab85f13b37222381b6f7187867496f123d9f0261a80c3ccb508",
+      "source": "configs/lab2_1/iter-mul4/cachemem.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul4/rtl/ex_stage.v",
+      "size": 4866,
+      "sha256": "fd88fb775fdaabe704062e13dd317f7ec8ec480e8465bfbb422973e0f68d0031",
+      "source": "configs/lab2_1/iter-mul4/ex_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul4/rtl/icache.v",
+      "size": 2888,
+      "sha256": "c2b46862dbfeb647401eedf8fd7b55606205b963a0430d355d70179c032da8d1",
+      "source": "configs/lab2_1/iter-mul4/icache.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul4/rtl/id_stage.v",
+      "size": 8234,
+      "sha256": "5e4135193f5399efe8e8298226681d044da4dea4841a6d61c3a3b1261359d6aa",
+      "source": "configs/lab2_1/iter-mul4/id_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul4/rtl/if_stage.v",
+      "size": 966,
+      "sha256": "f09f60726e77697ab051cfaa4c1a80d598160bdc29696a9c1e1cbffbe004b1c0",
+      "source": "configs/lab2_1/iter-mul4/if_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul4/rtl/mem_stage.v",
+      "size": 1935,
+      "sha256": "a56914a1d094823c45a92e821accba66e6dc51dbde33a79b2712b1f20bbd8559",
+      "source": "configs/lab2_1/iter-mul4/mem_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul4/rtl/pipeline.v",
+      "size": 19602,
+      "sha256": "e4adf82990e4db5ba1413b51340f2db2cac005705dcfa1e2e4c5173080648bbc",
+      "source": "configs/lab2_1/iter-mul4/pipeline.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul4/rtl/regfile.v",
+      "size": 1764,
+      "sha256": "1b83b2e12e73110bf211ae75709cc44e0a0db19d2a523e2ce42589ff3647d9fa",
+      "source": "configs/lab2_1/iter-mul4/regfile.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul4/rtl/wb_stage.v",
+      "size": 746,
+      "sha256": "bf6e0a0837037dc0c082b3085927d4cf83e10026feb83521ff6798af3367b7e4",
+      "source": "configs/lab2_1/iter-mul4/wb_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul4/run_manifest.json",
+      "size": 3348,
+      "sha256": "2600dc42e9782123147363fd11b4632a90cae619fad4d9d467e7d2714c099407",
+      "source": "results/lab2_1/dse_iter-mul4/run_manifest.json"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul4/sim_cases.csv",
+      "size": 2783,
+      "sha256": "833a6833a24c2c7e3045ae695005c7b3f9bf791905ec3f9e9abfd4751fb44e7f",
+      "source": "results/lab2_1/sim_iter-mul4/cases.csv"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul4/sim_summary.json",
+      "size": 65883,
+      "sha256": "2276eee7f62805ea48c6e2ef97dcb1810aabab328b14ba5e13b6f812aa05e17a",
+      "source": "results/lab2_1/sim_iter-mul4/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul4/timing.rpt",
+      "size": 12059,
+      "sha256": "bccf6ae4c5ed8b1580461323d19063aa93eb2c99daa47b5f5bebdc8818910c8e",
+      "source": "results/lab2_1/dse_iter-mul4/timing.rpt"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul8/area.rpt",
+      "size": 1380,
+      "sha256": "74ced409ba42b358084a2aaef04cf015071ec19e1234b45549cedd4cfbd0bf2d",
+      "source": "results/lab2_1/dse_iter-mul8/area.rpt"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul8/dse_summary.csv",
+      "size": 431,
+      "sha256": "5f07b990d5f869587cd69a8955c5db62bf156efaacceb18c5b4912e7d5f846c3",
+      "source": "results/lab2_1/dse_iter-mul8/summary.csv"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul8/dse_summary.json",
+      "size": 878,
+      "sha256": "c90827c3c2ea3c6a9c3dfcb884b2e3c96f1032e8048016092606a7d0c6060358",
+      "source": "results/lab2_1/dse_iter-mul8/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul8/rtl/cachemem.v",
+      "size": 1038,
+      "sha256": "36ee837a06e0dab85f13b37222381b6f7187867496f123d9f0261a80c3ccb508",
+      "source": "configs/lab2_1/iter-mul8/cachemem.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul8/rtl/ex_stage.v",
+      "size": 4866,
+      "sha256": "74ab42f089c3e18d2725f12db57a6ce3c7132b71a19b80bfa352b27a28027076",
+      "source": "configs/lab2_1/iter-mul8/ex_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul8/rtl/icache.v",
+      "size": 2888,
+      "sha256": "c2b46862dbfeb647401eedf8fd7b55606205b963a0430d355d70179c032da8d1",
+      "source": "configs/lab2_1/iter-mul8/icache.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul8/rtl/id_stage.v",
+      "size": 8234,
+      "sha256": "5e4135193f5399efe8e8298226681d044da4dea4841a6d61c3a3b1261359d6aa",
+      "source": "configs/lab2_1/iter-mul8/id_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul8/rtl/if_stage.v",
+      "size": 966,
+      "sha256": "f09f60726e77697ab051cfaa4c1a80d598160bdc29696a9c1e1cbffbe004b1c0",
+      "source": "configs/lab2_1/iter-mul8/if_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul8/rtl/mem_stage.v",
+      "size": 1935,
+      "sha256": "a56914a1d094823c45a92e821accba66e6dc51dbde33a79b2712b1f20bbd8559",
+      "source": "configs/lab2_1/iter-mul8/mem_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul8/rtl/pipeline.v",
+      "size": 19602,
+      "sha256": "171f17aff9e250f722f67102d99b2ebc83de69ecf281d202b3bef7969784564f",
+      "source": "configs/lab2_1/iter-mul8/pipeline.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul8/rtl/regfile.v",
+      "size": 1764,
+      "sha256": "1b83b2e12e73110bf211ae75709cc44e0a0db19d2a523e2ce42589ff3647d9fa",
+      "source": "configs/lab2_1/iter-mul8/regfile.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul8/rtl/wb_stage.v",
+      "size": 746,
+      "sha256": "bf6e0a0837037dc0c082b3085927d4cf83e10026feb83521ff6798af3367b7e4",
+      "source": "configs/lab2_1/iter-mul8/wb_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul8/run_manifest.json",
+      "size": 3346,
+      "sha256": "2bae727c0546213efc4830599e5d1417658cd2e336f24cf75cdd740847b6af07",
+      "source": "results/lab2_1/dse_iter-mul8/run_manifest.json"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul8/sim_cases.csv",
+      "size": 2768,
+      "sha256": "335970505955d7a0dd7439d2fd67e425b2b9419dda8c4d6894c45c226214d425",
+      "source": "results/lab2_1/sim_iter-mul8/cases.csv"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul8/sim_summary.json",
+      "size": 65755,
+      "sha256": "2fd581814f4d852fe7d7e758d47290e946d3d1a663db16f5e198d0d44c8d6524",
+      "source": "results/lab2_1/sim_iter-mul8/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/iter-mul8/timing.rpt",
+      "size": 12059,
+      "sha256": "a8bd667619b77adf63b1f436cfd84c5114db2cdbb0563dfd096db82a8028d978",
+      "source": "results/lab2_1/dse_iter-mul8/timing.rpt"
+    },
+    {
+      "path": "lab2_1/configs/pipe-alusub/area.rpt",
+      "size": 1344,
+      "sha256": "0a360454d9f638993c09de2e12b6ff4eec0169007d7007298e0ec7f06a4d49e2",
+      "source": "results/lab2_1/dse_pipe-alusub/area.rpt"
+    },
+    {
+      "path": "lab2_1/configs/pipe-alusub/dse_summary.csv",
+      "size": 436,
+      "sha256": "84adb1276167529bfafcbaaf6e5560f2a5a8105347664816ddc6d9054b248913",
+      "source": "results/lab2_1/dse_pipe-alusub/summary.csv"
+    },
+    {
+      "path": "lab2_1/configs/pipe-alusub/dse_summary.json",
+      "size": 883,
+      "sha256": "d040546a4dda7d76497ae03881d33e404452da41fcada75900f76b63528193f8",
+      "source": "results/lab2_1/dse_pipe-alusub/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/pipe-alusub/rtl/cachemem.v",
+      "size": 1038,
+      "sha256": "36ee837a06e0dab85f13b37222381b6f7187867496f123d9f0261a80c3ccb508",
+      "source": "configs/lab2_1/pipe-alusub/cachemem.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-alusub/rtl/ex_stage.v",
+      "size": 6787,
+      "sha256": "b2da9da787a9dcfbbf5a6dd281aa9d9ba5f197201276e63dea66564126dcc09a",
+      "source": "configs/lab2_1/pipe-alusub/ex_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-alusub/rtl/icache.v",
+      "size": 2888,
+      "sha256": "c2b46862dbfeb647401eedf8fd7b55606205b963a0430d355d70179c032da8d1",
+      "source": "configs/lab2_1/pipe-alusub/icache.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-alusub/rtl/id_stage.v",
+      "size": 8234,
+      "sha256": "5e4135193f5399efe8e8298226681d044da4dea4841a6d61c3a3b1261359d6aa",
+      "source": "configs/lab2_1/pipe-alusub/id_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-alusub/rtl/if_stage.v",
+      "size": 966,
+      "sha256": "f09f60726e77697ab051cfaa4c1a80d598160bdc29696a9c1e1cbffbe004b1c0",
+      "source": "configs/lab2_1/pipe-alusub/if_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-alusub/rtl/mem_stage.v",
+      "size": 1935,
+      "sha256": "a56914a1d094823c45a92e821accba66e6dc51dbde33a79b2712b1f20bbd8559",
+      "source": "configs/lab2_1/pipe-alusub/mem_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-alusub/rtl/pipeline.v",
+      "size": 19005,
+      "sha256": "03b0386f06ff7774f2ddd739bd1b63b2111362ce1955b779da445c71b858ca9c",
+      "source": "configs/lab2_1/pipe-alusub/pipeline.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-alusub/rtl/regfile.v",
+      "size": 1764,
+      "sha256": "1b83b2e12e73110bf211ae75709cc44e0a0db19d2a523e2ce42589ff3647d9fa",
+      "source": "configs/lab2_1/pipe-alusub/regfile.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-alusub/rtl/wb_stage.v",
+      "size": 746,
+      "sha256": "bf6e0a0837037dc0c082b3085927d4cf83e10026feb83521ff6798af3367b7e4",
+      "source": "configs/lab2_1/pipe-alusub/wb_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-alusub/run_manifest.json",
+      "size": 3350,
+      "sha256": "e0e590c49db7622f012a92f55eec81e78b9c3d13ee8f8bd70c9c43eaeb016917",
+      "source": "results/lab2_1/dse_pipe-alusub/run_manifest.json"
+    },
+    {
+      "path": "lab2_1/configs/pipe-alusub/sim_cases.csv",
+      "size": 2837,
+      "sha256": "949441838c7f669873644929a1f6a938421aaca6078c8fb42630d4b0053c6568",
+      "source": "results/lab2_1/sim_pipe-alusub/cases.csv"
+    },
+    {
+      "path": "lab2_1/configs/pipe-alusub/sim_summary.json",
+      "size": 65994,
+      "sha256": "5c58ec5740ff188e8ca16a5dc085a97b1f00466d04bb8c42a56abb81256a5e1b",
+      "source": "results/lab2_1/sim_pipe-alusub/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/pipe-alusub/timing.rpt",
+      "size": 12915,
+      "sha256": "86da5e3021456efa2a858bdf1eff82df4fc3db51b033193f8805dccc39ea9563",
+      "source": "results/lab2_1/dse_pipe-alusub/timing.rpt"
+    },
+    {
+      "path": "lab2_1/configs/pipe-bid/area.rpt",
+      "size": 1251,
+      "sha256": "e1be69704ff78c5fdbe48c3e4c4698ba24dc5fa4a40297ac15da47706a910004",
+      "source": "results/lab2_1/dse_pipe-bid/area.rpt"
+    },
+    {
+      "path": "lab2_1/configs/pipe-bid/dse_summary.csv",
+      "size": 428,
+      "sha256": "abbbf6ae43a4aec0f6c4a8e365ebd74cbf50d6345e77452fe4dc0c35e51216eb",
+      "source": "results/lab2_1/dse_pipe-bid/summary.csv"
+    },
+    {
+      "path": "lab2_1/configs/pipe-bid/dse_summary.json",
+      "size": 875,
+      "sha256": "dc7e00854a794c2c0c3b6e126e085c98e57aa56a64fcb97cc7694cf794cd0762",
+      "source": "results/lab2_1/dse_pipe-bid/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/pipe-bid/rtl/cachemem.v",
+      "size": 1038,
+      "sha256": "36ee837a06e0dab85f13b37222381b6f7187867496f123d9f0261a80c3ccb508",
+      "source": "configs/lab2_1/pipe-bid/cachemem.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-bid/rtl/ex_stage.v",
+      "size": 3381,
+      "sha256": "15e55cf07920a8deae4b089f61548ccedf2a8d736a25057f44b0915851637dfe",
+      "source": "configs/lab2_1/pipe-bid/ex_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-bid/rtl/icache.v",
+      "size": 2888,
+      "sha256": "c2b46862dbfeb647401eedf8fd7b55606205b963a0430d355d70179c032da8d1",
+      "source": "configs/lab2_1/pipe-bid/icache.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-bid/rtl/id_stage.v",
+      "size": 8234,
+      "sha256": "5e4135193f5399efe8e8298226681d044da4dea4841a6d61c3a3b1261359d6aa",
+      "source": "configs/lab2_1/pipe-bid/id_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-bid/rtl/if_stage.v",
+      "size": 998,
+      "sha256": "dc1e9b6dec457d6618d522d95d792104e89ac097f8b0bf32d2fddf7a7cea5beb",
+      "source": "configs/lab2_1/pipe-bid/if_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-bid/rtl/mem_stage.v",
+      "size": 1935,
+      "sha256": "a56914a1d094823c45a92e821accba66e6dc51dbde33a79b2712b1f20bbd8559",
+      "source": "configs/lab2_1/pipe-bid/mem_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-bid/rtl/pipeline.v",
+      "size": 22667,
+      "sha256": "c455061e06a1fac26007117032e3ef15349dd088cfa9d4938d69000baf5ec59b",
+      "source": "configs/lab2_1/pipe-bid/pipeline.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-bid/rtl/regfile.v",
+      "size": 1764,
+      "sha256": "1b83b2e12e73110bf211ae75709cc44e0a0db19d2a523e2ce42589ff3647d9fa",
+      "source": "configs/lab2_1/pipe-bid/regfile.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-bid/rtl/wb_stage.v",
+      "size": 746,
+      "sha256": "bf6e0a0837037dc0c082b3085927d4cf83e10026feb83521ff6798af3367b7e4",
+      "source": "configs/lab2_1/pipe-bid/wb_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-bid/run_manifest.json",
+      "size": 3344,
+      "sha256": "43cd8c1f19b197973b5bb022ae50f4d43db7d62bc80ff51b025e8cdb6a286104",
+      "source": "results/lab2_1/dse_pipe-bid/run_manifest.json"
+    },
+    {
+      "path": "lab2_1/configs/pipe-bid/sim_cases.csv",
+      "size": 2816,
+      "sha256": "bfa145f4132782d87e6e5c5a17888a6cf6c727085bd83a4a974ee234e41ac444",
+      "source": "results/lab2_1/sim_pipe-bid/cases.csv"
+    },
+    {
+      "path": "lab2_1/configs/pipe-bid/sim_summary.json",
+      "size": 65632,
+      "sha256": "e287c7a02ccf31f7715e6b40f602170a5562680fb7497f7e20376ca0063eb9df",
+      "source": "results/lab2_1/sim_pipe-bid/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/pipe-bid/timing.rpt",
+      "size": 21059,
+      "sha256": "12cd780002c27c1905cbde3fe9a735f68ae001beba409bd540596ad7ee62d40a",
+      "source": "results/lab2_1/dse_pipe-bid/timing.rpt"
+    },
+    {
+      "path": "lab2_1/configs/pipe-combo/area.rpt",
+      "size": 1344,
+      "sha256": "45f82c308d1521c14df496c2177bf3d2fc47def88c623f097610809d11ef235a",
+      "source": "results/lab2_1/dse_pipe-combo/area.rpt"
+    },
+    {
+      "path": "lab2_1/configs/pipe-combo/dse_summary.csv",
+      "size": 433,
+      "sha256": "7af596c30c7fa86e0ea100869c0917e02003658403d14dfc7a595d8ed372d044",
+      "source": "results/lab2_1/dse_pipe-combo/summary.csv"
+    },
+    {
+      "path": "lab2_1/configs/pipe-combo/dse_summary.json",
+      "size": 880,
+      "sha256": "e7391df1c3e6a64363c8096defd8fabd20c32fc21a385f152dd8836f4c8047f8",
+      "source": "results/lab2_1/dse_pipe-combo/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/pipe-combo/rtl/cachemem.v",
+      "size": 1038,
+      "sha256": "36ee837a06e0dab85f13b37222381b6f7187867496f123d9f0261a80c3ccb508",
+      "source": "configs/lab2_1/pipe-combo/cachemem.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-combo/rtl/ex_stage.v",
+      "size": 6787,
+      "sha256": "b2da9da787a9dcfbbf5a6dd281aa9d9ba5f197201276e63dea66564126dcc09a",
+      "source": "configs/lab2_1/pipe-combo/ex_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-combo/rtl/icache.v",
+      "size": 2888,
+      "sha256": "c2b46862dbfeb647401eedf8fd7b55606205b963a0430d355d70179c032da8d1",
+      "source": "configs/lab2_1/pipe-combo/icache.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-combo/rtl/id_stage.v",
+      "size": 8234,
+      "sha256": "5e4135193f5399efe8e8298226681d044da4dea4841a6d61c3a3b1261359d6aa",
+      "source": "configs/lab2_1/pipe-combo/id_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-combo/rtl/if_stage.v",
+      "size": 998,
+      "sha256": "dc1e9b6dec457d6618d522d95d792104e89ac097f8b0bf32d2fddf7a7cea5beb",
+      "source": "configs/lab2_1/pipe-combo/if_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-combo/rtl/mem_stage.v",
+      "size": 2873,
+      "sha256": "563ad2ab9eea6e32b4ead6300fb127cfd82cb6d8e099b84f611618f033e85e66",
+      "source": "configs/lab2_1/pipe-combo/mem_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-combo/rtl/pipeline.v",
+      "size": 27067,
+      "sha256": "2a016a65909dbf92db3d76abc1655ade6a603a58df577c7f1aa1b3b640082cab",
+      "source": "configs/lab2_1/pipe-combo/pipeline.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-combo/rtl/regfile.v",
+      "size": 1764,
+      "sha256": "1b83b2e12e73110bf211ae75709cc44e0a0db19d2a523e2ce42589ff3647d9fa",
+      "source": "configs/lab2_1/pipe-combo/regfile.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-combo/rtl/wb_stage.v",
+      "size": 746,
+      "sha256": "bf6e0a0837037dc0c082b3085927d4cf83e10026feb83521ff6798af3367b7e4",
+      "source": "configs/lab2_1/pipe-combo/wb_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-combo/run_manifest.json",
+      "size": 3348,
+      "sha256": "61648d268bdbb150225586d2357517901c26edfa305c5d9f20d2c7b8cf49d3ce",
+      "source": "results/lab2_1/dse_pipe-combo/run_manifest.json"
+    },
+    {
+      "path": "lab2_1/configs/pipe-combo/sim_cases.csv",
+      "size": 2752,
+      "sha256": "55d07ccdb481ca92ee3ec829756f9e0d6213bbb235fc30561392692b8887b376",
+      "source": "results/lab2_1/sim_pipe-combo/cases.csv"
+    },
+    {
+      "path": "lab2_1/configs/pipe-combo/sim_summary.json",
+      "size": 65852,
+      "sha256": "e3cd9942b7c8dbad89d5d85b8adc2324ee8f3c36fa1765e80039004063881bf6",
+      "source": "results/lab2_1/sim_pipe-combo/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/pipe-combo/timing.rpt",
+      "size": 21889,
+      "sha256": "f3721e51ca21b6b0c9b9ee955e52dbb6ce3411159d1452e98b00c754d6d9ad0b",
+      "source": "results/lab2_1/dse_pipe-combo/timing.rpt"
+    },
+    {
+      "path": "lab2_1/configs/pipe-earlyld/area.rpt",
+      "size": 1251,
+      "sha256": "1368dea4f00196827532c2788d65b3704f152e4b006e5a1c1224df12cf591d03",
+      "source": "results/lab2_1/dse_pipe-earlyld/area.rpt"
+    },
+    {
+      "path": "lab2_1/configs/pipe-earlyld/dse_summary.csv",
+      "size": 440,
+      "sha256": "cde1313c97fd69ac9611c3ad183ef1225f4ad4a92d41cbf8aa8dcaa782b1852a",
+      "source": "results/lab2_1/dse_pipe-earlyld/summary.csv"
+    },
+    {
+      "path": "lab2_1/configs/pipe-earlyld/dse_summary.json",
+      "size": 887,
+      "sha256": "087816c1064044ed6ae73365694605553195977df7fb81cc5d5166936fc6ce06",
+      "source": "results/lab2_1/dse_pipe-earlyld/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/pipe-earlyld/rtl/cachemem.v",
+      "size": 1038,
+      "sha256": "36ee837a06e0dab85f13b37222381b6f7187867496f123d9f0261a80c3ccb508",
+      "source": "configs/lab2_1/pipe-earlyld/cachemem.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-earlyld/rtl/ex_stage.v",
+      "size": 3381,
+      "sha256": "15e55cf07920a8deae4b089f61548ccedf2a8d736a25057f44b0915851637dfe",
+      "source": "configs/lab2_1/pipe-earlyld/ex_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-earlyld/rtl/icache.v",
+      "size": 2888,
+      "sha256": "c2b46862dbfeb647401eedf8fd7b55606205b963a0430d355d70179c032da8d1",
+      "source": "configs/lab2_1/pipe-earlyld/icache.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-earlyld/rtl/id_stage.v",
+      "size": 8234,
+      "sha256": "5e4135193f5399efe8e8298226681d044da4dea4841a6d61c3a3b1261359d6aa",
+      "source": "configs/lab2_1/pipe-earlyld/id_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-earlyld/rtl/if_stage.v",
+      "size": 966,
+      "sha256": "f09f60726e77697ab051cfaa4c1a80d598160bdc29696a9c1e1cbffbe004b1c0",
+      "source": "configs/lab2_1/pipe-earlyld/if_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-earlyld/rtl/mem_stage.v",
+      "size": 2873,
+      "sha256": "563ad2ab9eea6e32b4ead6300fb127cfd82cb6d8e099b84f611618f033e85e66",
+      "source": "configs/lab2_1/pipe-earlyld/mem_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-earlyld/rtl/pipeline.v",
+      "size": 21762,
+      "sha256": "9535d87dc86dd6f3ea2c2feadbc3e538ed3ad59eb6bbc50bee3331ea20bfd0a6",
+      "source": "configs/lab2_1/pipe-earlyld/pipeline.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-earlyld/rtl/regfile.v",
+      "size": 1764,
+      "sha256": "1b83b2e12e73110bf211ae75709cc44e0a0db19d2a523e2ce42589ff3647d9fa",
+      "source": "configs/lab2_1/pipe-earlyld/regfile.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-earlyld/rtl/wb_stage.v",
+      "size": 746,
+      "sha256": "bf6e0a0837037dc0c082b3085927d4cf83e10026feb83521ff6798af3367b7e4",
+      "source": "configs/lab2_1/pipe-earlyld/wb_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-earlyld/run_manifest.json",
+      "size": 3352,
+      "sha256": "59a09f79004695111c689be2c12e28874e34972141965373381f4ed5124ce758",
+      "source": "results/lab2_1/dse_pipe-earlyld/run_manifest.json"
+    },
+    {
+      "path": "lab2_1/configs/pipe-earlyld/sim_cases.csv",
+      "size": 2779,
+      "sha256": "f6816997b24db283a02986899ad7d4c431b21f516700a4d2fc0781ac6cefe320",
+      "source": "results/lab2_1/sim_pipe-earlyld/cases.csv"
+    },
+    {
+      "path": "lab2_1/configs/pipe-earlyld/sim_summary.json",
+      "size": 66108,
+      "sha256": "56f696c2d878e499c7536c60d7c418b69cfaddb40ca9454132e3b8a6eef42069",
+      "source": "results/lab2_1/sim_pipe-earlyld/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/pipe-earlyld/timing.rpt",
+      "size": 10831,
+      "sha256": "b6c360ee31ace0e6275229f006b6f02c3f7d745968518bc4ff08b8ada17253ba",
+      "source": "results/lab2_1/dse_pipe-earlyld/timing.rpt"
+    },
+    {
+      "path": "lab2_1/configs/pipe-fwd/area.rpt",
+      "size": 1230,
+      "sha256": "3690fe8732a938c483295a2306396d9a8c66a6465af192f3e2fccc34fd1fd2a8",
+      "source": "results/lab2_1/dse_pipe-fwd/area.rpt"
+    },
+    {
+      "path": "lab2_1/configs/pipe-fwd/dse_summary.csv",
+      "size": 443,
+      "sha256": "0fc9c2c5aeb83d245743011aede55a92e7087cb35a99e48f60eca4c2d19aaa58",
+      "source": "results/lab2_1/dse_pipe-fwd/summary.csv"
+    },
+    {
+      "path": "lab2_1/configs/pipe-fwd/dse_summary.json",
+      "size": 871,
+      "sha256": "6475367b7281c8802fa9398254a983147f25f44c79ffca03711003b83e12554a",
+      "source": "results/lab2_1/dse_pipe-fwd/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/pipe-fwd/rtl/cachemem.v",
+      "size": 1038,
+      "sha256": "36ee837a06e0dab85f13b37222381b6f7187867496f123d9f0261a80c3ccb508",
+      "source": "results/lab2_1/rtl_pipe-fwd/cachemem.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-fwd/rtl/ex_stage.v",
+      "size": 3381,
+      "sha256": "15e55cf07920a8deae4b089f61548ccedf2a8d736a25057f44b0915851637dfe",
+      "source": "results/lab2_1/rtl_pipe-fwd/ex_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-fwd/rtl/icache.v",
+      "size": 2888,
+      "sha256": "c2b46862dbfeb647401eedf8fd7b55606205b963a0430d355d70179c032da8d1",
+      "source": "results/lab2_1/rtl_pipe-fwd/icache.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-fwd/rtl/id_stage.v",
+      "size": 8234,
+      "sha256": "5e4135193f5399efe8e8298226681d044da4dea4841a6d61c3a3b1261359d6aa",
+      "source": "results/lab2_1/rtl_pipe-fwd/id_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-fwd/rtl/if_stage.v",
+      "size": 966,
+      "sha256": "f09f60726e77697ab051cfaa4c1a80d598160bdc29696a9c1e1cbffbe004b1c0",
+      "source": "results/lab2_1/rtl_pipe-fwd/if_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-fwd/rtl/mem_stage.v",
+      "size": 1935,
+      "sha256": "a56914a1d094823c45a92e821accba66e6dc51dbde33a79b2712b1f20bbd8559",
+      "source": "results/lab2_1/rtl_pipe-fwd/mem_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-fwd/rtl/pipeline.v",
+      "size": 19005,
+      "sha256": "03b0386f06ff7774f2ddd739bd1b63b2111362ce1955b779da445c71b858ca9c",
+      "source": "results/lab2_1/rtl_pipe-fwd/pipeline.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-fwd/rtl/regfile.v",
+      "size": 1764,
+      "sha256": "1b83b2e12e73110bf211ae75709cc44e0a0db19d2a523e2ce42589ff3647d9fa",
+      "source": "results/lab2_1/rtl_pipe-fwd/regfile.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-fwd/rtl/wb_stage.v",
+      "size": 746,
+      "sha256": "bf6e0a0837037dc0c082b3085927d4cf83e10026feb83521ff6798af3367b7e4",
+      "source": "results/lab2_1/rtl_pipe-fwd/wb_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-fwd/run_manifest.json",
+      "size": 3280,
+      "sha256": "4f1d29066c3276743b31cd0c2e01d7f384ecdd74099cf5d7e9f84fb3bb980743",
+      "source": "results/lab2_1/dse_pipe-fwd/run_manifest.json"
+    },
+    {
+      "path": "lab2_1/configs/pipe-fwd/sim_cases.csv",
+      "size": 2780,
+      "sha256": "dc2df03f21600dc40fa3c909b1e1be4dd2105c8d247b8fcc107ad7c7e6ac6f5d",
+      "source": "results/lab2_1/sim_pipe-fwd/cases.csv"
+    },
+    {
+      "path": "lab2_1/configs/pipe-fwd/sim_summary.json",
+      "size": 67020,
+      "sha256": "22f64f5dd8cce206cf6377e3b84a1c7b08dbdef07dcd1b2fe48daa577a6df7a4",
+      "source": "results/lab2_1/sim_pipe-fwd/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/pipe-fwd/timing.rpt",
+      "size": 11622,
+      "sha256": "4b83bfa901e16c04ee7b031b996fda21f49ffd9244ca438aa62611265f12ef60",
+      "source": "results/lab2_1/dse_pipe-fwd/timing.rpt"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nofwd/area.rpt",
+      "size": 1231,
+      "sha256": "312f9f51c22cc420c8e9424b5b9debcbc51566cd1d451557783ba569bef03775",
+      "source": "results/lab2_1/dse_pipe-nofwd/area.rpt"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nofwd/dse_summary.csv",
+      "size": 449,
+      "sha256": "377ec7affe1d0a47311bc043e2ee3963da5cb7554386509fc2d803f6ded25da7",
+      "source": "results/lab2_1/dse_pipe-nofwd/summary.csv"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nofwd/dse_summary.json",
+      "size": 876,
+      "sha256": "4e2002c4dd601ea3707939005d462d557080a337c817627e7e1e3abb91d989fa",
+      "source": "results/lab2_1/dse_pipe-nofwd/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nofwd/rtl/cachemem.v",
+      "size": 1038,
+      "sha256": "36ee837a06e0dab85f13b37222381b6f7187867496f123d9f0261a80c3ccb508",
+      "source": "results/lab2_1/rtl_pipe-fwd/cachemem.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nofwd/rtl/ex_stage.v",
+      "size": 3381,
+      "sha256": "15e55cf07920a8deae4b089f61548ccedf2a8d736a25057f44b0915851637dfe",
+      "source": "results/lab2_1/rtl_pipe-fwd/ex_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nofwd/rtl/icache.v",
+      "size": 2888,
+      "sha256": "c2b46862dbfeb647401eedf8fd7b55606205b963a0430d355d70179c032da8d1",
+      "source": "results/lab2_1/rtl_pipe-fwd/icache.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nofwd/rtl/id_stage.v",
+      "size": 8234,
+      "sha256": "5e4135193f5399efe8e8298226681d044da4dea4841a6d61c3a3b1261359d6aa",
+      "source": "results/lab2_1/rtl_pipe-fwd/id_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nofwd/rtl/if_stage.v",
+      "size": 966,
+      "sha256": "f09f60726e77697ab051cfaa4c1a80d598160bdc29696a9c1e1cbffbe004b1c0",
+      "source": "results/lab2_1/rtl_pipe-fwd/if_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nofwd/rtl/mem_stage.v",
+      "size": 1935,
+      "sha256": "a56914a1d094823c45a92e821accba66e6dc51dbde33a79b2712b1f20bbd8559",
+      "source": "results/lab2_1/rtl_pipe-fwd/mem_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nofwd/rtl/pipeline.v",
+      "size": 18007,
+      "sha256": "7755ae2562d019cba514a52d82315278e74f681f069aaf4adb777565cbda282e",
+      "source": "configs/lab2_1/pipe-nofwd/pipeline.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nofwd/rtl/regfile.v",
+      "size": 1764,
+      "sha256": "1b83b2e12e73110bf211ae75709cc44e0a0db19d2a523e2ce42589ff3647d9fa",
+      "source": "results/lab2_1/rtl_pipe-fwd/regfile.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nofwd/rtl/wb_stage.v",
+      "size": 746,
+      "sha256": "bf6e0a0837037dc0c082b3085927d4cf83e10026feb83521ff6798af3367b7e4",
+      "source": "results/lab2_1/rtl_pipe-fwd/wb_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nofwd/run_manifest.json",
+      "size": 3280,
+      "sha256": "fd204a702b00d963b767a9f4e195783608a99a3408a109c5a353ba4375ad1a58",
+      "source": "results/lab2_1/dse_pipe-nofwd/run_manifest.json"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nofwd/sim_cases.csv",
+      "size": 2778,
+      "sha256": "3ca9697479c5361d747df43c30393d9769bca33d43a24c5745a8f52c47a0a06e",
+      "source": "results/lab2_1/sim_pipe-nofwd/cases.csv"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nofwd/sim_summary.json",
+      "size": 67019,
+      "sha256": "828255ec0a59713ca85a255ac31ac254f273b1acd46c287eadc40522bbcf8ff9",
+      "source": "results/lab2_1/sim_pipe-nofwd/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nofwd/timing.rpt",
+      "size": 10843,
+      "sha256": "2ab7282e62dc3a8f9d35a4b5aed41af17e943ae42720931dd190514085a706de",
+      "source": "results/lab2_1/dse_pipe-nofwd/timing.rpt"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nohaz/area.rpt",
+      "size": 1251,
+      "sha256": "ad0b887b3ef86125d980dd7d80d3ad27bae690e91e353a77ab156b0e4ca58820",
+      "source": "results/lab2_1/dse_pipe-nohaz/area.rpt"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nohaz/dse_summary.csv",
+      "size": 433,
+      "sha256": "96d857c5fe6512024c4a9e4eb641d574c39eaae6b17a2650579f7f340be74680",
+      "source": "results/lab2_1/dse_pipe-nohaz/summary.csv"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nohaz/dse_summary.json",
+      "size": 880,
+      "sha256": "5c936dee8cd3801e48848a65af1498bd7dbb3d53a190cdfa988ee139c90f7b96",
+      "source": "results/lab2_1/dse_pipe-nohaz/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nohaz/rtl/cachemem.v",
+      "size": 1038,
+      "sha256": "36ee837a06e0dab85f13b37222381b6f7187867496f123d9f0261a80c3ccb508",
+      "source": "configs/lab2_1/pipe-nohaz/cachemem.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nohaz/rtl/ex_stage.v",
+      "size": 3381,
+      "sha256": "15e55cf07920a8deae4b089f61548ccedf2a8d736a25057f44b0915851637dfe",
+      "source": "configs/lab2_1/pipe-nohaz/ex_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nohaz/rtl/icache.v",
+      "size": 2888,
+      "sha256": "c2b46862dbfeb647401eedf8fd7b55606205b963a0430d355d70179c032da8d1",
+      "source": "configs/lab2_1/pipe-nohaz/icache.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nohaz/rtl/id_stage.v",
+      "size": 8234,
+      "sha256": "5e4135193f5399efe8e8298226681d044da4dea4841a6d61c3a3b1261359d6aa",
+      "source": "configs/lab2_1/pipe-nohaz/id_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nohaz/rtl/if_stage.v",
+      "size": 966,
+      "sha256": "f09f60726e77697ab051cfaa4c1a80d598160bdc29696a9c1e1cbffbe004b1c0",
+      "source": "configs/lab2_1/pipe-nohaz/if_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nohaz/rtl/mem_stage.v",
+      "size": 1935,
+      "sha256": "a56914a1d094823c45a92e821accba66e6dc51dbde33a79b2712b1f20bbd8559",
+      "source": "configs/lab2_1/pipe-nohaz/mem_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nohaz/rtl/pipeline.v",
+      "size": 18915,
+      "sha256": "bf688557062af9018dcc8f0140fa9fb29f2518ce8e3e3137293031bc5e9fbaab",
+      "source": "configs/lab2_1/pipe-nohaz/pipeline.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nohaz/rtl/regfile.v",
+      "size": 1764,
+      "sha256": "1b83b2e12e73110bf211ae75709cc44e0a0db19d2a523e2ce42589ff3647d9fa",
+      "source": "configs/lab2_1/pipe-nohaz/regfile.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nohaz/rtl/wb_stage.v",
+      "size": 746,
+      "sha256": "bf6e0a0837037dc0c082b3085927d4cf83e10026feb83521ff6798af3367b7e4",
+      "source": "configs/lab2_1/pipe-nohaz/wb_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nohaz/run_manifest.json",
+      "size": 3348,
+      "sha256": "d0dafa3bf2902440fda7829f31b8a80705211d42a35cac516b7b81c73ccf1272",
+      "source": "results/lab2_1/dse_pipe-nohaz/run_manifest.json"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nohaz/sim_cases.csv",
+      "size": 2782,
+      "sha256": "4f944ce29947c7400b14bdb4e792cd37682523ccf5f0dc74fe2c22f4cd0d7af0",
+      "source": "results/lab2_1/sim_pipe-nohaz/cases.csv"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nohaz/sim_summary.json",
+      "size": 65883,
+      "sha256": "6755d344f44fa21e7a99dccd6bb21c84e67d8a6efe15dd41ad3d9d4a7eb11126",
+      "source": "results/lab2_1/sim_pipe-nohaz/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/pipe-nohaz/timing.rpt",
+      "size": 11518,
+      "sha256": "6cf294692b35e1958ffe9019222bc4b40e628a34ddc19fbec2ac2d64f832c53e",
+      "source": "results/lab2_1/dse_pipe-nohaz/timing.rpt"
+    },
+    {
+      "path": "lab2_1/configs/serial/area.rpt",
+      "size": 1158,
+      "sha256": "873402e0b376f79dae1f1673e79900f69e599335dd802f412c6d67c928714588",
+      "source": "results/lab2_1/dse_serial/area.rpt"
+    },
+    {
+      "path": "lab2_1/configs/serial/dse_summary.csv",
+      "size": 426,
+      "sha256": "72721d1b0b9e3dcf2521df7b1adc752631f86e24e0604879e67efaf5e8a277c0",
+      "source": "results/lab2_1/dse_serial/summary.csv"
+    },
+    {
+      "path": "lab2_1/configs/serial/dse_summary.json",
+      "size": 873,
+      "sha256": "a9e9cb8bc3bc2c0fc2a0ade0c98635b2615ff39a683ba5c6d768887d54e4d709",
+      "source": "results/lab2_1/dse_serial/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/serial/rtl/cachemem.v",
+      "size": 1038,
+      "sha256": "36ee837a06e0dab85f13b37222381b6f7187867496f123d9f0261a80c3ccb508",
+      "source": "configs/lab2_1/serial/cachemem.v"
+    },
+    {
+      "path": "lab2_1/configs/serial/rtl/ex_stage.v",
+      "size": 3381,
+      "sha256": "15e55cf07920a8deae4b089f61548ccedf2a8d736a25057f44b0915851637dfe",
+      "source": "configs/lab2_1/serial/ex_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/serial/rtl/icache.v",
+      "size": 2888,
+      "sha256": "c2b46862dbfeb647401eedf8fd7b55606205b963a0430d355d70179c032da8d1",
+      "source": "configs/lab2_1/serial/icache.v"
+    },
+    {
+      "path": "lab2_1/configs/serial/rtl/id_stage.v",
+      "size": 8234,
+      "sha256": "5e4135193f5399efe8e8298226681d044da4dea4841a6d61c3a3b1261359d6aa",
+      "source": "configs/lab2_1/serial/id_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/serial/rtl/if_stage.v",
+      "size": 966,
+      "sha256": "f09f60726e77697ab051cfaa4c1a80d598160bdc29696a9c1e1cbffbe004b1c0",
+      "source": "configs/lab2_1/serial/if_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/serial/rtl/mem_stage.v",
+      "size": 1935,
+      "sha256": "a56914a1d094823c45a92e821accba66e6dc51dbde33a79b2712b1f20bbd8559",
+      "source": "configs/lab2_1/serial/mem_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/serial/rtl/pipeline.v",
+      "size": 13510,
+      "sha256": "b4f55f44ebb3519df24d44341937da3b6d9ed26c2220c7d483c15ba3e913ec58",
+      "source": "configs/lab2_1/serial/pipeline.v"
+    },
+    {
+      "path": "lab2_1/configs/serial/rtl/regfile.v",
+      "size": 1764,
+      "sha256": "1b83b2e12e73110bf211ae75709cc44e0a0db19d2a523e2ce42589ff3647d9fa",
+      "source": "configs/lab2_1/serial/regfile.v"
+    },
+    {
+      "path": "lab2_1/configs/serial/rtl/wb_stage.v",
+      "size": 746,
+      "sha256": "bf6e0a0837037dc0c082b3085927d4cf83e10026feb83521ff6798af3367b7e4",
+      "source": "configs/lab2_1/serial/wb_stage.v"
+    },
+    {
+      "path": "lab2_1/configs/serial/run_manifest.json",
+      "size": 3350,
+      "sha256": "497aca0c02390a8bcd1df0f05db6f07c106be2972a24cc9008f96d0344782ec4",
+      "source": "results/lab2_1/dse_serial/run_manifest.json"
+    },
+    {
+      "path": "lab2_1/configs/serial/sim_cases.csv",
+      "size": 2846,
+      "sha256": "1b56cafe382b119134b852d04ef7ebb03b488bdd5df5faacdb23c2b850277fb4",
+      "source": "results/lab2_1/sim_serial/cases.csv"
+    },
+    {
+      "path": "lab2_1/configs/serial/sim_summary.json",
+      "size": 66003,
+      "sha256": "caa4c43533e7c55c2980598e00d956ef4208e49f82effa8b9ea9d3dfbf0ebf26",
+      "source": "results/lab2_1/sim_serial/summary.json"
+    },
+    {
+      "path": "lab2_1/configs/serial/timing.rpt",
+      "size": 12409,
+      "sha256": "d9c028e833ac41a2a5ca216c9dba852782b86c8755ab8a7039f97f0ee5787468",
+      "source": "results/lab2_1/dse_serial/timing.rpt"
+    },
+    {
+      "path": "lab2_1/rtl/GIVEN_SUPPORT_NOTES.txt",
+      "size": 2050,
+      "sha256": "bdf2a3c02fd64df7618f353451656ef44c6220d2a8cfe99f9c3b266c62df3727",
+      "source": "generated by report/package_submission.py"
+    },
+    {
+      "path": "lab2_1/rtl/dse_rtl.f",
+      "size": 321,
+      "sha256": "2342b07efe742242c136c60a1a9c6808726f2bbc12a0342a38bdd7adb0df4417",
+      "source": "C:/Users/DELL/Downloads/lab2/lab2/lab2_1/dse/rtl.f"
+    },
+    {
+      "path": "lab2_1/rtl/ex_stage.v",
+      "size": 3381,
+      "sha256": "15e55cf07920a8deae4b089f61548ccedf2a8d736a25057f44b0915851637dfe",
+      "source": "results/lab2_1/rtl_pipe-fwd/ex_stage.v"
+    },
+    {
+      "path": "lab2_1/rtl/id_stage.v",
+      "size": 8234,
+      "sha256": "5e4135193f5399efe8e8298226681d044da4dea4841a6d61c3a3b1261359d6aa",
+      "source": "results/lab2_1/rtl_pipe-fwd/id_stage.v"
+    },
+    {
+      "path": "lab2_1/rtl/if_stage.v",
+      "size": 966,
+      "sha256": "f09f60726e77697ab051cfaa4c1a80d598160bdc29696a9c1e1cbffbe004b1c0",
+      "source": "results/lab2_1/rtl_pipe-fwd/if_stage.v"
+    },
+    {
+      "path": "lab2_1/rtl/mem_stage.v",
+      "size": 1935,
+      "sha256": "a56914a1d094823c45a92e821accba66e6dc51dbde33a79b2712b1f20bbd8559",
+      "source": "results/lab2_1/rtl_pipe-fwd/mem_stage.v"
+    },
+    {
+      "path": "lab2_1/rtl/pipeline.v",
+      "size": 19005,
+      "sha256": "03b0386f06ff7774f2ddd739bd1b63b2111362ce1955b779da445c71b858ca9c",
+      "source": "results/lab2_1/rtl_pipe-fwd/pipeline.v"
+    },
+    {
+      "path": "lab2_1/rtl/wb_stage.v",
+      "size": 746,
+      "sha256": "bf6e0a0837037dc0c082b3085927d4cf83e10026feb83521ff6798af3367b7e4",
+      "source": "results/lab2_1/rtl_pipe-fwd/wb_stage.v"
+    },
+    {
+      "path": "lab2_2/configs/P_OC1/area.rpt",
+      "size": 925,
+      "sha256": "e07b6cedc95d8ba7c98a8005e4c2153dbec59ee9c9e1b08af539f38b4c4d844b",
+      "source": "results/lab2_2/dse_P_OC1/area.rpt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC1/conv_accel.v",
+      "size": 7841,
+      "sha256": "760e008effed8e5d1971e1044eb133be91bd6ffb10c91f79ddd0ff16eb6337f4",
+      "source": "configs/lab2_2/P_OC1/conv_accel.v"
+    },
+    {
+      "path": "lab2_2/configs/P_OC1/dse_summary.csv",
+      "size": 250,
+      "sha256": "562ac7095274ece71986948e6b96610ff0d760ef4ed538489cea2c50da0a0a96",
+      "source": "results/lab2_2/dse_P_OC1/summary.csv"
+    },
+    {
+      "path": "lab2_2/configs/P_OC1/dse_summary.json",
+      "size": 603,
+      "sha256": "141d59d3b146761e8bcea0710d8f7eb5d4a06f1eda6de32643e266d7402bf857",
+      "source": "results/lab2_2/dse_P_OC1/summary.json"
+    },
+    {
+      "path": "lab2_2/configs/P_OC1/frame_cycles.txt",
+      "size": 166,
+      "sha256": "554bd5b5114cdbe3805e0241bee3223477566cb35eba40670f010815ac07f4d0",
+      "source": "results/lab2_2/dse_P_OC1/frame_cycles.txt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC1/run_manifest.json",
+      "size": 1343,
+      "sha256": "8ef841fbf379bd8d72b90ac4c3d686c340bbc3febe1902e738a0693784d4d141",
+      "source": "results/lab2_2/dse_P_OC1/run_manifest.json"
+    },
+    {
+      "path": "lab2_2/configs/P_OC1/sim.log",
+      "size": 3454,
+      "sha256": "7042c6be76f35990e3167371630525e1be06b30f63cff00b0703c5d53e2d699e",
+      "source": "results/lab2_2/sim_P_OC1/sim.log"
+    },
+    {
+      "path": "lab2_2/configs/P_OC1/timing.rpt",
+      "size": 12353,
+      "sha256": "780abf67c17dfe0ee219655de0715737da55b8280fec7dacee0aa73b9ef111f3",
+      "source": "results/lab2_2/dse_P_OC1/timing.rpt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC2/area.rpt",
+      "size": 925,
+      "sha256": "2367d41ca8f73c64bba48ea7bf60e58412bebf91ca59b54b707ce37d6a4740ad",
+      "source": "results/lab2_2/dse_P_OC2/area.rpt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC2/conv_accel.v",
+      "size": 7841,
+      "sha256": "9fe39e5a0c7966de3e010d977a2883aac41d226210dcd51577c04d07ac00c40b",
+      "source": "configs/lab2_2/P_OC2/conv_accel.v"
+    },
+    {
+      "path": "lab2_2/configs/P_OC2/dse_summary.csv",
+      "size": 250,
+      "sha256": "0e9d6bce6102eebcc8c3bda1d9bffa864ae325dbd891806bab5618f02fc5457f",
+      "source": "results/lab2_2/dse_P_OC2/summary.csv"
+    },
+    {
+      "path": "lab2_2/configs/P_OC2/dse_summary.json",
+      "size": 603,
+      "sha256": "c775c48aa5b6204d8aba64956de23481f4b165e8f97ddeb3363bdbb8c9d7afb0",
+      "source": "results/lab2_2/dse_P_OC2/summary.json"
+    },
+    {
+      "path": "lab2_2/configs/P_OC2/frame_cycles.txt",
+      "size": 166,
+      "sha256": "d255e39730677be64b2fedb2817ac3f8f83e97bbd319e0d13cac310b89b4ba68",
+      "source": "results/lab2_2/dse_P_OC2/frame_cycles.txt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC2/run_manifest.json",
+      "size": 1343,
+      "sha256": "7c12c797b954ed24ce8e4163c59500356db85cf963c421a94c556ea660090abc",
+      "source": "results/lab2_2/dse_P_OC2/run_manifest.json"
+    },
+    {
+      "path": "lab2_2/configs/P_OC2/sim.log",
+      "size": 3453,
+      "sha256": "444c65fea841e47f210ffc9e82a9bd5f91ee23276baaf271ad1c19a4a6bbf3fa",
+      "source": "results/lab2_2/sim_P_OC2/sim.log"
+    },
+    {
+      "path": "lab2_2/configs/P_OC2/timing.rpt",
+      "size": 12125,
+      "sha256": "e920fac7c177ad137e8f185b7f911091991fb5d646e5e6dad028736d6786bfb8",
+      "source": "results/lab2_2/dse_P_OC2/timing.rpt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC2_TK2/area.rpt",
+      "size": 940,
+      "sha256": "c9dd7d8ae6d173c2f6e03d5eda9b94a37c7ea997b809faa9b0a17301c3c8bfa8",
+      "source": "results/lab2_2/dse_P_OC2_TK2/area.rpt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC2_TK2/conv_accel.v",
+      "size": 8587,
+      "sha256": "1fd158ba35ae87349640e2eec9c2ee7f45780d1a9f3cd816b91a119567c12928",
+      "source": "configs/lab2_2/P_OC2_TK2/conv_accel.v"
+    },
+    {
+      "path": "lab2_2/configs/P_OC2_TK2/dse_summary.csv",
+      "size": 240,
+      "sha256": "3e230068c3d213d63f12f16307b42400191eade4fa4df78edff4464389b05d49",
+      "source": "results/lab2_2/dse_P_OC2_TK2/summary.csv"
+    },
+    {
+      "path": "lab2_2/configs/P_OC2_TK2/dse_summary.json",
+      "size": 617,
+      "sha256": "8ddf1d4fd403f0fa85b787c0269623466e0c6c04d9656082789e2aa789748c9d",
+      "source": "results/lab2_2/dse_P_OC2_TK2/summary.json"
+    },
+    {
+      "path": "lab2_2/configs/P_OC2_TK2/frame_cycles.txt",
+      "size": 162,
+      "sha256": "d42383ff58ae60b2cc12187e0b0d40a10a7f75ef4d1eb95e258d58a926a44bc4",
+      "source": "results/lab2_2/dse_P_OC2_TK2/frame_cycles.txt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC2_TK2/run_manifest.json",
+      "size": 1389,
+      "sha256": "bad282ce80996627242dc53ec3b11c320b9fe838ccacd537e71435bd58b9efd6",
+      "source": "results/lab2_2/dse_P_OC2_TK2/run_manifest.json"
+    },
+    {
+      "path": "lab2_2/configs/P_OC2_TK2/sim.log",
+      "size": 3440,
+      "sha256": "fb887d3cd488fceec00ef680c4b88afa36cff108e23ca14d6dca59610d3b6785",
+      "source": "results/lab2_2/sim_P_OC2_TK2/sim.log"
+    },
+    {
+      "path": "lab2_2/configs/P_OC2_TK2/timing.rpt",
+      "size": 14320,
+      "sha256": "3b758eed50b73aa1e87b3082673509226d7277d2428db1e873d790621096a4f7",
+      "source": "results/lab2_2/dse_P_OC2_TK2/timing.rpt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3/area.rpt",
+      "size": 925,
+      "sha256": "5401b256ca4626b668c8b2939b2cd0f68237a03224e9bfb26b2f49ab5496ea87",
+      "source": "results/lab2_2/dse_P_OC3/area.rpt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3/conv_accel.v",
+      "size": 7841,
+      "sha256": "90cad8622098e7e4fece24e4911c212e53e7f11e1055fa816f2aff69cc6ffc4c",
+      "source": "configs/lab2_2/P_OC3/conv_accel.v"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3/dse_summary.csv",
+      "size": 250,
+      "sha256": "c4160ad9a93ce4d4c1ada6622edbe6db48e9159aabafd402204622eba3067b7b",
+      "source": "results/lab2_2/dse_P_OC3/summary.csv"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3/dse_summary.json",
+      "size": 603,
+      "sha256": "04900c11319790cdd295c7a9074360a58e1a2d4f54ebb8b75c9db4b25b4b50e4",
+      "source": "results/lab2_2/dse_P_OC3/summary.json"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3/frame_cycles.txt",
+      "size": 162,
+      "sha256": "ab3ff536849369cac9d16e020b9bbd8145abc6fe9a1026141cab3d258ebd6c71",
+      "source": "results/lab2_2/dse_P_OC3/frame_cycles.txt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3/run_manifest.json",
+      "size": 1343,
+      "sha256": "9d55297f40f70661433fc46e58d07ae794f6d5c960b3255aeae2a7c9577e7262",
+      "source": "results/lab2_2/dse_P_OC3/run_manifest.json"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3/sim.log",
+      "size": 3443,
+      "sha256": "6756d4901c380b57b916460f23de5bb70f77ae8412f8ce5387dc63a92ac5979b",
+      "source": "results/lab2_2/sim_P_OC3/sim.log"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3/timing.rpt",
+      "size": 12695,
+      "sha256": "16347a66ebdfb6211bcf393e6fc2d6b1a9b4a1ed07fb1ecfbb8de9072184741d",
+      "source": "results/lab2_2/dse_P_OC3/timing.rpt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK2/area.rpt",
+      "size": 940,
+      "sha256": "ae42a04c4cd4bec7b4aabf05f9a84da33a83aa111121d5e84398dfc3bf8338ea",
+      "source": "results/lab2_2/dse_P_OC3_TK2/area.rpt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK2/conv_accel.v",
+      "size": 8587,
+      "sha256": "a2bc4e0f899ab1f9cf985546859e7218e30dcf1c0fbd4bedb1035960799cb106",
+      "source": "configs/lab2_2/P_OC3_TK2/conv_accel.v"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK2/dse_summary.csv",
+      "size": 240,
+      "sha256": "2e54aa7dd1ab899fad1abe792aec0f475662be4caa10bdf45ee3de2b10ef53ad",
+      "source": "results/lab2_2/dse_P_OC3_TK2/summary.csv"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK2/dse_summary.json",
+      "size": 618,
+      "sha256": "f371d53cbb7bb3bdf659b5e83ff7b8c21284b8aaa5a2f64a709be85bed00f812",
+      "source": "results/lab2_2/dse_P_OC3_TK2/summary.json"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK2/frame_cycles.txt",
+      "size": 162,
+      "sha256": "fadb579ef69d2d53167cde91c709a513b6c04f80c5018b97bd7585ea1fe1eed1",
+      "source": "results/lab2_2/dse_P_OC3_TK2/frame_cycles.txt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK2/run_manifest.json",
+      "size": 1389,
+      "sha256": "858f6dc0946577f81f5aec2c426b1f086ea3f6b8b581e0d1941c0a2010c8ec8c",
+      "source": "results/lab2_2/dse_P_OC3_TK2/run_manifest.json"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK2/sim.log",
+      "size": 4391,
+      "sha256": "a3455544be31f7f77d234b2ef8816625371c2b13031b7c35dec1b5f8f532a207",
+      "source": "results/lab2_2/sim_P_OC3_TK2/sim.log"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK2/timing.rpt",
+      "size": 13977,
+      "sha256": "3bb612ae1682d4c0baa731b9313fb592dfb902911386281b30f4efed31f6edc2",
+      "source": "results/lab2_2/dse_P_OC3_TK2/timing.rpt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK2_OVL/area.rpt",
+      "size": 940,
+      "sha256": "e2ffb1319ccbc9f65b11718efd87bbd973cfd3c201d05b54342909a4adbef45b",
+      "source": "results/lab2_2/dse_P_OC3_TK2_OVL/area.rpt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK2_OVL/conv_accel.v",
+      "size": 11835,
+      "sha256": "c61518fcd718572e597fe7c9e697e03571d5badcaa952c24a1aec5728c7cb588",
+      "source": "configs/lab2_2/P_OC3_TK2_OVL/conv_accel.v"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK2_OVL/dse_summary.csv",
+      "size": 249,
+      "sha256": "483fd41db6c06d2b4063a5afb69be6d2f9be4e13f56ce94cbea67adf68c2f481",
+      "source": "results/lab2_2/dse_P_OC3_TK2_OVL/summary.csv"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK2_OVL/dse_summary.json",
+      "size": 627,
+      "sha256": "10741799ed4d3be1e9903fab519118dc2c891e8dd6a36b8542fe16eba1ccbd3d",
+      "source": "results/lab2_2/dse_P_OC3_TK2_OVL/summary.json"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK2_OVL/frame_cycles.txt",
+      "size": 162,
+      "sha256": "d6098fb58da63cf44470f25cf178045b2e0f050387a31f3e8862d6d17f295d36",
+      "source": "results/lab2_2/dse_P_OC3_TK2_OVL/frame_cycles.txt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK2_OVL/run_manifest.json",
+      "size": 1389,
+      "sha256": "bc3bd6cc989dfffeceaa22da572119b17b96df30f45f28c9968ce24df9028a7b",
+      "source": "results/lab2_2/dse_P_OC3_TK2_OVL/run_manifest.json"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK2_OVL/sim.log",
+      "size": 3439,
+      "sha256": "222349cb80df46598d4120ab7204194c108cc6fba949a469c1716a2c1c45fdcd",
+      "source": "results/lab2_2/sim_P_OC3_TK2_OVL/sim.log"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK2_OVL/timing.rpt",
+      "size": 14783,
+      "sha256": "a8176a336abdcebcf8ea26eccfdfa5677038cfc376901dda6e4c58ec2ba16a61",
+      "source": "results/lab2_2/dse_P_OC3_TK2_OVL/timing.rpt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK3/area.rpt",
+      "size": 940,
+      "sha256": "e6cad500eda4da697ead94a5a3c6a8d203a4f37843bc139d99e6b29eb771716b",
+      "source": "results/lab2_2/dse_P_OC3_TK3/area.rpt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK3/conv_accel.v",
+      "size": 8587,
+      "sha256": "2704d799c59cc91154df5caee8a649b60a9e85649462dda83660d6a3c907786f",
+      "source": "configs/lab2_2/P_OC3_TK3/conv_accel.v"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK3/dse_summary.csv",
+      "size": 242,
+      "sha256": "1f450c55a2fb22d65398e81b5dc9148265e97b1e336f55e7fbbd560a67145425",
+      "source": "results/lab2_2/dse_P_OC3_TK3/summary.csv"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK3/dse_summary.json",
+      "size": 619,
+      "sha256": "8ca914eca7882e59fcc8091fe461e219f2b4f70cd80db7558adae424cf2663a4",
+      "source": "results/lab2_2/dse_P_OC3_TK3/summary.json"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK3/frame_cycles.txt",
+      "size": 162,
+      "sha256": "a121b25ab4a44d654a4d829cb126ddd48153768e3eb73c01e5b884edd8ef364f",
+      "source": "results/lab2_2/dse_P_OC3_TK3/frame_cycles.txt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK3/run_manifest.json",
+      "size": 1389,
+      "sha256": "ea81bdff887c9938ed5e64ffe1aef0f4165082f883b1b2ebd7002cd60d13f4ba",
+      "source": "results/lab2_2/dse_P_OC3_TK3/run_manifest.json"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK3/sim.log",
+      "size": 4390,
+      "sha256": "44a27dc25e4fa315172e0d091ee2af82fc0a7a7b18a754ee34ee1d288db1d53f",
+      "source": "results/lab2_2/sim_P_OC3_TK3/sim.log"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK3/timing.rpt",
+      "size": 16964,
+      "sha256": "0321974c3753e67f5b5d4f32d384b8f0ebf03e8cc50bbdb12f8fff34e5c15fdc",
+      "source": "results/lab2_2/dse_P_OC3_TK3/timing.rpt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK5/area.rpt",
+      "size": 940,
+      "sha256": "02964d22ca37190cbdb79bbdad0e206e4c6277bb0db527114330aadfb06930ae",
+      "source": "results/lab2_2/dse_P_OC3_TK5/area.rpt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK5/conv_accel.v",
+      "size": 8588,
+      "sha256": "8a9aff69ea66c5ad4690557081e80e4d564bd499b13c3156363a79e405de5ebb",
+      "source": "configs/lab2_2/P_OC3_TK5/conv_accel.v"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK5/dse_summary.csv",
+      "size": 240,
+      "sha256": "83d2fed323da44da3011a9988d8d18ef957531702de350c51e81bb5a1368cb79",
+      "source": "results/lab2_2/dse_P_OC3_TK5/summary.csv"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK5/dse_summary.json",
+      "size": 618,
+      "sha256": "f08301280232e1ab34c00b6be72cdf0cd8026d919a16951818bd763980ea3e70",
+      "source": "results/lab2_2/dse_P_OC3_TK5/summary.json"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK5/frame_cycles.txt",
+      "size": 162,
+      "sha256": "170247f4ab5f5534e72043fb95e76004ebe5d4d764d8aa66a84c95e1cded8d80",
+      "source": "results/lab2_2/dse_P_OC3_TK5/frame_cycles.txt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK5/run_manifest.json",
+      "size": 1389,
+      "sha256": "f73d6373c47253452200f24230c404e03b6326d60ba2d6e2ff006f63f716f1d5",
+      "source": "results/lab2_2/dse_P_OC3_TK5/run_manifest.json"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK5/sim.log",
+      "size": 3439,
+      "sha256": "56e0e9a76c72266fa4eecd35f2509ac3024b05d3abf9ef7932d352c02f1d0346",
+      "source": "results/lab2_2/sim_P_OC3_TK5/sim.log"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK5/timing.rpt",
+      "size": 17884,
+      "sha256": "e16ea7b8bfca92ccfde833c38cdb00d2cb7d2430df1b33137af4015a65a86f10",
+      "source": "results/lab2_2/dse_P_OC3_TK5/timing.rpt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK9/area.rpt",
+      "size": 940,
+      "sha256": "75f1ef5647a917de007667a389f13128dee79435aabdaad60039e522fca90a63",
+      "source": "results/lab2_2/dse_P_OC3_TK9/area.rpt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK9/conv_accel.v",
+      "size": 8587,
+      "sha256": "8752bcb80221a212e9d85ac2dabda0364b551d2543d5116ded43582a5d06a154",
+      "source": "configs/lab2_2/P_OC3_TK9/conv_accel.v"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK9/dse_summary.csv",
+      "size": 239,
+      "sha256": "fd204595b7e6b5aee390cb2d544acc6ac251ddd9baccd9f66967c3e38a14c23a",
+      "source": "results/lab2_2/dse_P_OC3_TK9/summary.csv"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK9/dse_summary.json",
+      "size": 617,
+      "sha256": "87662c77fb163e310c41c334df429e0d343973844179d0691145495fcce23a3d",
+      "source": "results/lab2_2/dse_P_OC3_TK9/summary.json"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK9/frame_cycles.txt",
+      "size": 162,
+      "sha256": "8cef2dae4ce65cf34c19636677243beaf556a2898a7afea5c12c59ee1bed4ab6",
+      "source": "results/lab2_2/dse_P_OC3_TK9/frame_cycles.txt"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK9/run_manifest.json",
+      "size": 1389,
+      "sha256": "aad5b54803920a3b307608219a72686f5b5c2026aede8808b06a3b46057008ca",
+      "source": "results/lab2_2/dse_P_OC3_TK9/run_manifest.json"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK9/sim.log",
+      "size": 4390,
+      "sha256": "32f2858f4a3737224ac07350f403180e0005ee5facda2021cfc74a4a3340174b",
+      "source": "results/lab2_2/sim_P_OC3_TK9/sim.log"
+    },
+    {
+      "path": "lab2_2/configs/P_OC3_TK9/timing.rpt",
+      "size": 18029,
+      "sha256": "5ad8a9aa3bb156c6d4d177ff2e8389210b0c346f0beab4c08a655195668b84e0",
+      "source": "results/lab2_2/dse_P_OC3_TK9/timing.rpt"
+    },
+    {
+      "path": "lab2_2/rtl/conv_accel.v",
+      "size": 7841,
+      "sha256": "760e008effed8e5d1971e1044eb133be91bd6ffb10c91f79ddd0ff16eb6337f4",
+      "source": "results/lab2_2/rtl_P_OC1/conv_accel.v"
+    },
+    {
+      "path": "lab2_2/rtl/dse_rtl.f",
+      "size": 130,
+      "sha256": "a9f2486047505aa661de9633af32499ea0c9d00ba7ed7af6d941bba0c3429e0a",
+      "source": "C:/Users/DELL/Downloads/lab2/lab2/lab2_2/dse/rtl.f"
+    },
+    {
+      "path": "lab2_2/rtl/run_conv.f",
+      "size": 38,
+      "sha256": "85bc6f878fa57607ecb844f2f79c12251d2f3103b1e8beef491776ee21dbe9cd",
+      "source": "C:/Users/DELL/Downloads/lab2/lab2/lab2_2/run/conv.f"
+    }
+  ]
+}

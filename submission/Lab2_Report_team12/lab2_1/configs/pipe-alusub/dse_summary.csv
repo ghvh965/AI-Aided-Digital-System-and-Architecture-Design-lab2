@@ -1,0 +1,2 @@
+name,status,cell_count,cell_area_um2,worst_slack_ns,timing_met,clock_period_ns,mean_cpi,eligible,rtl_fingerprint,comparison_fingerprint,run_directory
+pipe-alusub,ok,32774,147743.906,19.194,True,30.0,3.160133088038037,True,f86a995557e134045504838cd7de9fbd268f644740856774b2b2961ecb5e6805,93bc617972ec7ed8107d6d33767297c5fc3ff5a202b526f07903b3e59f45b085,/home/s2400012891/var_alusub/build/dse/runs/pipe-alusub_20261216T130008Z_8f206d46

@@ -1,0 +1,2 @@
+name,status,cell_count,cell_area_um2,worst_slack_ns,timing_met,clock_period_ns,mean_cpi,eligible,rtl_fingerprint,comparison_fingerprint,run_directory
+pipe-combo,ok,32996,148249.758,12.356,True,30.0,2.824731775204645,True,a204d8271ade45c6fe13d404d04cfc0bbb017ab5c11abb22137c515f67483d6a,93bc617972ec7ed8107d6d33767297c5fc3ff5a202b526f07903b3e59f45b085,/home/s2400012891/var_combo/build/dse/runs/pipe-combo_20261216T132110Z_31347269

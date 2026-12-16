@@ -1,0 +1,2 @@
+name,status,cell_count,cell_area_um2,worst_slack_ns,timing_met,clock_period_ns,architecture_params,run_directory
+P_OC3_TK3,ok,13788,39591.946,0.002,True,10.0,{},/home/s2400012891/var_tap35/build/dse/runs/P_OC3_TK3_20261216T125958Z_1f039656

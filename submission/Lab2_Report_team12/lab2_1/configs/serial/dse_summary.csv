@@ -1,0 +1,2 @@
+name,status,cell_count,cell_area_um2,worst_slack_ns,timing_met,clock_period_ns,mean_cpi,eligible,rtl_fingerprint,comparison_fingerprint,run_directory
+serial,ok,32544,145943.806,17.571,True,30.0,4.996969954025212,True,037d2bfefeac99738ab7bb69415de41a44e5e6b3f9758d0d565819aea28cafab,93bc617972ec7ed8107d6d33767297c5fc3ff5a202b526f07903b3e59f45b085,/home/s2400012891/var_serial/build/dse/runs/serial_20261216T125407Z_37143a63

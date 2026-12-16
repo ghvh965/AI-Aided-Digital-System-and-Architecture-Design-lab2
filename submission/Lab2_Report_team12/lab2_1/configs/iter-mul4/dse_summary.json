@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "iter-mul4",
+  "status": "ok",
+  "clock_period_ns": 30.0,
+  "rtl_fingerprint": "e16bc1f7d141c1a63f8c6c1e343bc58674c4ec189f1e88b3eadf029c41b784b5",
+  "run_directory": "/home/s2400012891/var_mulsw2/build/dse/runs/iter-mul4_20261216T131806Z_e688bbbc",
+  "library_reused": false,
+  "mean_cpi": 4.228927324313173,
+  "eligible": true,
+  "functional_test": "passed_56_of_56",
+  "eligibility_reasons": [],
+  "validation_fingerprint": "bedbd8b4b8569f295087aafaed367ce0ee30e0c5a8d8eb9b51d6b24cbe152b67",
+  "simulation_summary_sha256": "2276eee7f62805ea48c6e2ef97dcb1810aabab328b14ba5e13b6f812aa05e17a",
+  "comparison_fingerprint": "93bc617972ec7ed8107d6d33767297c5fc3ff5a202b526f07903b3e59f45b085",
+  "mapped_top": "core_area",
+  "cell_count": 31775,
+  "cell_area_um2": 143467.196,
+  "worst_slack_ns": 19.356,
+  "timing_met": true
+}

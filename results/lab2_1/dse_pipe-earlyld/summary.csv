@@ -1,0 +1,2 @@
+name,status,cell_count,cell_area_um2,worst_slack_ns,timing_met,clock_period_ns,mean_cpi,eligible,rtl_fingerprint,comparison_fingerprint,run_directory
+pipe-earlyld,ok,34406,150775.779,18.039,True,30.0,2.9666991483607688,True,a606adf0a0682612c31da46bdbc2f4b0b2b1474139795a707a26aab9186ecec6,93bc617972ec7ed8107d6d33767297c5fc3ff5a202b526f07903b3e59f45b085,/home/s2400012891/var_earlyld/build/dse/runs/pipe-earlyld_20261216T130955Z_671baeec

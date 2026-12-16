@@ -120,6 +120,9 @@ module pipeline (
     wire [63:0] dmem_addr;
     wire [63:0] dmem_data;
     wire [3:0]  dmem_resp_gated;
+    wire [1:0]  dmem_eff_command;
+    wire [63:0] dmem_eff_addr;
+    wire [63:0] dmem_eff_data;
 
     wire [63:0] id_ra_value, id_rb_value;
     wire [1:0]  id_opa_sel, id_opb_sel;
@@ -230,16 +233,18 @@ module pipeline (
     // The EX request is only driven when the MEM stage is not itself
     // requesting the bus, and never more than once per instruction.
     wire mem_stage_issuing = (dmem_command != `BUS_NONE);
+    // Do not issue for an instruction younger than an older halt/illegal that
+    // is about to terminate the pipeline; those are never executed in order.
+    wire retire_stop_in_mem = ex_mem_valid_reg && (ex_mem_halt_reg || ex_mem_illegal_reg);
+    wire retire_stop_in_wb  = mem_wb_valid_reg && (mem_wb_halt_reg || mem_wb_illegal_reg);
     wire ex_mem_op = id_ex_valid_reg && (id_ex_rd_mem_reg || id_ex_wr_mem_reg);
-    wire ex_req = ex_mem_op && !ex_iss_valid_reg && !mem_stage_issuing && !reset;
+    wire ex_req = ex_mem_op && !ex_iss_valid_reg && !mem_stage_issuing &&
+                  !retire_stop_in_mem && !retire_stop_in_wb && !reset;
     wire ex_req_accept = ex_req && (mem2proc_response != 4'd0);
     wire [1:0]  ex_req_cmd  = ex_req ? (id_ex_rd_mem_reg ? `BUS_LOAD : `BUS_STORE) : `BUS_NONE;
     wire [63:0] ex_req_addr = {ex_alu_result_w[63:3], 3'b000};
     wire [63:0] ex_req_data = ex_ra_fwd;
 
-    wire [1:0]  dmem_eff_command;
-    wire [63:0] dmem_eff_addr;
-    wire [63:0] dmem_eff_data;
     assign dmem_eff_command = mem_stage_issuing ? dmem_command
                             : ex_req ? ex_req_cmd : `BUS_NONE;
     assign dmem_eff_addr    = mem_stage_issuing ? dmem_addr

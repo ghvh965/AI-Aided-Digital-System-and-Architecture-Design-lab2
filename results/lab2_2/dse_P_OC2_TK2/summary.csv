@@ -1,0 +1,2 @@
+name,status,cell_count,cell_area_um2,worst_slack_ns,timing_met,clock_period_ns,architecture_params,run_directory
+P_OC2_TK2,ok,7995,25149.483,0.005,True,10.0,{},/home/s2400012891/var_tapx/build/dse/runs/P_OC2_TK2_20261216T131701Z_f1938d5a

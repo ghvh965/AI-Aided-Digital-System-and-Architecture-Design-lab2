@@ -1,7 +1,0 @@
-PENDING: report PDF not found
-===============================
-Expected: report/Lab2_Report_teamXX.pdf
-Status:   not yet produced at packaging time (2026-12-16T12:50:51Z)
-
-This placeholder is replaced automatically by Lab2_Report_teamXX.pdf the next time
-report/package_submission.py is run after the PDF has been placed in report/.

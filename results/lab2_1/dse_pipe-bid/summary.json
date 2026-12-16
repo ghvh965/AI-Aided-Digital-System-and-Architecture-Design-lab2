@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "pipe-bid",
+  "status": "ok",
+  "clock_period_ns": 30.0,
+  "rtl_fingerprint": "97fe2202e36854960b5b8e2f54d368d72f06e1e98f6c114bfadee410e8058ce5",
+  "run_directory": "/home/s2400012891/var_bid/build/dse/runs/pipe-bid_20261216T130224Z_57883573",
+  "library_reused": false,
+  "mean_cpi": 3.0564541642784797,
+  "eligible": true,
+  "functional_test": "passed_56_of_56",
+  "eligibility_reasons": [],
+  "validation_fingerprint": "bedbd8b4b8569f295087aafaed367ce0ee30e0c5a8d8eb9b51d6b24cbe152b67",
+  "simulation_summary_sha256": "e287c7a02ccf31f7715e6b40f602170a5562680fb7497f7e20376ca0063eb9df",
+  "comparison_fingerprint": "93bc617972ec7ed8107d6d33767297c5fc3ff5a202b526f07903b3e59f45b085",
+  "mapped_top": "core_area",
+  "cell_count": 34239,
+  "cell_area_um2": 150440.969,
+  "worst_slack_ns": 11.773,
+  "timing_met": true
+}

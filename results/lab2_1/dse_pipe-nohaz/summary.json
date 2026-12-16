@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "pipe-nohaz",
+  "status": "ok",
+  "clock_period_ns": 30.0,
+  "rtl_fingerprint": "4a8c5538b13c222f79d0579ed44b5fd817c2ff80a9b1abcad63d3b25b91115bc",
+  "run_directory": "/home/s2400012891/var_nohaz/build/dse/runs/pipe-nohaz_20261216T125425Z_cbb25837",
+  "library_reused": false,
+  "mean_cpi": 3.0973296658432132,
+  "eligible": true,
+  "functional_test": "passed_56_of_56",
+  "eligibility_reasons": [],
+  "validation_fingerprint": "bedbd8b4b8569f295087aafaed367ce0ee30e0c5a8d8eb9b51d6b24cbe152b67",
+  "simulation_summary_sha256": "6755d344f44fa21e7a99dccd6bb21c84e67d8a6efe15dd41ad3d9d4a7eb11126",
+  "comparison_fingerprint": "93bc617972ec7ed8107d6d33767297c5fc3ff5a202b526f07903b3e59f45b085",
+  "mapped_top": "core_area",
+  "cell_count": 34254,
+  "cell_area_um2": 150444.15,
+  "worst_slack_ns": 18.916,
+  "timing_met": true
+}

@@ -1,0 +1,2 @@
+name,status,cell_count,cell_area_um2,worst_slack_ns,timing_met,clock_period_ns,mean_cpi,eligible,rtl_fingerprint,comparison_fingerprint,run_directory
+pipe-nohaz,ok,34254,150444.15,18.916,True,30.0,3.0973296658432132,True,4a8c5538b13c222f79d0579ed44b5fd817c2ff80a9b1abcad63d3b25b91115bc,93bc617972ec7ed8107d6d33767297c5fc3ff5a202b526f07903b3e59f45b085,/home/s2400012891/var_nohaz/build/dse/runs/pipe-nohaz_20261216T125425Z_cbb25837

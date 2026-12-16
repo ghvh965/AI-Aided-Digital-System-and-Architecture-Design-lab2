@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "name": "serial",
+  "status": "ok",
+  "clock_period_ns": 30.0,
+  "rtl_fingerprint": "037d2bfefeac99738ab7bb69415de41a44e5e6b3f9758d0d565819aea28cafab",
+  "run_directory": "/home/s2400012891/var_serial/build/dse/runs/serial_20261216T125407Z_37143a63",
+  "library_reused": false,
+  "mean_cpi": 4.996969954025212,
+  "eligible": true,
+  "functional_test": "passed_56_of_56",
+  "eligibility_reasons": [],
+  "validation_fingerprint": "bedbd8b4b8569f295087aafaed367ce0ee30e0c5a8d8eb9b51d6b24cbe152b67",
+  "simulation_summary_sha256": "caa4c43533e7c55c2980598e00d956ef4208e49f82effa8b9ea9d3dfbf0ebf26",
+  "comparison_fingerprint": "93bc617972ec7ed8107d6d33767297c5fc3ff5a202b526f07903b3e59f45b085",
+  "mapped_top": "core_area",
+  "cell_count": 32544,
+  "cell_area_um2": 145943.806,
+  "worst_slack_ns": 17.571,
+  "timing_met": true
+}
