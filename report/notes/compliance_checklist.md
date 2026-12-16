@@ -7,15 +7,15 @@
 
 | ID | 要求（来源） | 状态 | 实际路径 / 备注 |
 |---|---|---|---|
-| R01 | 报告命名 `Lab2_Report_team12.pdf`（总 README 报告与提交） | ✅ | `report/Lab2_Report_team12.pdf`（1,967,591 B，终版，与 `lab2_report.html` 同刻生成；覆盖 14 个 lab2_1 + 9 个 lab2_2 配置，与 zip 内副本 sha256 一致） |
+| R01 | 报告命名 `Lab2_Report_team12.pdf`（总 README 报告与提交） | ✅ | `report/Lab2_Report_team12.pdf`（1,952,756 B，终版，与 `lab2_report.html` 同刻生成；覆盖 14 个 lab2_1 + 9 个 lab2_2 配置，与 zip 内副本 sha256 一致） |
 | R02 | 旧队名文件不得混入提交（总 README） | ✅ | `report/Lab2_Report_teamXX.pdf`、`submission/Lab2_Report_teamXX*` 均已不存在 |
 | R03 | 报告含两部分设计思路、AI 生成/修改过程、接口时序、全量测试结果、波形、DSE 结论（总 README） | ✅ | `report/lab2_report.html` 4 章齐全：第 2 章 lab2_1、第 3 章 lab2_2、4.1 提交包说明、4.2 复现命令；`report/assets/` 6 图（2 张 Pareto + 1 张 CPI + 3 张波形） |
 | R04 | 报告 lab2_1 DSE 数据与当前结果一致（lab2_1 README 面积与 CPI） | ✅ | 报告为最终 14 个配置（含 iter-mul2/4/16/32、pipe-combo、pipe-earlyld；无“尚未综合”项），与 `results/lab2_1/dse_*/summary.json` 一致 |
 | R05 | 报告列出 lab2_2 各配置 C09 f1、C10 f1/f2、平均周期、面积、时序（lab2_2 README §4） | ✅ | 9/9 配置齐全（如 P_OC1: 1710/1710/1710、14,198.3 µm²、2.467 ns MET；P_OC2_TK2: 690/690/690、均值 690.0、25,149.5 µm²、7995 单元、0.005 ns MET；P_OC3_TK9: 150、95,090.1 µm²、0.000 MET） |
-| R06 | 报告 4.1 描述的提交包与实际交付一致（总 README） | ✅ | `submission/Lab2_Report_team12.zip`（4,147,943 B，终版，399 条目）与解包目录含 PDF、lab2_1 14 个配置、lab2_2 9 个配置、`MANIFEST.txt`、`manifest.json`（`pending=[]`），无 `PENDING.txt`，与报告 4.1/4.2 一致 |
-| Z01 | 压缩包命名 `Lab2_Report_team12.zip`（总 README） | ✅ | `submission/Lab2_Report_team12.zip`（4,147,943 B，终版）；旧 teamXX 压缩包已移除 |
+| R06 | 报告 4.1 描述的提交包与实际交付一致（总 README） | ✅ | `submission/Lab2_Report_team12.zip`（4,132,673 B，终版，399 条目）与解包目录含 PDF、lab2_1 14 个配置、lab2_2 9 个配置、`MANIFEST.txt`、`manifest.json`（`pending=[]`），无 `PENDING.txt`，与报告 4.1/4.2 一致 |
+| Z01 | 压缩包命名 `Lab2_Report_team12.zip`（总 README） | ✅ | `submission/Lab2_Report_team12.zip`（4,132,673 B，终版）；旧 teamXX 压缩包已移除 |
 | Z02 | 只提交需要的日志/结果，不打包 build/、PDK、编译目录、临时文件（总 README） | ✅ | 最终 zip 无 build/PDK/编译目录/临时文件，无 `PENDING.txt`；`EVIDENCE_OPTIONAL/` 保留（difftest rtl_snap、4 个 VCD、cleanroom_repro、vcs_check、report_assets） |
-| Z03 | zip 内含 PDF 报告（总 README“PDF 报告和源码、结果文件压缩包”） | ✅ | zip 顶层含 `Lab2_Report_team12/Lab2_Report_team12.pdf`（1,967,591 B，与 `report/` 同名 PDF sha256 一致） |
+| Z03 | zip 内含 PDF 报告（总 README“PDF 报告和源码、结果文件压缩包”） | ✅ | zip 顶层含 `Lab2_Report_team12/Lab2_Report_team12.pdf`（1,952,756 B，与 `report/` 同名 PDF sha256 一致） |
 | A01 | lab2_1 提交六个模块 `if/id/ex/mem/wb_stage.v`+`pipeline.v`（lab2_1 README 提交段） | ✅ | `lab2/lab2_1/verilog/` 9 文件与 `results/lab2_1/rtl_pipe-fwd/` 逐文件 MD5 一致（6 个学生模块 + 3 个给定支持模块） |
 | A02 | `lab2_1/dse/rtl.f` 更新且不含 testbench（lab2_1 README / DSE_AREA §1） | ✅ | 列 9 个 `verilog/*.v`（pipeline/regfile/icache/if/id/ex/mem/wb/cachemem），无 testbench；无额外辅助 RTL |
 | A03 | 每组配置源码或可复现参数（lab2_1 README 提交段） | ⚠️ | `configs/lab2_1/` 共 14 组（含 `pipe-fwd` 基线，以及 iter-mul1/2/4/8/16/32、pipe-alusub/bid/combo/earlyld/nofwd/nohaz、serial）；`configs/lab2_1/pipe-fwd` 已存在；iter-mul*、pipe-nofwd、pipe-fwd 无 `design_note.md`（其余 6 组有）；pipe-nofwd 仅含改动的 `pipeline.v`（依赖基线补齐） |
@@ -38,13 +38,13 @@
 ## 2. 待办 / 缺口（按优先级）
 
 **P0 — 阻塞提交，必须完成（终版 终态核对：均已解决）**
-1. **重新打包 team12 压缩包**：已完成。`submission/Lab2_Report_team12.zip`（4,147,943 B，终版，399 条目）含 `Lab2_Report_team12.pdf`、lab2_1 全部 14 组配置（含 pipe-fwd 基线）、lab2_2 全部 9 组配置；无 `PENDING.txt`；旧 `submission/Lab2_Report_teamXX*` 已移除。
+1. **重新打包 team12 压缩包**：已完成。`submission/Lab2_Report_team12.zip`（4,132,673 B，终版，399 条目）含 `Lab2_Report_team12.pdf`、lab2_1 全部 14 组配置（含 pipe-fwd 基线）、lab2_2 全部 9 组配置；无 `PENDING.txt`；旧 `submission/Lab2_Report_teamXX*` 已移除。
 2. **处理 3 组未完成的 lab2_1 综合**：已解决。`dse_iter-mul2`、`dse_iter-mul4`、`dse_pipe-combo` 均已生成完整 `summary.json`/`summary.csv`/`run_manifest.json`/`area.rpt`/`timing.rpt`（14/14）。
-3. **重生成报告吸收新数据**：已完成。报告 PDF（终版，1,967,591 B）含最终 14 个 lab2_1 配置与 9 个 lab2_2 配置；P_OC2_TK2 行已补全（25,149.5 µm²、7995 单元、0.005 ns、MET）。最终 Pareto：lab2_1 7 点前沿含 pipe-combo（最低 CPI 2.824732）；lab2_2 8 点前沿含 P_OC3_TK9，P_OC2_TK2 被 P_OC3 支配。
+3. **重生成报告吸收新数据**：已完成。报告 PDF（终版，1,952,756 B）含最终 14 个 lab2_1 配置与 9 个 lab2_2 配置；P_OC2_TK2 行已补全（25,149.5 µm²、7995 单元、0.005 ns、MET）。最终 Pareto：lab2_1 7 点前沿含 pipe-combo（最低 CPI 2.824732）；lab2_2 8 点前沿含 P_OC3_TK9，P_OC2_TK2 被 P_OC3 支配。
 
 **P1 — 提交前清理与同步（均已完成）**
 4. 旧文件已删除/移出：`report/Lab2_Report_teamXX.pdf`、`submission/Lab2_Report_teamXX/` 与旧 `Lab2_Report_teamXX.zip` 均已不存在。
-5. 报告已重生成并导出 PDF（终版，1,967,591 B），`report/Lab2_Report_team12.pdf` 与 zip 内 PDF sha256 一致；报告 4.1 包描述（14 + 9 配置、无 PENDING）已同步。
+5. 报告已重生成并导出 PDF（终版，1,952,756 B），`report/Lab2_Report_team12.pdf` 与 zip 内 PDF sha256 一致；报告 4.1 包描述（14 + 9 配置、无 PENDING）已同步。
 6. zip 抽查通过：无 build/、dse_lib、genus 中间产物、`.git` 等临时目录；`manifest.json` 中 `pending=[]`，条目数与 `MANIFEST.txt` 一致。
 
 **P2 — 可选完善**

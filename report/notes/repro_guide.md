@@ -32,7 +32,7 @@
 | 综合 `summary.json` / `summary.csv` | `lab2_1/configs/<cfg>/dse_summary.json`、`dse_summary.csv` | 全部 14/14 齐全 |
 | `run_manifest.json` | `lab2_1/configs/<cfg>/run_manifest.json` | 全部 14/14 齐全 |
 | `area.rpt` / `timing.rpt` | `lab2_1/configs/<cfg>/area.rpt`、`timing.rpt` | 全部 14/14 齐全（`dse_pipe-fwd/` 亦已有） |
-| 报告 PDF | 包根 `Lab2_Report_team12.pdf` | 已有（终版，1,967,591 B） |
+| 报告 PDF | 包根 `Lab2_Report_team12.pdf` | 已有（终版，1,952,756 B） |
 
 ### 1.2 lab2_2（参数化卷积加速核）
 
@@ -44,7 +44,7 @@
 | 全量功能测试 `sim.log` | `lab2_2/configs/<cfg>/sim.log`（须含 `ALL TEST CASES PASSED (10/10)`） | 已有（全部 9 组 10/10 通过） |
 | 综合 `summary.json` / `summary.csv`、`run_manifest.json`、`area.rpt`、`timing.rpt` | `lab2_2/configs/<cfg>/dse_summary.json`、`dse_summary.csv`、`run_manifest.json`、`area.rpt`、`timing.rpt` | 全部 9/9 齐全（`gates.rpt` 仅 P_OC1/2/3 有，非提交硬要求） |
 | 三帧周期 `frame_cycles.txt` | `lab2_2/configs/<cfg>/frame_cycles.txt`（C09 第 1 帧、C10 第 1/2 帧与平均值） | 已有（全部 9 组） |
-| 报告 PDF | 包根 `Lab2_Report_team12.pdf` | 已有（终版，1,967,591 B） |
+| 报告 PDF | 包根 `Lab2_Report_team12.pdf` | 已有（终版，1,952,756 B） |
 
 ### 1.3 可选证据（`EVIDENCE_OPTIONAL/`，非 README 强制）
 
@@ -214,4 +214,4 @@ diff <(cd <包>/lab2_1/rtl && sha256sum *.v | sort) <(cd results/lab2_1/rtl_pipe
 | lab2_1 综合 | 全部 14 个 `dse_*`（均含 summary.json/csv、run_manifest.json、area.rpt、timing.rpt；`dse_pipe-fwd`/`dse_pipe-nofwd` 另有 `gates.rpt`） | 无（`iter-mul2/4/16/32`、`pipe-combo`、`pipe-earlyld` 均已补齐） |
 | lab2_2 仿真 | `sim_P_OC1/2/3`、`sim_P_OC2_TK2`、`sim_P_OC3_TK2/TK2_OVL/TK3/TK5/TK9`（均 10/10 PASS）；`vcs_check`；`cleanroom_repro` | 无 |
 | lab2_2 综合 | 全部 9 个 `dse_P_*`（summary/csv/area/timing/manifest/frame_cycles；`gates.rpt` 仅 P_OC1/2/3） | 无（其余 6 组均已完成综合；可选补 `gates.rpt`/`genus.log`/`mapped.*`） |
-| 报告/打包 | `report/package_submission.py`、`report/build_report.py`、`report/finalize.py`、`report/vcd_plot_lab21.py`、`report/vcd_plot_lab22.py`、`report/assets/lab22_wave_C03.png`、`report/Lab2_Report_team12.pdf`（1,967,591 B，终版）、`submission/Lab2_Report_team12.zip`（4,147,943 B，终版，399 条目）及解包目录（`MANIFEST.txt`、`manifest.json`、14 + 9 个配置、`EVIDENCE_OPTIONAL/`，无 `PENDING.txt`） | 无（`manifest.json` 中 `pending=[]`） |
+| 报告/打包 | `report/package_submission.py`、`report/build_report.py`、`report/finalize.py`、`report/vcd_plot_lab21.py`、`report/vcd_plot_lab22.py`、`report/assets/lab22_wave_C03.png`、`report/Lab2_Report_team12.pdf`（1,952,756 B，终版）、`submission/Lab2_Report_team12.zip`（4,132,673 B，终版，399 条目）及解包目录（`MANIFEST.txt`、`manifest.json`、14 + 9 个配置、`EVIDENCE_OPTIONAL/`，无 `PENDING.txt`） | 无（`manifest.json` 中 `pending=[]`） |

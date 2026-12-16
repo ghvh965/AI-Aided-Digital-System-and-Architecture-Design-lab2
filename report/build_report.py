@@ -284,7 +284,7 @@ body { font-family: "Microsoft YaHei","PingFang SC","SimSun",sans-serif; color:#
 h1 { font-size:19pt; color:#0b3d6e; border-bottom:3px solid #0b3d6e; padding-bottom:6px; margin:6px 0 4px; }
 h2 { font-size:14pt; color:#0b3d6e; border-left:5px solid #2e7dd1; padding-left:8px; margin:20px 0 8px; page-break-after:avoid; }
 h3 { font-size:11.8pt; color:#14508c; margin:14px 0 6px; page-break-after:avoid; }
-p { margin:5px 0; text-align:justify; overflow-wrap:anywhere; }
+p { margin:5px 0; text-align:left; overflow-wrap:anywhere; }
 .meta { color:#555; font-size:9.5pt; margin-bottom:8px; }
 table { border-collapse:collapse; width:100%; margin:8px 0 12px; font-size:8.6pt; }
 table.dse { table-layout:fixed; font-size:8pt; }
@@ -324,7 +324,7 @@ body = f"""
 
 <h2>2. lab2_1：Alpha 子集 5 级流水 CPU</h2>
 <h3>2.1 指令集与编码</h3>
-<p>要实现的指令以 sys_defs.vh 和 56 个测试程序为准：指令长 32 位，数据与地址 64 位，32 个 64 位寄存器，r31 恒读 0。覆盖范围包括整数加减与比较（INTA：addq/subq/cmpult/cmpeq/cmpule/cmplt/cmple）、逻辑（INTL：and/bic/bis/ornot/xor/eqv）、移位（INTS：srl/sll/sra）和乘法（INTM：mulq），访存 LDA/LDQ/STQ，条件分支（blbc/beq/blt/ble/blbs/bne/bge/bgt），BR/BSR 和 JSR 组（jmp/jsr/ret），call_pal 0x555 作为 HALT，其余 PAL 及未知编码按非法指令处理。几个容易搞错的编码细节是用包里的 gas-alpha 汇编器逐条试出来的：ALU literal 取 IR[20:13] 零扩展 8 位，访存位移取 IR[15:0] 符号扩展 16 位，分支位移是 sext21(IR[20:0])&lt;&lt;2，目标为 NPC+位移（NPC=PC+4）。0x1a 组（JSR/JMP/RET）的规则比较特别：目标取 Rb 寄存器值，Ra 不是 r31 时要把链接值 NPC 写入 Ra，fn 位（含 IR[1:0]，表 2.3 中记作 fn2）本身不影响行为；BR/BSR 同样在 Ra≠r31 时写链接。指令字在 64 位存储字里，按 PC[2] 选高半或低半。</p>
+<p>要实现的指令以 sys_defs.vh 和 56 个测试程序为准：指令长 32 位，数据与地址 64 位，32 个 64 位寄存器，r31 恒读 0。覆盖范围包括整数加减与比较（INTA：addq/subq/cmpult/cmpeq/cmpule/cmplt/cmple）、逻辑（INTL：and/bic/bis/ornot/xor/eqv）、移位（INTS：srl/sll/sra）和乘法（INTM：mulq），访存 LDA/LDQ/STQ，条件分支（blbc/beq/blt/ble/blbs/bne/bge/bgt），BR/BSR 和 JSR 组（jmp/jsr/ret），call_pal 0x555 作为 HALT，其余 PAL 及未知编码按非法指令处理。几个容易搞错的编码细节是用包里的 gas-alpha 汇编器逐条试出来的：ALU literal 取 IR[20:13] 零扩展 8 位，访存位移取 IR[15:0] 符号扩展 16 位，分支位移是 sext21(IR[20:0])&lt;&lt;2，目标为 NPC+位移（NPC=PC+4）。0x1a 组（JSR/JMP/RET）的规则比较特别：目标取 Rb 寄存器值，Ra 不是 r31 时要把链接值 NPC 写入 Ra，fn 位本身不影响行为；BR/BSR 同样在 Ra≠r31 时写链接。指令字在 64 位存储字里，按 PC[2] 选高半或低半。</p>
 
 <h3>2.2 微架构（基线 pipe-fwd）</h3>
 <ul>
@@ -342,7 +342,7 @@ body = f"""
 <tr><th>#</th><th>现象与定位证据</th><th>根因</th><th>修复</th><th>通过数</th></tr>
 <tr><td>1</td><td>simplew 在 PC=0x7c 取到 0xb4 处的指令字（pipeline.out 比对 golden 指令流定位）</td><td>分支重定向时，错误路径上在途的取指 miss 数据返回后按新 PC 的行索引写入了 cachemem（tag 恰好未变），污染 cache 行</td><td>记录已接受请求的行地址/tag，仅当返回行与当前取指行匹配时才允许 <code>cachemem wr_en</code></td><td>39→40</td></tr>
 <tr><td>2</td><td>13-matrix 在 PC=0x440 的 mulq 结果 168≠42（写回值比对）</td><td>消费者停留在 EX 被后续 load 的 mem_stall_w 冻结时，MEM/WB 转发只在生产者处于 WB 的那一拍有效，下一拍 MEM/WB 变气泡后转发回退成较早捕获的旧值</td><td>新增 <code>wb_hold</code>：锁存最近一次提交写回（idx, data），作为永不消失的第三转发源</td><td>40→47</td></tr>
-<tr><td>3</td><td>objsort 在 PC=0x148 的 0x683a8001（Ra=1、Rb=26，fn2=1），golden 要求写 r1=PC+4 并跳 r26</td><td>原实现把 fn2=1 当作“不写链接”的 ret；经汇编矩阵实验确认 0x1a 组统一语义为“目标=Rb，Ra≠r31 即写链接”</td><td>id/ex 统一 0x1a 组译码与链接结果选择（link_inst 覆盖 BR/BSR/JSR 组）</td><td>47→48</td></tr>
+<tr><td>3</td><td>objsort 在 PC=0x148 的 0x683a8001（Ra=1、Rb=26，低位功能码=1），golden 要求写 r1=PC+4 并跳 r26</td><td>原实现把低位功能码=1 当作“不写链接”的 ret；经汇编矩阵实验确认 0x1a 组统一语义为“目标=Rb，Ra≠r31 即写链接”</td><td>id/ex 统一 0x1a 组译码与链接结果选择（link_inst 覆盖 BR/BSR/JSR 组）</td><td>47→48</td></tr>
 <tr><td>4</td><td>strcpyw 在 PC=0x500 的 LDQ r3,-40(r15) 读到 0（应为 0xc020）；内存总线监视多次发现多余的 STORE 0x7fc8，局部变量被覆盖</td><td>取指 miss 气泡中 IF/ID 携带陈旧指令字，ID 仍对其译码并把 <code>wr_mem=1</code> 等控制位带入 ID/EX/EX/MEM（valid=0 但控制位未清）；mem_stage 未看 valid 就发出假访存</td><td>ID 对 <code>if_id_valid_inst=0</code> 屏蔽全部控制输出；送入 mem_stage 的 rd/wr_mem 再与 <code>ex_mem_valid_reg</code> 相与</td><td>48→56</td></tr>
 </table>
 <p>56/56 全过之后，我们又补了几轮交叉验证。VCS 上重跑全量，mean CPI 和 Xcelium 每一位都对得上{f"（记录见 EVIDENCE_OPTIONAL/lab2_1/sim_pipe-fwd_vcs）" if pvcs else ""}；另外自造了 20 个随机汇编程序，覆盖算术、逻辑、移位边界、访存、分支、乘法链和非法指令收尾，在基线和三个变体上做差分测试，writeback.out 和 memory.out 文本完全一致、零失配；还派了独立子 agent 对着规范逐条审 RTL，没有 blocker 和 major 问题；还用原始包做了洁净室复现，哈希、56/56、CPI 全部精确一致。此后又把随机差分扩展到 30 个程序（原有 20 个加新生成 10 个）和另外 9 个变体（pipe-earlyld、pipe-bid、pipe-nohaz、pipe-alusub、pipe-combo、iter-mul16、iter-mul32、iter-mul4、iter-mul2），每个变体各与基线对比一遍，共 270 组；writeback.out、memory.out、终止状态和指令数全部一致，0 失配（见 EVIDENCE_OPTIONAL/lab2_1/difftest2/ 下的 difftest2_summary.md）。</p>
@@ -399,7 +399,7 @@ body = f"""
 </tbody>
 </table>
 {img_tag(f22_png, "图 3-4 lab2_2 面积–平均周期散点与帕累托前沿（★）", "78%")}
-<p><b>周期模型验证</b>：每帧 30 个空间位置（OUT_H=5、OUT_W=6）；每空间位置分 G=⌈OUT_C/P_OC⌉ 组，每组 CALC 拍数 = IN_C·⌈K_H·K_W/P_K⌉，EMIT 拍数 = 该组有效通道数（out_ready=1 时）。按默认 benchmark 尺寸（out_ready=1）计算：P_OC1：30×3×(18+1)=1710；P_OC2：30×(18+2)+30×(18+1)=1170；P_OC3：30×(18+3)=630；P_OC3_TK2：30×(10+3)=390；P_OC3_TK3：30×(6+3)=270；P_OC3_TK5：30×(4+3)=210；P_OC3_TK9：30×(2+3)=150；P_OC2_TK2：30×(10+2+10+1)=690；P_OC3_TK2_OVL：30×10+3=303（EMIT 与下一组 CALC 重叠，只多出尾组 3 拍）。全部与实测值逐一吻合（模型按 out_ready=1 计；反压用例 C03/C06/C07 在其余 8 个配置上会因停顿而比模型值更长，见各配置 sim.log；P_OC3_TK2_OVL 的 C03/C06/C07 仍是 303 拍）。</p>
+<p><b>周期模型验证</b>：每帧 30 个空间位置（OUT_H=5、OUT_W=6）；每空间位置分 G=⌈OUT_C/P_OC⌉ 组，每组 CALC 拍数 = IN_C·⌈K_H·K_W/P_K⌉，EMIT 拍数 = 该组有效通道数（out_ready=1 时）。按默认 benchmark 尺寸（out_ready=1）计算：P_OC1：30×3×(18+1)=1710；P_OC2：30×(18+2)+30×(18+1)=1170；P_OC3：30×(18+3)=630；P_OC3_TK2：30×(10+3)=390；P_OC3_TK3：30×(6+3)=270；P_OC3_TK5：30×(4+3)=210；P_OC3_TK9：30×(2+3)=150；P_OC2_TK2：30×(10+2+10+1)=690；P_OC3_TK2_OVL：30×10+3=303（EMIT 与下一组 CALC 重叠，只多出尾组 3 拍）。全部与实测值逐一吻合（模型按 out_ready=1 计；反压用例 C03/C06/C07 在其余 8 个配置上的多数帧会因停顿而比模型值更长，C07 帧 2 无停顿、等于模型值，见各配置 sim.log；P_OC3_TK2_OVL 的 C03/C06/C07 仍是 303 拍）。</p>
 <p>lab2_2 这组候选的帕累托前沿是 <b>{front22_s}</b>，面积最小的是 {min_area22_txt}，速度最快的是 {best_cyc_txt}。P_OC 并行对面积基本是线性的：P_K=1 时每加一路约多 1,974.4 µm²（P_OC1→2 多 1,811.4，P_OC2→3 多 2,137.3），P_K=2 时约多 4,973.9 µm²；周期按组数 G=⌈OUT_C/P_OC⌉ 往下走（1710→1170→630），达不到理想的 1/P_OC；P_OC=2 略亏，因为 OUT_C=3 除不尽，余下那一组只有 1 个通道在干活。P_K 抽头并行把周期从 390 按 ⌈9/P_K⌉ 阶梯压到 270、210、150，代价是乘法器和权重读端口成倍增加；同时展平抽头解码（tbase+j 的除/模运算）与每拍最多 P_K 深的乘加链把 10 ns 下的时序裕量压得很紧：P_OC3 还有 2.273 ns，P_OC3_TK2 只剩 0.521 ns，P_OC3_TK3 是 0.002 ns，P_OC3_TK5/TK9 直接 0.000 ns，P_OC2_TK2 也只有 0.005 ns。双缓冲重叠（OVL）是这组实验里最划算的一步：只多了一组累加器 bank 和少量控制，就把 3 拍 EMIT 藏进下一组 CALC，周期从 390 降到 303（−22.3%），面积只涨 10%。实际选型可以按场景来：预算紧就选 P_OC1/P_OC2，想要均衡就选 P_OC3_TK2_OVL（303 周期、33,151.4 µm²），确实缺吞吐再考虑 P_OC3_TK3/TK5；P_OC3_TK9 最快（150 周期），但面积 95,090.1 µm²（+569.73%），只在对吞吐极敏感时值得。P_K≥3 后关键路径已经顶到 10 ns 的边（P_K=2 的配置 slack 也都不到 0.53 ns），想继续提速得把展平解码改简单、把累加链改平衡加法树或插流水级；另外这里只比较了面积和周期，没有提取功耗，选型时还要看实际功耗预算。</p>
 
 <h2 class="pb">4. 交付物、验证与复现</h2>
@@ -424,7 +424,6 @@ RUN=$(ls -t build/sim/xrun | head -1)     # 取本次生成的最新运行目录
 make dse SIM_SUMMARY=build/sim/xrun/$RUN/summary.json DSE_ARGS='--name pipe-fwd'
 # 其它配置：先备份现有 verilog/，用 lab2_1/configs/&lt;cfg&gt;/rtl/ 的 9 个 .v 覆盖 verilog/，
 # 再依次重新执行 make xrun、RUN=$(ls -t build/sim/xrun | head -1) 与 make dse（--name 改为 &lt;cfg&gt;）
-# （iter-mul* 还需同步 ex_stage.v 的 MUL_BITS 与 pipeline.v 的实例化覆盖）
 
 # lab2_2：用最终 conv_accel.v（P_OC=1）覆盖 src/conv_accel.v
 cd ~/ai-design-2026/lab2/lab2_2
