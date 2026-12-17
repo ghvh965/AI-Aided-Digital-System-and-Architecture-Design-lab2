@@ -1,7 +1,7 @@
 Clean-room reproduction of FINAL submitted lab2_2 RTL
 =====================================================
 Date (UTC): 2026-12-16
-Node: s2400012891@10.129.70.17 -p 11136
+Node: xlab-user@xlab-host -p 11136
 Scratch dir on node: ~/vfy_clean22 (fresh, created with rm -rf + mkdir)
 Main lab2_2 and lab2_1 untouched (read-only copies only).
 Final RTL source: local C:\Users\DELL\Documents\Qoder\2026-12-16\347c81ab\lab2\lab2_2\src\conv_accel.v
@@ -10,7 +10,7 @@ Final RTL source: local C:\Users\DELL\Documents\Qoder\2026-12-16\347c81ab\lab2\l
 1. Commands executed
 -------------------
 # Fresh scratch + copy given files from node main lab2_2
-ssh -p 11136 s2400012891@10.129.70.17 'set -e; rm -rf ~/vfy_clean22; \
+ssh -p 11136 xlab-user@xlab-host 'set -e; rm -rf ~/vfy_clean22; \
   mkdir -p ~/vfy_clean22/src ~/vfy_clean22/run ~/vfy_clean22/dse; \
   cp ~/ai-design-2026/lab2/lab2_2/Makefile ~/vfy_clean22/Makefile; \
   cp ~/ai-design-2026/lab2/lab2_2/src/conv_accel_tb.sv ~/vfy_clean22/src/conv_accel_tb.sv; \
@@ -19,14 +19,14 @@ ssh -p 11136 s2400012891@10.129.70.17 'set -e; rm -rf ~/vfy_clean22; \
   chmod -R u+rwX ~/vfy_clean22'
 
 # Copy final submitted RTL from local workspace to scratch
-scp -P 11136 lab2/lab2_2/src/conv_accel.v s2400012891@10.129.70.17:~/vfy_clean22/src/conv_accel.v
+scp -P 11136 lab2/lab2_2/src/conv_accel.v xlab-user@xlab-host:~/vfy_clean22/src/conv_accel.v
 
 # Run simulation
-ssh -p 11136 s2400012891@10.129.70.17 'source /etc/profile.d/eda.sh >/dev/null 2>&1; \
+ssh -p 11136 xlab-user@xlab-host 'source /etc/profile.d/eda.sh >/dev/null 2>&1; \
   cd ~/vfy_clean22 && timeout 200 make xrun 2>&1 | tail -25'
 
 # Fetch full simulator log
-ssh -p 11136 s2400012891@10.129.70.17 'cat ~/vfy_clean22/build/xrun/sim.log' \
+ssh -p 11136 xlab-user@xlab-host 'cat ~/vfy_clean22/build/xrun/sim.log' \
   2>&1 | grep -v "post-quantum\|vulnerable\|upgraded" | grep -v warning > sim.log
 # sim_raw.log = same ssh cat without the "grep -v warning" filter (111 lines vs 108)
 

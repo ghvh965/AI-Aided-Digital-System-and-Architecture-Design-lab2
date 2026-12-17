@@ -1,8 +1,8 @@
 Clean-room reproduction check for lab2_2 (convolution accelerator)
 ===================================================================
 Date (UTC): 2026-12-16
-Node: s2400012891@10.129.70.17:11136
-Node scratch dir: ~/var_clean22  (/home/s2400012891/var_clean22)
+Node: xlab-user@xlab-host:11136
+Node scratch dir: ~/var_clean22  (/home/xlab-user/var_clean22)
 Main lab dirs were NOT modified (local lab2/lab2_2, node ~/ai-design-2026/lab2/lab2_2, lab2_1 untouched).
 No git commands were run.
 
@@ -31,7 +31,7 @@ var_clean22/
 3. Commands executed
 --------------------
 # Step 1: build clean room from original lab tree (untouched files only)
-timeout 60 ssh -p 11136 -o BatchMode=yes s2400012891@10.129.70.17 \
+timeout 60 ssh -p 11136 -o BatchMode=yes xlab-user@xlab-host \
   'rm -rf ~/var_clean22 && mkdir -p ~/var_clean22/src ~/var_clean22/run ~/var_clean22/dse \
    && cp ~/ai-design-2026/lab2/lab2_2/Makefile ~/var_clean22/ \
    && cp ~/ai-design-2026/lab2/lab2_2/src/conv_accel_tb.sv ~/var_clean22/src/ \
@@ -41,10 +41,10 @@ timeout 60 ssh -p 11136 -o BatchMode=yes s2400012891@10.129.70.17 \
 # Step 2: overlay ONLY the submitted conv_accel.v (P_OC=1)
 scp -P 11136 -o BatchMode=yes \
   "C:/Users/DELL/Documents/Qoder/2026-12-16/347c81ab/results/lab2_2/rtl_P_OC1/conv_accel.v" \
-  s2400012891@10.129.70.17:~/var_clean22/src/conv_accel.v
+  xlab-user@xlab-host:~/var_clean22/src/conv_accel.v
 
 # Step 3: full public suite
-timeout 240 ssh -p 11136 -o BatchMode=yes s2400012891@10.129.70.17 \
+timeout 240 ssh -p 11136 -o BatchMode=yes xlab-user@xlab-host \
   'source /etc/profile.d/eda.sh >/dev/null 2>&1; cd ~/var_clean22 && timeout 200 make xrun 2>&1 | tail -25'
 
 # Step 4: save evidence
@@ -52,11 +52,11 @@ timeout 60 ssh ... 'cat ~/var_clean22/build/xrun/sim.log' | grep -v -i warning >
 
 4. sha256 of clean-room files on node (after overlay)
 -----------------------------------------------------
-760e008effed8e5d1971e1044eb133be91bd6ffb10c91f79ddd0ff16eb6337f4  /home/s2400012891/var_clean22/src/conv_accel.v
-1d3a1c727dbca0bf558ed2532de3a9be40818a88e40281815c2e0c22d5f1803b  /home/s2400012891/var_clean22/src/conv_accel_tb.sv
-85bc6f878fa57607ecb844f2f79c12251d2f3103b1e8beef491776ee21dbe9cd  /home/s2400012891/var_clean22/run/conv.f
-a9f2486047505aa661de9633af32499ea0c9d00ba7ed7af6d941bba0c3429e0a  /home/s2400012891/var_clean22/dse/rtl.f
-11a14b2dd4305155dfe8728590da8d9d58061768da96f46577acf2c48b1a921b  /home/s2400012891/var_clean22/Makefile
+760e008effed8e5d1971e1044eb133be91bd6ffb10c91f79ddd0ff16eb6337f4  /home/xlab-user/var_clean22/src/conv_accel.v
+1d3a1c727dbca0bf558ed2532de3a9be40818a88e40281815c2e0c22d5f1803b  /home/xlab-user/var_clean22/src/conv_accel_tb.sv
+85bc6f878fa57607ecb844f2f79c12251d2f3103b1e8beef491776ee21dbe9cd  /home/xlab-user/var_clean22/run/conv.f
+a9f2486047505aa661de9633af32499ea0c9d00ba7ed7af6d941bba0c3429e0a  /home/xlab-user/var_clean22/dse/rtl.f
+11a14b2dd4305155dfe8728590da8d9d58061768da96f46577acf2c48b1a921b  /home/xlab-user/var_clean22/Makefile
 
 5. sha256 of original given files
 ---------------------------------

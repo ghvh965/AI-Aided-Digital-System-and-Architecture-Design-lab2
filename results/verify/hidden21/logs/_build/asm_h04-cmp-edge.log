@@ -1,2 +1,2 @@
-COMMAND: ['/opt/eda/Mentor/aok_cal_2022.3_17.8/pkgs/icv_python/asp/bin/python3.8', '/home/s2400012891/vfy_hidden21/tools/assemble.py', '/home/s2400012891/vfy_hidden21/progs/h04-cmp-edge.s', '--output', '/home/s2400012891/vfy_hidden21/build_hidden/progs_mem/h04-cmp-edge.mem']
-Assembled h04-cmp-edge.s -> /home/s2400012891/vfy_hidden21/build_hidden/progs_mem/h04-cmp-edge.mem (24 words)
+COMMAND: ['/opt/eda/Mentor/aok_cal_2022.3_17.8/pkgs/icv_python/asp/bin/python3.8', '/home/xlab-user/vfy_hidden21/tools/assemble.py', '/home/xlab-user/vfy_hidden21/progs/h04-cmp-edge.s', '--output', '/home/xlab-user/vfy_hidden21/build_hidden/progs_mem/h04-cmp-edge.mem']
+Assembled h04-cmp-edge.s -> /home/xlab-user/vfy_hidden21/build_hidden/progs_mem/h04-cmp-edge.mem (24 words)

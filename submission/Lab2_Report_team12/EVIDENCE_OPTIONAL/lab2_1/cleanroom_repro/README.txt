@@ -1,9 +1,9 @@
 lab2_1 clean-room reproduction check (student submission rtl_pipe-fwd)
 =====================================================================
 Date: 2026-12-16 (UTC run timestamp 20261216T125414Z)
-Remote node: s2400012891@10.129.70.17 -p 11136 (passwordless ssh)
-Node scratch: /home/s2400012891/var_clean21
-Node run dir: /home/s2400012891/var_clean21/build/sim/xrun/cleanroom_20261216T125414Z_4a508117
+Remote node: xlab-user@xlab-host -p 11136 (passwordless ssh)
+Node scratch: /home/xlab-user/var_clean21
+Node run dir: /home/xlab-user/var_clean21/build/sim/xrun/cleanroom_20261216T125414Z_4a508117
 
 RESULT
 ------
@@ -16,7 +16,7 @@ cases.csv byte-identical to baseline cases.csv: True (diff exit 0)
 
 Clean-room layout (node: ~/var_clean21/)
 -----------------------------------------
-~ = /home/s2400012891
+~ = /home/xlab-user
 ~/var_clean21/
   run/           copied from ~/ai-design-2026/lab2/lab2_1/run           (given, original)
   dse/           copied from ~/ai-design-2026/lab2/lab2_1/dse           (given, original; rtl.f unmodified)
@@ -51,7 +51,7 @@ COMMANDS EXECUTED
 2) Overlay six student modules (local -> node):
    cd results/lab2_1/rtl_pipe-fwd
    scp -P 11136 pipeline.v if_stage.v id_stage.v ex_stage.v mem_stage.v wb_stage.v \
-       s2400012891@10.129.70.17:~/var_clean21/verilog/
+       xlab-user@xlab-host:~/var_clean21/verilog/
 
 3) Verify tree: `ls -1 ~/var_clean21/verilog/*.v | wc -l` -> 9 (exactly the 9 expected).
    `diff ~/var_clean21/dse/rtl.f ~/ai-design-2026/lab2/lab2_1/dse/rtl.f` -> identical.
@@ -71,7 +71,7 @@ COMMANDS EXECUTED
      [PASS] strlenw.s cycles=475 instructions=105 CPI=4.523810
      ALL TEST CASES PASSED (56/56)
      Mean CPI (56 equally weighted cases): 3.160133088
-     Summary: /home/s2400012891/var_clean21/build/sim/xrun/cleanroom_20261216T125414Z_4a508117/summary.json
+     Summary: /home/xlab-user/var_clean21/build/sim/xrun/cleanroom_20261216T125414Z_4a508117/summary.json
 
 5) Evidence pulled via ssh cat (filtered) into this directory:
    summary.json  (66,222 bytes; 56 cases, all_passed=true, mean_cpi=3.160133088038037)

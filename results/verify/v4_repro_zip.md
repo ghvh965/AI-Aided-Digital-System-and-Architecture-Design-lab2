@@ -1,7 +1,7 @@
 # v4 Repro from Final Submission ZIP — Lab 2 (team 12)
 
 Date: 2026-12-16 (UTC). Workspace: `C:\Users\DELL\Documents\Qoder\2026-12-16\347c81ab`
-Node: `ssh -p 11136 -o BatchMode=yes s2400012891@10.129.70.17`; fresh scratch dirs `~/v4_zip22` and `~/v4_zip21` created for this run.
+Node: `ssh -p 11136 -o BatchMode=yes xlab-user@xlab-host`; fresh scratch dirs `~/v4_zip22` and `~/v4_zip21` created for this run.
 All EDA commands on the node were prefixed with `source /etc/profile.d/eda.sh >/dev/null 2>&1;`.
 No git commands were run; main lab dirs (`~/ai-design-2026/lab2/**`) were not modified.
 
@@ -66,11 +66,11 @@ Support filelists also match MANIFEST:
 
 On-node hashes after setup:
 ```
-760e008effed8e5d1971e1044eb133be91bd6ffb10c91f79ddd0ff16eb6337f4  /home/s2400012891/v4_zip22/src/conv_accel.v
-11a14b2dd4305155dfe8728590da8d9d58061768da96f46577acf2c48b1a921b  /home/s2400012891/v4_zip22/Makefile
-1d3a1c727dbca0bf558ed2532de3a9be40818a88e40281815c2e0c22d5f1803b  /home/s2400012891/v4_zip22/src/conv_accel_tb.sv
-85bc6f878fa57607ecb844f2f79c12251d2f3103b1e8beef491776ee21dbe9cd  /home/s2400012891/v4_zip22/run/conv.f
-a9f2486047505aa661de9633af32499ea0c9d00ba7ed7af6d941bba0c3429e0a  /home/s2400012891/v4_zip22/dse/rtl.f
+760e008effed8e5d1971e1044eb133be91bd6ffb10c91f79ddd0ff16eb6337f4  /home/xlab-user/v4_zip22/src/conv_accel.v
+11a14b2dd4305155dfe8728590da8d9d58061768da96f46577acf2c48b1a921b  /home/xlab-user/v4_zip22/Makefile
+1d3a1c727dbca0bf558ed2532de3a9be40818a88e40281815c2e0c22d5f1803b  /home/xlab-user/v4_zip22/src/conv_accel_tb.sv
+85bc6f878fa57607ecb844f2f79c12251d2f3103b1e8beef491776ee21dbe9cd  /home/xlab-user/v4_zip22/run/conv.f
+a9f2486047505aa661de9633af32499ea0c9d00ba7ed7af6d941bba0c3429e0a  /home/xlab-user/v4_zip22/dse/rtl.f
 ```
 
 Command (node):
@@ -158,7 +158,7 @@ Verbatim tail (full capture in `results\verify\v4_repro_zip\lab2_1_sim_tail.log`
 [PASS] strlenw.s cycles=475 instructions=105 CPI=4.523810
 ALL TEST CASES PASSED (56/56)
 Mean CPI (56 equally weighted cases): 3.160133088
-Summary: /home/s2400012891/v4_zip21/build/sim/xrun/v4zip_20261216T140436Z_a0547e93/summary.json
+Summary: /home/xlab-user/v4_zip21/build/sim/xrun/v4zip_20261216T140436Z_a0547e93/summary.json
 ```
 
 Pulled to `results\verify\v4_repro_zip\lab2_1_summary.json` and `results\verify\v4_repro_zip\lab2_1_cases.csv`.
@@ -197,7 +197,7 @@ RUN=$(ls -t build/sim/xrun | head -1)
 yields `RUN=v4zip_20261216T140436Z_a0547e93` (a directory; `ls -t` lists the fresh run dir), and:
 ```
 ls -l build/sim/xrun/$RUN/summary.json
--rw-rw----+ 1 s2400012891 s2400012891 65823 Dec 16 14:05 build/sim/xrun/v4zip_20261216T140436Z_a0547e93/summary.json
+-rw-rw----+ 1 xlab-user xlab-user 65823 Dec 16 14:05 build/sim/xrun/v4zip_20261216T140436Z_a0547e93/summary.json
 ```
 `make -n dse SIM_SUMMARY=build/sim/xrun/$RUN/summary.json DSE_ARGS='--name pipe-fwd'` expands (Makefile `dse` target wraps `SIM_SUMMARY` as `--sim-summary "$(SIM_SUMMARY)"` and appends `DSE_ARGS`) to:
 ```
@@ -229,7 +229,7 @@ No-synth validation (b) — `read_simulation` preflight on the actual produced s
 read_simulation OK: mean_cpi=3.160133088038037
 rtl_fingerprint=06bee11447dc0457193e410df346667cfe98c5561646fbc68b22baf4eff7bb0d
 validation_fingerprint=bedbd8b4b8569f295087aafaed367ce0ee30e0c5a8d8eb9b51d6b24cbe152b67
-path=/home/s2400012891/v4_zip21/build/sim/xrun/v4zip_20261216T140436Z_a0547e93/summary.json
+path=/home/xlab-user/v4_zip21/build/sim/xrun/v4zip_20261216T140436Z_a0547e93/summary.json
 num rtl_files=9
 ```
 All `read_simulation` checks pass (schema_version 1, full_suite, all_passed, test_count 56, eligible_for_comparison, rtl_fingerprint, input_files, validation_fingerprint, validation_inputs, 56 case rows, recomputed mean).
@@ -237,10 +237,10 @@ All `read_simulation` checks pass (schema_version 1, full_suite, all_passed, tes
 No-synth validation (c) — full pre-synthesis pipeline with a stub genus executable (`/bin/false`, instant exit, no synthesis):
 ```
 cd ~/v4_zip21 && RUN=$(ls -t build/sim/xrun | head -1) && timeout 180 python3 dse/dse.py run --sim-summary "build/sim/xrun/$RUN/summary.json" --name pipe-fwd --genus /bin/false
-Prepared library: /home/s2400012891/v4_zip21/build/dse/lib/aiarch_lab2_1.lib
-Run directory: /home/s2400012891/v4_zip21/build/dse/runs/pipe-fwd_20261216T140631Z_4a903734
+Prepared library: /home/xlab-user/v4_zip21/build/dse/lib/aiarch_lab2_1.lib
+Run directory: /home/xlab-user/v4_zip21/build/dse/runs/pipe-fwd_20261216T140631Z_4a903734
 DSE failed: Genus did not finish successfully; inspect genus.log
-Reports: /home/s2400012891/v4_zip21/build/dse/runs/pipe-fwd_20261216T140631Z_4a903734
+Reports: /home/xlab-user/v4_zip21/build/dse/runs/pipe-fwd_20261216T140631Z_4a903734
 exit=1
 ```
 The generated run dir contains the full pre-synthesis artifact set (`inputs/verilog/*.v` 9 files, `inputs/sys_defs.vh`, `inputs/dse`, `compilation_unit.sv`, `config.tcl`, `core_area.v`, `ideal_clock.sdc`, `synth_area.tcl`, `rtl.f`, `library_manifest.json`, `run_manifest.json`, `simulation_summary.json`, `summary.json`, `summary.csv`, `genus.log`), and its `summary.json` shows:

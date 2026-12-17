@@ -28,11 +28,11 @@ Starting vcs inline pass...
 recompiling module conv_accel_case
 recompiling module conv_accel_tb
 Both modules done.
-make[1]: Entering directory '/home/s2400012891/vfy_vcs22/build/vcs/csrc'
+make[1]: Entering directory '/home/xlab-user/vfy_vcs22/build/vcs/csrc'
 rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
-if [ -x /home/s2400012891/vfy_vcs22/build/vcs/simv ]; then chmod a-x /home/s2400012891/vfy_vcs22/build/vcs/simv; \
+if [ -x /home/xlab-user/vfy_vcs22/build/vcs/simv ]; then chmod a-x /home/xlab-user/vfy_vcs22/build/vcs/simv; \
 fi
-g++  -o /home/s2400012891/vfy_vcs22/build/vcs/simv      -rdynamic  -Wl,-rpath='$ORIGIN'/simv.daidir \
+g++  -o /home/xlab-user/vfy_vcs22/build/vcs/simv      -rdynamic  -Wl,-rpath='$ORIGIN'/simv.daidir \
 -Wl,-rpath=./simv.daidir -Wl,-rpath=/opt/eda/Synopsys/vcs/Q-2020.03-SP2-7/linux64/lib \
 -L/opt/eda/Synopsys/vcs/Q-2020.03-SP2-7/linux64/lib  -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 \
 objs/amcQw_d.o   _96486_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o \
@@ -40,6 +40,6 @@ rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o          -lvirsim -lerrorinf -lsnpsma
 -lvfs    -lvcsnew -lsimprofile -luclinative /opt/eda/Synopsys/vcs/Q-2020.03-SP2-7/linux64/lib/vcs_tls.o \
 -Wl,-whole-archive  -lvcsucli    -Wl,-no-whole-archive          /opt/eda/Synopsys/vcs/Q-2020.03-SP2-7/linux64/lib/vcs_save_restore_new.o \
 -ldl  -lc -lm -lpthread -ldl 
-/home/s2400012891/vfy_vcs22/build/vcs/simv up to date
-make[1]: Leaving directory '/home/s2400012891/vfy_vcs22/build/vcs/csrc'
+/home/xlab-user/vfy_vcs22/build/vcs/simv up to date
+make[1]: Leaving directory '/home/xlab-user/vfy_vcs22/build/vcs/csrc'
 CPU time: 1.191 seconds to compile + .969 seconds to elab + .167 seconds to link

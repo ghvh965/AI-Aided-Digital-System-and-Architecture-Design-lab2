@@ -67,7 +67,7 @@ The tree is safe to commit after (a) excluding the two duplicate `extracted/` di
 ### Secrets scan (untracked + modified text files, 969 text files scanned, 27 binary skipped)
 - **0 real secrets.** Filename scan (`.env`, `id_rsa*`, `id_ed25519*`, `*.pem/.p12/.pfx/.key`, `credentials*`, `token.json`, `.netrc`, `htpasswd`): 0 hits.
 - 12 regex matches are self-references in audit docs documenting the scan patterns: `results/verify/git_final_audit.md:179`, `results/verify/v3_git.md:111`, `results/verify/v3_zip.md:166`, `results/verify/v4_zip.md:240` (benign).
-- ssh hits: `git@github.com:ghvh965` (remote URL; expected) in `report/notes/git_inventory.md` and 5 verify `.md` files. Internal student node `s2400012891@10.129.70.17` (passwordless, no key material) appears in notes/READMEs as previously documented — not a secret.
+- ssh hits: `git@github.com:ghvh965` (remote URL; expected) in `report/notes/git_inventory.md` and 5 verify `.md` files. Internal student node `xlab-user@xlab-host` (passwordless, no key material) appears in notes/READMEs as previously documented — not a secret.
 
 ---
 

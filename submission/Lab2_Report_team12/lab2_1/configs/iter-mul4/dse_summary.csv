@@ -1,2 +1,2 @@
 name,status,cell_count,cell_area_um2,worst_slack_ns,timing_met,clock_period_ns,mean_cpi,eligible,rtl_fingerprint,comparison_fingerprint,run_directory
-iter-mul4,ok,31775,143467.196,19.356,True,30.0,4.228927324313173,True,e16bc1f7d141c1a63f8c6c1e343bc58674c4ec189f1e88b3eadf029c41b784b5,93bc617972ec7ed8107d6d33767297c5fc3ff5a202b526f07903b3e59f45b085,/home/s2400012891/var_mulsw2/build/dse/runs/iter-mul4_20261216T131806Z_e688bbbc
+iter-mul4,ok,31775,143467.196,19.356,True,30.0,4.228927324313173,True,e16bc1f7d141c1a63f8c6c1e343bc58674c4ec189f1e88b3eadf029c41b784b5,93bc617972ec7ed8107d6d33767297c5fc3ff5a202b526f07903b3e59f45b085,/home/xlab-user/var_mulsw2/build/dse/runs/iter-mul4_20261216T131806Z_e688bbbc

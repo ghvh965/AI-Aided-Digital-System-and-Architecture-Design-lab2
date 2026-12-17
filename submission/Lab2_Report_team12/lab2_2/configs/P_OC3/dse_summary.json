@@ -13,7 +13,7 @@
     "PAD": 1
   },
   "clock_period_ns": 10.0,
-  "run_directory": "/home/s2400012891/ai-design-2026/lab2/lab2_2/build/dse/runs/P_OC3_20261216T124753Z_82e1ef2f",
+  "run_directory": "/home/xlab-user/ai-design-2026/lab2/lab2_2/build/dse/runs/P_OC3_20261216T124753Z_82e1ef2f",
   "library_reused": true,
   "functional_test": "not_run_by_dse",
   "mapped_top": "conv_accel_IN_H5_IN_W6_IN_C2_OUT_C3_K_H3_K_W3_STRIDE1_PAD1",

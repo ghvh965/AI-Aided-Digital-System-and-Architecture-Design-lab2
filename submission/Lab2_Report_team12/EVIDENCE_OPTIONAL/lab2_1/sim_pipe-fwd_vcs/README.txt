@@ -11,10 +11,10 @@ RTL fingerprint: 06bee11447dc0457193e410df346667cfe98c5561646fbc68b22baf4eff7bb0
 Validation fingerprint: identical to xrun baseline run
 
 Node run directory:
-  /home/s2400012891/var_vcs1/build/sim/vcs/vcscheck_20261216T124742Z_29e9a5df
+  /home/xlab-user/var_vcs1/build/sim/vcs/vcscheck_20261216T124742Z_29e9a5df
 
 Baseline RTL source: results/lab2_1/rtl_pipe-fwd/*.v (9 files) copied to
-  ~/var_vcs1/verilog/ on the XLAB node (10.129.70.17:11136).
+  ~/var_vcs1/verilog/ on the XLAB node (xlab-host:11136).
 
 Comparison with primary Cadence Xcelium run (results/lab2_1/sim_pipe-fwd/):
   xrun mean_cpi = 3.160133088038037

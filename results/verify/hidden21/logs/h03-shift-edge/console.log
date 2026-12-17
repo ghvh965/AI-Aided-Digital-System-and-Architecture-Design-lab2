@@ -1,4 +1,4 @@
-COMMAND: ['xrun', '-64bit', '-R', '-snapshot', 'hid', '-xmlibdirname', '/home/s2400012891/vfy_hidden21/build_hidden/xcelium.d', '-l', 'sim.log', '+program=program.mem', '+max_cycles=20000']
+COMMAND: ['xrun', '-64bit', '-R', '-snapshot', 'hid', '-xmlibdirname', '/home/xlab-user/vfy_hidden21/build_hidden/xcelium.d', '-l', 'sim.log', '+program=program.mem', '+max_cycles=20000']
 TOOL:	xrun(64)	21.09-s013: Started on Dec 16, 2026 at 13:38:50 UTC
 xrun(64): 21.09-s013: (c) Copyright 1995-2022 Cadence Design Systems, Inc.
 Loading snapshot worklib.hid:sv .................... Done

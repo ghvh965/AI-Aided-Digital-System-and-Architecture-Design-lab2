@@ -2,11 +2,12 @@
 # -*- coding: utf-8 -*-
 """Collect finished DSE synthesis artifacts from the XLAB node scratch dirs into local results/."""
 import json
+import os
 import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SSH = ["ssh", "-p", "11136", "-o", "BatchMode=yes", "s2400012891@10.129.70.17"]
+SSH = ["ssh", "-p", os.environ.get("XLAB_PORT", "11136"), "-o", "BatchMode=yes", os.environ.get("XLAB_TARGET", "xlab-user@xlab-host")]
 BAD = (b"post-quantum", b"vulnerable", b"upgraded")
 
 MAP = [

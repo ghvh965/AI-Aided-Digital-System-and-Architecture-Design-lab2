@@ -24,7 +24,7 @@
 | G-6 包内审计报告为陈旧快照；`audit_variants.md` 等未打包 | LOW | 两份 `audit_report.md` 末尾均追加 `Post-audit addendum (2026-12-16)`：lab2_1 说明 F-07 已解决（工作区 `pipeline.v` 恢复为 `03b0386f…` 基线，与 sim/dse 指纹一致）并说明 `golden_result` 本地镜像缺失；lab2_2 说明报告已写、9 个配置 DSE 全部完成且 timing-MET、F2 已由隐藏用例验证、F4 的「pending」声明被取代。`EVIDENCE_OPTIONAL/lab2_1/audit_variants.md`（50,020 B）与 `lab2_2/audit_variants.md`（32,939 B）已打包（与 `results/` 工作区同哈希；后者含 9/9 变体，「No SUSPECT variants」）；`difftest2/` 摘要已打包。 | **已修复（MET）**；残留：lab2_2 F3（`mapped.v/mapped.sdc/genus.log` 未归档）与 F4 正文旧措辞（由 addendum 明示取代）→ NOTE（R-7） |
 | G-7 悬空/包外引用 | LOW | `report/notes/lab21_case_cpi_analysis.md` 引用已删除；`results/lab2_1/sim_pipe-fwd_vcs` 改为包内 `EVIDENCE_OPTIONAL/lab2_1/sim_pipe-fwd_vcs` ✓；`difftest2_summary.md` ✓；`audit_variants.md` ✓；p12 `build_report.py`/`results/` 引用已删除；`configs/` 正文路径与 zip 结构一致。**残留**：§2.4「分析摘要见 `EVIDENCE_OPTIONAL/lab2_1/`」为目录级指针，该目录内无对应 CPI 分解分析文件（「约 30,078 拍等取指」「秩相关系数 0.997」仅存于工作区 `report/notes/lab21_case_cpi_analysis.md`，未打包）；§3.2 写 `configs/lab2_2/P_OC3_TK*`（工作区式前缀，zip 内为 `lab2_2/configs/P_OC3_TK*`）。 | **大部分修复（PARTIAL，LOW，R-4）** |
 | G-8 TK5/TK9 裕量 0 ps | NOTE | 报告已明写「P_OC3_TK5/TK9 直接 0.000 ns」「P_K≥3 后串行累加链已经顶到 10 ns 的边」。 | 已处理 |
-| G-9 账号/主机/GitHub | NOTE | 报告 §4.2 仍含 `ssh -p 11136 s2400012891@10.129.70.17`，§4.3 含 GitHub 仓库名。 | 未变（NOTE，R-8） |
+| G-9 账号/主机/GitHub | NOTE | 报告 §4.2 仍含 `ssh -p 11136 xlab-user@xlab-host`，§4.3 含 GitHub 仓库名。 | 未变（NOTE，R-8） |
 | G-10 lab2_1 无逐例原始文本日志 | NOTE | 仍为 `sim_summary.json` + `sim_cases.csv`（56 例逐例 status/cycles/instructions/cpi + 指纹），符合 `lab2_1/README.md:65` 点名的「完整仿真 `summary.json`」。 | 未变（NOTE，R-10） |
 | G-11 lab2_2 `architecture_params={}` | NOTE | 9/9 仍为 `{}`；参数由快照默认值体现（已核对 9/9 与报告表一致；`run_manifest.input_files` 的 `src/conv_accel.v` sha == 快照 sha 9/9）。 | 未变（NOTE，R-9） |
 | G-12 lab2_2 缓冲/复用与 AI 过程偏简 | NOTE | §3.2 新增「数据流与复用」整段（output-stationary、部分和驻留累加器、`xmem`/`wmem` 整帧常驻寄存器阵列 60 B+54 B、每拍共享 1 个输入读供 `P_OC` 路乘法复用、权重 `P_OC` 路读（TK 为 `P_K×P_OC`）、同权重在相邻空间位置重复使用、默认 CALC/EMIT 串行、OVL 双 bank 重叠）；§3.3 扩写 AI 过程（子 agent 首版 10/10、独立子 agent 逐条审 + Python 行为模型 5 几何×P_OC 1–4、2220 组随机参数、120 帧反压、40 次复位取消、VCS/洁净室、9 配置由来）。 | 已改进（满足） |
@@ -172,7 +172,7 @@
 - `DSE_AREA.md` §3/§4 把这些描述为运行目录内容；两处 README 的提交清单只点名 `summary.json/summary.csv`、`run_manifest.json`、`area.rpt/timing.rpt` 等；报告 §4.1 也未声称包含。不影响复现与判定，可按需补充或忽略。
 
 ### R-8 · NOTE（承接 G-9，隐私）· 报告与证据含个人节点账号/主机/GitHub 仓库
-- 报告 §4.2 含 `ssh -p 11136 s2400012891@10.129.70.17`，§4.3 含 GitHub 仓库名；`EVIDENCE_OPTIONAL/lab2_*/**/README.txt` 含节点路径。可选脱敏。
+- 报告 §4.2 含 `ssh -p 11136 xlab-user@xlab-host`，§4.3 含 GitHub 仓库名；`EVIDENCE_OPTIONAL/lab2_*/**/README.txt` 含节点路径。可选脱敏。
 
 ### R-9 · NOTE（承接 G-11）· lab2_2 `architecture_params` 均为 `{}`
 - 参数以 RTL 快照默认值记录（9/9 与报告表核对一致，`run_manifest.input_files` 记 sha）；可复现性不受影响。可选：在 `lab2_2/configs/README.txt` 列「配置名 ↔ sha256 ↔ P_OC/P_K ↔ 三帧平均 ↔ 面积」。

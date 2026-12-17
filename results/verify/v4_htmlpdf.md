@@ -153,7 +153,7 @@ PDF：12 页，A4（594.96 × 841.92 pt），无加密，元数据 title = `Lab 
 - 实际命令行（PDF 文本原样）：
 
 ```
-ssh -p 11136 s2400012891@10.129.70.17
+ssh -p 11136 xlab-user@xlab-host
 source /etc/profile.d/eda.sh          # 提供 xrun / VCS(可用 license) / Genus / python3
 cd ~/ai-design-2026/lab2/lab2_1
 make xrun                              # 期望 ALL TEST CASES PASSED (56/56)，随后一行 Mean CPI (56 equally

@@ -10,7 +10,7 @@ RTL snapshot   : results/lab2_2/rtl_P_OC1_check/conv_accel.v
                  (copy of lab2/lab2_2/src/conv_accel.v with the single line
                  "parameter integer P_OC = 1"; md5 582205296e70ebe1c4a5154a37bf8c88)
 Testbench      : lab2/lab2_2/src/conv_accel_tb.sv (public, unmodified copy)
-Remote scratch : ~/var_vcs22 on s2400012891@10.129.70.17:11136
+Remote scratch : ~/var_vcs22 on xlab-user@xlab-host:11136
 Simulator      : Synopsys VCS Q-2020.03-SP2-7_Full64
 Command        : source /etc/profile.d/eda.sh
                  cd ~/var_vcs22 && make vcs

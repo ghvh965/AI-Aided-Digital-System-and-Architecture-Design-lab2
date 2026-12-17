@@ -33,6 +33,6 @@ load-use bubble added no correctness value, only a wasted cycle per load-consume
   No case fails or regresses.
 
 ## Reproduction
-Node scratch: `/home/s2400012891/var_nohaz/` (run dir
+Node scratch: `/home/xlab-user/var_nohaz/` (run dir
 `build/sim/xrun/nohaz_20261216T125121Z_f26fe854/`). Local results:
 `results/lab2_1/sim_pipe-nohaz/summary.json` and `cases.csv`.

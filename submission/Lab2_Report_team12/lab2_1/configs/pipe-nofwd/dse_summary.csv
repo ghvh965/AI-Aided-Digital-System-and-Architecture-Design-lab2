@@ -1,2 +1,2 @@
 name,status,cell_count,cell_area_um2,worst_slack_ns,timing_met,clock_period_ns,mean_cpi,eligible,rtl_fingerprint,comparison_fingerprint,run_directory
-pipe-nofwd,ok,33604,148890.615,19.931,True,30.0,3.5458507843832296,True,bb091cd690826e367a2aae03254a9736949ea0034fb51906524940d88841214d,93bc617972ec7ed8107d6d33767297c5fc3ff5a202b526f07903b3e59f45b085,/home/s2400012891/ai-design-2026/lab2/lab2_1/build/dse/runs/pipe-nofwd_20261216T124409Z_c8f21f61
+pipe-nofwd,ok,33604,148890.615,19.931,True,30.0,3.5458507843832296,True,bb091cd690826e367a2aae03254a9736949ea0034fb51906524940d88841214d,93bc617972ec7ed8107d6d33767297c5fc3ff5a202b526f07903b3e59f45b085,/home/xlab-user/ai-design-2026/lab2/lab2_1/build/dse/runs/pipe-nofwd_20261216T124409Z_c8f21f61

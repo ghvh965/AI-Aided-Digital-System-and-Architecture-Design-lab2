@@ -3,10 +3,10 @@ created_utc: 20261216T125248Z
 programs: 20
 variants: base, nofwd, mul8, mul1
 compile:
-  base     status=OK seconds=0.62 log=/home/s2400012891/var_diff1/base/compile.log
-  nofwd    status=OK seconds=0.67 log=/home/s2400012891/var_diff1/nofwd/compile.log
-  mul8     status=OK seconds=0.67 log=/home/s2400012891/var_diff1/mul8/compile.log
-  mul1     status=OK seconds=0.67 log=/home/s2400012891/var_diff1/mul1/compile.log
+  base     status=OK seconds=0.62 log=/home/xlab-user/var_diff1/base/compile.log
+  nofwd    status=OK seconds=0.67 log=/home/xlab-user/var_diff1/nofwd/compile.log
+  mul8     status=OK seconds=0.67 log=/home/xlab-user/var_diff1/mul8/compile.log
+  mul1     status=OK seconds=0.67 log=/home/xlab-user/var_diff1/mul1/compile.log
 
 per-variant totals:
   nofwd    programs=20 matched=20 mismatched=0 base_errors=0

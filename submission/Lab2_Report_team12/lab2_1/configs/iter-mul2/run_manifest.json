@@ -81,8 +81,8 @@
   "runner_sha256": "0bcf27db4837312142164d1cad92e6ed975f2c60076f2c3f3e957036006fcb86",
   "comparison_fingerprint": "93bc617972ec7ed8107d6d33767297c5fc3ff5a202b526f07903b3e59f45b085",
   "simulation_summary": {
-    "path": "/home/s2400012891/var_mul2b/build/sim/xrun/mul2_20261216T125443Z_596c5e39/summary.json",
-    "sha256": "3fe3854e582e5f348aa182a8fd83dfa3c3d230bda2525ef4c1b227aa9fa1d912",
+    "path": "/home/xlab-user/var_mul2b/build/sim/xrun/mul2_20261216T125443Z_596c5e39/summary.json",
+    "sha256": "c8fade30109087a27d1fae072fd8bcc1d660b9e3ed21b6d438a7a34df8a70cc5",
     "validation_fingerprint": "bedbd8b4b8569f295087aafaed367ce0ee30e0c5a8d8eb9b51d6b24cbe152b67"
   }
 }

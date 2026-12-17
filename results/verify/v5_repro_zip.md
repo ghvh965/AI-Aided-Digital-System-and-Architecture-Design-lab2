@@ -1,7 +1,7 @@
 # v5 Final Reproduction from Submission ZIP — Lab 2 (team 12)
 
 Date: 2026-12-16 (UTC). Workspace: `C:\Users\DELL\Documents\Qoder\2026-12-16\347c81ab`
-Node: `ssh -p 11136 -o BatchMode=yes s2400012891@10.129.70.17`; fresh scratch dirs `~/v5_zip22` and `~/v5_zip21` created for this run.
+Node: `ssh -p 11136 -o BatchMode=yes xlab-user@xlab-host`; fresh scratch dirs `~/v5_zip22` and `~/v5_zip21` created for this run.
 All EDA commands on the node were prefixed with `source /etc/profile.d/eda.sh >/dev/null 2>&1;`.
 No git commands were run; main lab dirs (`~/ai-design-2026/lab2/**`) were not modified.
 
@@ -71,11 +71,11 @@ All other README content unchanged (diff against `results/verify/v4_repro_zip/ex
 
 On-node hashes after setup:
 ```
-760e008effed8e5d1971e1044eb133be91bd6ffb10c91f79ddd0ff16eb6337f4  /home/s2400012891/v5_zip22/src/conv_accel.v
-11a14b2dd4305155dfe8728590da8d9d58061768da96f46577acf2c48b1a921b  /home/s2400012891/v5_zip22/Makefile
-1d3a1c727dbca0bf558ed2532de3a9be40818a88e40281815c2e0c22d5f1803b  /home/s2400012891/v5_zip22/src/conv_accel_tb.sv
-85bc6f878fa57607ecb844f2f79c12251d2f3103b1e8beef491776ee21dbe9cd  /home/s2400012891/v5_zip22/run/conv.f
-a9f2486047505aa661de9633af32499ea0c9d00ba7ed7af6d941bba0c3429e0a  /home/s2400012891/v5_zip22/dse/rtl.f
+760e008effed8e5d1971e1044eb133be91bd6ffb10c91f79ddd0ff16eb6337f4  /home/xlab-user/v5_zip22/src/conv_accel.v
+11a14b2dd4305155dfe8728590da8d9d58061768da96f46577acf2c48b1a921b  /home/xlab-user/v5_zip22/Makefile
+1d3a1c727dbca0bf558ed2532de3a9be40818a88e40281815c2e0c22d5f1803b  /home/xlab-user/v5_zip22/src/conv_accel_tb.sv
+85bc6f878fa57607ecb844f2f79c12251d2f3103b1e8beef491776ee21dbe9cd  /home/xlab-user/v5_zip22/run/conv.f
+a9f2486047505aa661de9633af32499ea0c9d00ba7ed7af6d941bba0c3429e0a  /home/xlab-user/v5_zip22/dse/rtl.f
 ```
 
 Command (node):
@@ -180,7 +180,7 @@ Verbatim tail (full capture 3,683 B in `results\verify\v5_repro_zip\lab2_1_full.
 [PASS] strlenw.s cycles=475 instructions=105 CPI=4.523810
 ALL TEST CASES PASSED (56/56)
 Mean CPI (56 equally weighted cases): 3.160133088
-Summary: /home/s2400012891/v5_zip21/build/sim/xrun/v5zip_20261216T141838Z_335bf379/summary.json
+Summary: /home/xlab-user/v5_zip21/build/sim/xrun/v5zip_20261216T141838Z_335bf379/summary.json
 PY_EXIT=0
 ```
 
@@ -198,8 +198,8 @@ top-level diffs new vs zip excluding created_utc/run_directory: ['cases']  (only
 cases new vs ref: n=56/56 identical_ignoring_directory=True; statuses Counter({'PASS': 56})
 cases new vs zip: n=56/56 identical_ignoring_directory=True
 created_utc new=20261216T141838Z   ref=20261216T122451Z
-run_directory new=/home/s2400012891/v5_zip21/build/sim/xrun/v5zip_20261216T141838Z_335bf379
-              ref=/home/s2400012891/ai-design-2026/lab2/lab2_1/build/sim/xrun/baseline_20261216T122451Z_3fef5f7a
+run_directory new=/home/xlab-user/v5_zip21/build/sim/xrun/v5zip_20261216T141838Z_335bf379
+              ref=/home/xlab-user/ai-design-2026/lab2/lab2_1/build/sim/xrun/baseline_20261216T122451Z_3fef5f7a
 ```
 Only environment-dependent differences: `created_utc`, `run_directory`, and per-case `directory`. `input_files`, `validation_inputs`, `validation_fingerprint`, `rtl_fingerprint` are identical.
 

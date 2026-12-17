@@ -264,7 +264,7 @@
 - 建议（可选）：在 §3.5 明写「TK5/TK9 裕量为 0 ps（恰好 MET，无余量）」，避免助教误以为是四舍五入的负裕量；无需改 RTL/结果。
 
 ### G-9 · NOTE · 报告/证据包含个人节点账号与内部地址（可选脱敏）
-- p11 复现命令含 `ssh -p 11136 s2400012891@10.129.70.17`；p12 提到 GitHub 仓库 `ghvh965/AI-Aided-Digital-System-and-Architecture-Design-lab2`；`EVIDENCE_OPTIONAL/lab2_*/**/README.txt` 含节点账号、绝对路径、本地工作区路径。不是作业要求问题，仅是隐私/信息暴露面。
+- p11 复现命令含 `ssh -p 11136 xlab-user@xlab-host`；p12 提到 GitHub 仓库 `ghvh965/AI-Aided-Digital-System-and-Architecture-Design-lab2`；`EVIDENCE_OPTIONAL/lab2_*/**/README.txt` 含节点账号、绝对路径、本地工作区路径。不是作业要求问题，仅是隐私/信息暴露面。
 - 建议（可选）：交作业前把账号/主机/端口替换为 `sXXXXXXXX@xlab-node -p PORT`，或保留但确认课程允许；内部路径泄漏无功能影响。
 
 ### G-10 · NOTE · lab2_1 每配置未附原始逐例仿真文本日志

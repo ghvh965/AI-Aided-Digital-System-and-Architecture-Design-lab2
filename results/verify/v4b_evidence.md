@@ -39,7 +39,7 @@
    - `EVIDENCE_OPTIONAL/lab2_1/audit_report.md:5`, `:100` (`C:/Users/DELL/Downloads/lab2/lab2/lab2_1/`).
    - `EVIDENCE_OPTIONAL/lab2_1/difftest2/difftest2_summary.md:59` (`C:/Users/DELL/Documents/Qoder/2026-12-16/347c81ab`).
    - Also outside EVIDENCE_OPTIONAL: `MANIFEST.txt:5-6`, `:466`, `:546-547`, `manifest.json:7-8`, `:3242`, `:3722`, `:3728`.
-   - No passwords/keys/tokens found; only node account identifier `s2400012891@10.129.70.17:11136` in repro/VCS records (no credential material).
+   - No passwords/keys/tokens found; only node account identifier `xlab-user@xlab-host:11136` in repro/VCS records (no credential material).
 
 4. **Stale `results/verify` paths and missing referenced TXT in `EVIDENCE_OPTIONAL/lab2_1/difftest2/difftest2_summary.md`**
    - Lines 109–111: `mkdir -p results/verify` / `scp ... results/verify/difftest2_summary.json|.txt`.

@@ -1,4 +1,4 @@
-Run directory: /home/s2400012891/vfy_zip21/run_lab/build/sim/xrun/zipcheck_20261216T133620Z_19a556b5
+Run directory: /home/xlab-user/vfy_zip21/run_lab/build/sim/xrun/zipcheck_20261216T133620Z_19a556b5
 [PASS] 00-halt.s cycles=10 instructions=1 CPI=10.000000
 [PASS] 00-mult-add_short.s cycles=66 instructions=15 CPI=4.400000
 [PASS] 01-noop.s cycles=2010 instructions=501 CPI=4.011976
@@ -57,4 +57,4 @@ Run directory: /home/s2400012891/vfy_zip21/run_lab/build/sim/xrun/zipcheck_20261
 [PASS] strlenw.s cycles=475 instructions=105 CPI=4.523810
 ALL TEST CASES PASSED (56/56)
 Mean CPI (56 equally weighted cases): 3.160133088
-Summary: /home/s2400012891/vfy_zip21/run_lab/build/sim/xrun/zipcheck_20261216T133620Z_19a556b5/summary.json
+Summary: /home/xlab-user/vfy_zip21/run_lab/build/sim/xrun/zipcheck_20261216T133620Z_19a556b5/summary.json

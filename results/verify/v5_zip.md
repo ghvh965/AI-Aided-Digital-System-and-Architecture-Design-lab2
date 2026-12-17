@@ -114,7 +114,7 @@ Stale/contradictory string scan (388 text files in zip: `.md/.txt/.json/.csv/.v/
 
 Personal paths / secrets:
 
-- Personal/host paths present: `C:/Users/DELL/Documents/Qoder/2026-12-16/347c81ab`, `C:/Users/DELL/Downloads/lab2/lab2`, `/home/s2400012891`, `~/ai-design-2026/lab2/...`, `10.129.70.17:11136` — acceptable provenance/reproduction context.
+- Personal/host paths present: `C:/Users/DELL/Documents/Qoder/2026-12-16/347c81ab`, `C:/Users/DELL/Downloads/lab2/lab2`, `/home/xlab-user`, `~/ai-design-2026/lab2/...`, `xlab-host:11136` — acceptable provenance/reproduction context.
 - Secrets: none found. No emails, API keys, private keys, or credentials; the word `password` appears only as "passwordless ssh" in the clean-room README.
 
 ## Issue List

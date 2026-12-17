@@ -7,7 +7,7 @@
 
 | 项目 | 值 |
 | --- | --- |
-| XLab 节点 | `ssh -p 11136 s2400012891@10.129.70.17` |
+| XLab 节点 | `ssh -p 11136 xlab-user@xlab-host` |
 | 节点上原始实验树 | `~/ai-design-2026/lab2/`（含 `lab2_1/`、`lab2_2/`） |
 | 环境初始化（**必须最先执行**） | `source /etc/profile.d/eda.sh`（提供 `xrun`、带有效 license 的 VCS、Genus、`python3`） |
 | 主仿真器 | Cadence Xcelium `xrun(64) 21.09-s013` |
@@ -60,7 +60,7 @@
 ### 2.1 准备：登录、上传/解压原始 lab2 包
 
 ```sh
-ssh -p 11136 s2400012891@10.129.70.17
+ssh -p 11136 xlab-user@xlab-host
 source /etc/profile.d/eda.sh            # 必须；否则 VCS license / xrun / genus 不可用
 command -v make xrun vcs genus python3  # 自检
 ls ~/ai-design-2026/lab2/               # 应含 lab2_1/ lab2_2/ README.md

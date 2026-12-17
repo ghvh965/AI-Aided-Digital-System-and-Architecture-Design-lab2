@@ -9,17 +9,18 @@ every payload file (PENDING count: 0 at packaging time).
 Contents
 --------
   Lab2_Report_team12.pdf            experiment report (12 pages, Chinese)
-  lab2_1/rtl/               6 submitted student modules (final baseline pipe-fwd):
+  lab2_1/verilog/               6 submitted student modules (final baseline pipe-fwd):
                             pipeline.v, if_stage.v, id_stage.v, ex_stage.v,
-                            mem_stage.v, wb_stage.v, plus dse_rtl.f (unchanged
-                            given file) and GIVEN_SUPPORT_NOTES.txt (generated
-                            hash notes for the given support files)
+                            mem_stage.v, wb_stage.v and GIVEN_SUPPORT_NOTES.txt
+  lab2_1/dse/rtl.f          original CPU synthesis and simulation file list
   lab2_1/configs/<cfg>/     14 DSE configs (iter-mul1/2/4/8/16/32, pipe-alusub,
                             pipe-bid, pipe-combo, pipe-earlyld, pipe-fwd,
                             pipe-nofwd, pipe-nohaz, serial): rtl/ (9 .v),
                             sim_summary.json, sim_cases.csv, dse_summary.json, dse_summary.csv,
                             run_manifest.json, area.rpt, timing.rpt
-  lab2_2/rtl/               conv_accel.v (final P_OC=1), run_conv.f, dse_rtl.f
+  lab2_2/src/               conv_accel.v (final P_OC=1)
+  lab2_2/run/conv.f         original simulation file list
+  lab2_2/dse/rtl.f          original synthesis file list
   lab2_2/configs/<cfg>/     9 DSE configs (P_OC1, P_OC2, P_OC3, P_OC3_TK2,
                             P_OC3_TK3, P_OC3_TK5, P_OC3_TK9, P_OC2_TK2,
                             P_OC3_TK2_OVL): conv_accel.v, sim.log,
@@ -45,11 +46,11 @@ Key results
 How to reproduce (XLAB node)
 ----------------------------
   source /etc/profile.d/eda.sh
-  # lab2_1: copy lab2_1/rtl/{pipeline,if_stage,id_stage,ex_stage,mem_stage,wb_stage}.v
+  # lab2_1: copy lab2_1/verilog/{pipeline,if_stage,id_stage,ex_stage,mem_stage,wb_stage}.v
   #         over ~/ai-design-2026/lab2/lab2_1/verilog/ (keep given support files)
   cd ~/ai-design-2026/lab2/lab2_1
   make xrun          # expect ALL TEST CASES PASSED (56/56), mean CPI 3.160133088
-  # lab2_2: copy lab2_2/rtl/conv_accel.v over ~/ai-design-2026/lab2/lab2_2/src/
+  # lab2_2: copy lab2_2/src/conv_accel.v over ~/ai-design-2026/lab2/lab2_2/src/
   cd ~/ai-design-2026/lab2/lab2_2
   make xrun          # expect ALL TEST CASES PASSED (10/10), C09/C10 = 1710 cycles
   # Other DSE configs: overlay the config's rtl files and repeat.
@@ -58,3 +59,6 @@ How to reproduce (XLAB node)
 
 See the PDF report (sections 2-4) for the full method, DSE analysis and
 verification summary.
+
+Public copy: login and host identifiers in paths and logs have been replaced.
+Set XLAB_TARGET and XLAB_PORT for the optional report collection scripts.

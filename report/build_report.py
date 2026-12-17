@@ -315,11 +315,11 @@ today = date.today().isoformat()
 
 body = f"""
 <h1>基于 AI 的数字系统设计：Lab 2 实验报告</h1>
-<div class="meta">第 12 组（Team 12） · 日期 {today} · 工具链：Qoder AI Agent（本机）+ XLAB 节点（Cadence Xcelium / Synopsys VCS / Cadence Genus, GPDK045）</div>
+<div class="meta">第 12 组（Team 12） · Codex 辅助完成实验复现、结果核验与报告整理。<br>实验环境　XLAB 节点，Cadence Xcelium、Synopsys VCS、Cadence Genus，GPDK045 工艺库。</div>
 
 <h2>1. 概述与 AI 协作方式</h2>
 <p>Lab 2 分两部分：一个是 lab2_1，要实现 Alpha 教学指令子集上的 5 级流水 CPU（if_stage、id_stage、ex_stage、mem_stage、wb_stage 加顶层 pipeline 六个模块）；另一个是 lab2_2，写一个参数化的二维卷积加速核。两部分都用公开测试做了全量验证：CPU 56 个程序全过，卷积加速核 10 个用例全过。功能之外，我们还按统一约束（lab2_1 用 30 ns 理想时钟，lab2_2 用 10 ns 理想时钟；GPDK045 typical 1.2 V、25°C；Genus medium effort）做了设计空间探索，测出面积和性能，并整理了帕累托前沿与取舍分析。</p>
-<p>整个实现过程基本由本机上的 Qoder Agent 完成：写 RTL 和脚本，用 scp 同步到 XLAB 节点，跑 Cadence Xcelium 对照 golden 的提交记录、内存和终止状态；哪里报错就去翻 commit.diff、pipeline.out，必要时给 testbench 插桩盯内存总线，找到根因再改，改完重测。跑通之后又做了几件事：跑了 Synopsys VCS 独立复测和原始包洁净室复现，并用 Cadence Genus 综合量面积和时序；还并行派了一批子 agent 去做微架构变体和卷积加速核参数扫描（流水线转发与停顿、分支解析阶段、提前访存、迭代乘法器位宽、ALU 资源共享，以及卷积加速核的 P_OC×P_K 并行与双缓冲重叠）。代码全程用 git 管理，本地仓库同步推送到 GitHub，关键节点都有提交记录。</p>
+<p>初版 RTL 和测试脚本由 AI 辅助生成。调试时，我们先用 Xcelium 将提交记录、内存和终止状态与参考结果对照，再从 commit.diff 和 pipeline.out 定位出错指令。涉及访存时，结合总线波形检查请求与返回标签。每次修改后重新运行全量测试，随后用 VCS 交叉验证，用 Genus 提取面积和时序。CPU 的探索覆盖转发与停顿、分支解析阶段、提前访存、迭代乘法器位宽和 ALU 资源共享。卷积核的探索覆盖输出通道与抽头并行度，以及计算和输出的双缓冲重叠。在复核阶段，Codex 从逐例日志重新计算平均 CPI 和帧周期，将各配置的 RTL 哈希与综合清单核对，再从原始面积和时序报告复查表格，重算两组帕累托前沿，并在 XLAB 临时目录发起独立复跑。</p>
 <p>给定文件一个都没改：regfile.v、icache.v、cachemem.v、sys_defs.vh、testbench、mem.v、run/dse 脚本和 golden_result 全部保持原样，节点与工作区里的给定文件逐个与原始包做了 SHA-256 比对，全部一致。两个实验都做了洁净室复现：只把提交的模块覆盖进原始包，其余保持原样，重跑公开测试，测试结果与周期数都与提交逐例一致（lab2_1 56/56 且 cases.csv 逐字节一致；lab2_2 10/10 且三帧均为 1710 周期、与提交一致）。面积未在洁净室重新综合，数值取自提交时的综合结果；综合与洁净室复现用的是同一份 RTL 快照（lab2_1 的 rtl_fingerprint 在仿真、综合与洁净室复现的 summary 之间一致；lab2_2 的 conv_accel.v 在洁净室、提交 RTL 与综合 run_manifest 记录中的 SHA-256 一致）。</p>
 
 <h2>2. lab2_1：Alpha 子集 5 级流水 CPU</h2>
@@ -405,19 +405,19 @@ body = f"""
 <h2 class="pb">4. 交付物、验证与复现</h2>
 <h3>4.1 提交包内容（Lab2_Report_team12.zip）</h3>
 <ul>
-<li><b>lab2_1/rtl/</b>：六个学生模块（pipeline.v、if_stage.v、id_stage.v、ex_stage.v、mem_stage.v、wb_stage.v，最终基线版本）与 dse_rtl.f（与原始一致）；给定支持模块（regfile.v/icache.v/cachemem.v/sys_defs.vh）未修改（哈希校验记录于 GIVEN_SUPPORT_NOTES.txt）。</li>
+<li><b>lab2_1/verilog/</b>：六个学生模块（pipeline.v、if_stage.v、id_stage.v、ex_stage.v、mem_stage.v、wb_stage.v，最终基线版本）与 lab2_1/dse/rtl.f（与原始一致）；给定支持模块（regfile.v/icache.v/cachemem.v/sys_defs.vh）未修改（哈希校验记录于 GIVEN_SUPPORT_NOTES.txt）。</li>
 <li><b>lab2_1/configs/&lt;cfg&gt;/</b>：每组 DSE 配置的源码快照（rtl/ 下完整 9 个 .v 文件）、全量仿真记录（sim_summary.json、sim_cases.csv）、综合记录（dse_summary.json、dse_summary.csv、run_manifest.json、area.rpt、timing.rpt）。</li>
-<li><b>lab2_2/rtl/</b>：conv_accel.v（P_OC=1 最终版）、run_conv.f、dse_rtl.f（后两者与原始一致）；<b>lab2_2/configs/&lt;cfg&gt;/</b>：各配置 conv_accel.v 快照、全量 sim.log、frame_cycles.txt，以及综合记录（dse_summary.json、dse_summary.csv、run_manifest.json、area.rpt、timing.rpt）。</li>
+<li><b>lab2_2/</b>：src/conv_accel.v（P_OC=1 最终版）、run/conv.f、dse/rtl.f（后两者与原始一致）；<b>lab2_2/configs/&lt;cfg&gt;/</b>：各配置 conv_accel.v 快照、全量 sim.log、frame_cycles.txt，以及综合记录（dse_summary.json、dse_summary.csv、run_manifest.json、area.rpt、timing.rpt）。</li>
 <li><b>EVIDENCE_OPTIONAL/</b>：审计报告、VCS 交叉验证日志、随机差分测试摘要、波形 VCD 与波形图、洁净室复现记录（lab2_1 与 lab2_2 各自一套）。</li>
 <li><b>MANIFEST.txt / manifest.json</b>：逐文件大小与 SHA-256，并内置缺失项（PENDING）清单，本次为 0 项。</li>
 </ul>
 
 <h3>4.2 复现命令（XLAB 节点）</h3>
 <pre># 环境
-ssh -p 11136 s2400012891@10.129.70.17
+ssh -p 11136 xlab-user@xlab-host
 source /etc/profile.d/eda.sh          # 提供 xrun / VCS(可用 license) / Genus / python3
 
-# lab2_1：用提交包 lab2_1/rtl 的六个 .v 覆盖 lab2_1/verilog/（保留给定支持文件）
+# lab2_1：用提交包 lab2_1/verilog/ 的六个 .v 覆盖 lab2_1/verilog/（保留给定支持文件）
 cd ~/ai-design-2026/lab2/lab2_1
 make xrun                              # 期望 ALL TEST CASES PASSED (56/56)，Mean CPI 3.160133088
 RUN=$(ls -t build/sim/xrun | head -1)     # 取本次生成的最新运行目录名

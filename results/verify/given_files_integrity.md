@@ -1,7 +1,7 @@
 # Given / Read-Only Lab Files Integrity Verification
 
 - Date: 2026-12-16
-- Method: SHA-256 (`hashlib` locally; `sha256sum` over SSH on node 10.129.70.17:11136, user s2400012891)
+- Method: SHA-256 (`hashlib` locally; `sha256sum` over SSH on node xlab-host:11136, user xlab-user)
 - Read-only: no git commands run; no files modified; this report is the only file written.
 - Node SSH output filtered with `grep -v "post-quantum\|vulnerable\|upgraded"` equivalent (MOTD noise ignored; 438/438 hash lines parsed cleanly, 0 unparsed).
 

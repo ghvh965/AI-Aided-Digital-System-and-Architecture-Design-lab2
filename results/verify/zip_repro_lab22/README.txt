@@ -3,7 +3,7 @@ TA acceptance-workflow reproduction: FINAL submission zip -> lab2_2 rebuild
 Date (UTC): 2026-12-16
 Zip:        submission/Lab2_Report_team12.zip
 Zip sha256: 8e5bd14eec1721de7bd011f67872db56040586b2341e5ee4462034e5d5ec3f53
-Node:       s2400012891@10.129.70.17:11136
+Node:       xlab-user@xlab-host:11136
 Scratch:    ~/vfy_zip22/{x,run_lab}   (main lab dirs untouched, read-only)
 Evidence:   results/verify/zip_repro_lab22/{sim.log,xrun_full.log,README.txt}
 
@@ -24,7 +24,7 @@ sha256sum submission/Lab2_Report_team12.zip
 
 # to node
 ssh ... 'mkdir -p ~/vfy_zip22/x ~/vfy_zip22/run_lab'
-scp -P 11136 submission/Lab2_Report_team12.zip s2400012891@10.129.70.17:~/vfy_zip22/sub.zip
+scp -P 11136 submission/Lab2_Report_team12.zip xlab-user@xlab-host:~/vfy_zip22/sub.zip
 # on node
 sha256sum ~/vfy_zip22/sub.zip   # matches local hash above
 unzip -q ~/vfy_zip22/sub.zip -d ~/vfy_zip22/x

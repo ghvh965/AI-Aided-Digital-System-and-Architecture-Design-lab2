@@ -1,2 +1,2 @@
 name,status,cell_count,cell_area_um2,worst_slack_ns,timing_met,clock_period_ns,architecture_params,run_directory
-P_OC2,ok,4610,16009.644,2.441,True,10.0,{},/home/s2400012891/ai-design-2026/lab2/lab2_2/build/dse/runs/P_OC2_20261216T124620Z_ed852550
+P_OC2,ok,4610,16009.644,2.441,True,10.0,{},/home/xlab-user/ai-design-2026/lab2/lab2_2/build/dse/runs/P_OC2_20261216T124620Z_ed852550

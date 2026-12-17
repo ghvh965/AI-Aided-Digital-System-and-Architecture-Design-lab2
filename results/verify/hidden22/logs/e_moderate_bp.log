@@ -122,6 +122,6 @@ xcelium> run
 [SUMMARY] received=32 expected=32 stalls=30 cycles=638 errors=0
 [RESULT] PASS
 Simulation complete via $finish(1) at time 7116 NS + 0
-/home/s2400012891/vfy_hidden22/tb_hidden.sv:268         $finish;
+/home/xlab-user/vfy_hidden22/tb_hidden.sv:268         $finish;
 xcelium> exit
 TOOL:	xrun(64)	21.09-s013: Exiting on Dec 16, 2026 at 13:36:52 UTC  (total: 00:00:01)

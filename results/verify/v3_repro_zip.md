@@ -1,7 +1,7 @@
 # v3 Repro from Final Submission ZIP — Lab 2 (team 12)
 
 Date: 2026-12-16 (UTC). Workspace: `C:\Users\DELL\Documents\Qoder\2026-12-16\347c81ab`
-Node: `ssh -p 11136 s2400012891@10.129.70.17`, scratch dirs `~/v3_zip22` and `~/v3_zip21` (fresh, created for this run).
+Node: `ssh -p 11136 xlab-user@xlab-host`, scratch dirs `~/v3_zip22` and `~/v3_zip21` (fresh, created for this run).
 All EDA commands were prefixed with `source /etc/profile.d/eda.sh >/dev/null 2>&1;`.
 
 ## Verdict: PASS
@@ -147,7 +147,7 @@ Verbatim tail (`results\verify\v3_repro_zip\lab2_1_sim_tail.log`):
 [PASS] strlenw.s cycles=475 instructions=105 CPI=4.523810
 ALL TEST CASES PASSED (56/56)
 Mean CPI (56 equally weighted cases): 3.160133088
-Summary: /home/s2400012891/v3_zip21/build/sim/xrun/v3zip_20261216T134428Z_34a7862a/summary.json
+Summary: /home/xlab-user/v3_zip21/build/sim/xrun/v3zip_20261216T134428Z_34a7862a/summary.json
 ```
 
 - Exit 0; ALL TEST CASES PASSED (56/56); all 56 rows `status=PASS`.

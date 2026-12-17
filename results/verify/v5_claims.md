@@ -153,7 +153,7 @@ Raw VCD samples (`EVIDENCE_OPTIONAL/waveforms/lab21_12-copy.vcd` in zip; identic
 ## 6. §4.2 commands/comments literal check + PDF line wrapping — CONFIRMED (optional NIT)
 
 ### 6a. Literal correctness against Makefiles / scripts / zip configs
-- `# 环境` / `ssh -p 11136 s2400012891@10.129.70.17` / `source /etc/profile.d/eda.sh # 提供 xrun / VCS(可用 license) / Genus / python3` — matches cleanroom/VCS READMEs (same host/port/user, `/etc/profile.d/eda.sh`, tools).
+- `# 环境` / `ssh -p 11136 xlab-user@xlab-host` / `source /etc/profile.d/eda.sh # 提供 xrun / VCS(可用 license) / Genus / python3` — matches cleanroom/VCS READMEs (same host/port/user, `/etc/profile.d/eda.sh`, tools).
 - `# lab2_1：用提交包 lab2_1/rtl 的六个 .v 覆盖 lab2_1/verilog/（保留给定支持文件）` — zip `lab2_1/rtl/` has exactly six `.v` (`pipeline/if_stage/id_stage/ex_stage/mem_stage/wb_stage.v`); the three given support `.v` are not shipped there (`GIVEN_SUPPORT_NOTES.txt`), so overwriting the six in `lab2_1/verilog/` keeps the support files. ✓
 - `cd ~/ai-design-2026/lab2/lab2_1`; `make xrun` → `Makefile:31-32` = `python3 run/run_tests.py --simulator xrun --name baseline --max-cycles 2000000 --timeout 60`; expected lines `ALL TEST CASES PASSED (56/56)` and `Mean CPI (56 equally weighted cases): 3.160133088` — confirmed in cleanroom/VCS records. ✓
 - `RUN=$(ls -t build/sim/xrun | head -1) # 取本次生成的最新运行目录名` — `lab2/lab2_1/run/run_tests.py:246-248,288,297` writes `build/sim/<sim>/<name>_<stamp>_<8hex>/summary.json`, so this picks the just-created directory. ✓

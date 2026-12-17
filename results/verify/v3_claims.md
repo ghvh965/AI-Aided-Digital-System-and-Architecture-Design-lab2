@@ -190,7 +190,7 @@ Report: `report/build_report.py:396-410`.
 
 | Command / statement | Actual file | Verdict |
 |---|---|---|
-| `ssh -p 11136 s2400012891@10.129.70.17`; `source /etc/profile.d/eda.sh` | `report/notes/repro_guide.md:11-13`; `results/lab2_1/cleanroom_repro/README.txt:64`; `results/lab2_2/cleanroom_repro/README.txt:48` | CONFIRMED |
+| `ssh -p 11136 xlab-user@xlab-host`; `source /etc/profile.d/eda.sh` | `report/notes/repro_guide.md:11-13`; `results/lab2_1/cleanroom_repro/README.txt:64`; `results/lab2_2/cleanroom_repro/README.txt:48` | CONFIRMED |
 | lab2_1 `make xrun` → ALL TEST CASES PASSED (56/56), Mean CPI 3.160133088 | `lab2/lab2_1/Makefile:30-31` (`run/run_tests.py --simulator xrun …`); `lab2/lab2_1/run/run_tests.py:290-291` prints exactly those two lines (`.9f` → 3.160133088) | CONFIRMED |
 | `make dse SIM_SUMMARY=build/sim/xrun/<run>/summary.json DSE_ARGS='--name pipe-fwd'` | `lab2/lab2_1/Makefile:33-34` (`dse/dse.py run [--sim-summary] $(DSE_ARGS)`); `lab2/lab2_1/dse/dse.py:305-311` (`run` subcommand; `--name`, `--sim-summary`); sim output dir is `build/sim/<simulator>/<name>_<stamp>_<uuid>/summary.json` (`run_tests.py:247,297`); `--sim-summary` validated (56-case full suite + `rtl_fingerprint` + `validation_fingerprint`, `dse.py:118-136`) | CONFIRMED |
 | lab2_2 `make xrun` → ALL TEST CASES PASSED (10/10), C09/C10 1710 cycles | `lab2/lab2_2/Makefile:55-63` (xrun target; `PASS_LINE = ALL TEST CASES PASSED (10/10)`); `results/lab2_2/sim_P_OC1/sim.log` | CONFIRMED |

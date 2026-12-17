@@ -11,7 +11,7 @@
 | SHA-256 | `760e008effed8e5d1971e1044eb133be91bd6ffb10c91f79ddd0ff16eb6337f4` |
 | Identity check | Same SHA-256 as `lab2\lab2_2\src\conv_accel.v` and as the copy uploaded to node `~/vfy_hidden22/conv_accel.v` |
 | P_OC | `1` (module default, also passed explicitly as `.P_OC(1)` in the testbench instance) |
-| Simulator | Cadence Xcelium `xrun(64) 21.09-s013` on node `10.129.70.17:11136` (user `s2400012891`) |
+| Simulator | Cadence Xcelium `xrun(64) 21.09-s013` on node `xlab-host:11136` (user `xlab-user`) |
 | Node scratch | `~/vfy_hidden22/` (only location written on node) |
 | Local output dir | `results\verify\hidden22\` |
 
@@ -79,9 +79,9 @@ Per-beat DUT values (signed decimal + hex) are in `logs/<case>.log` (`[BEAT]` li
 Local files were uploaded to node scratch:
 
 ```bash
-ssh -p 11136 s2400012891@10.129.70.17 'mkdir -p ~/vfy_hidden22/logs'
+ssh -p 11136 xlab-user@xlab-host 'mkdir -p ~/vfy_hidden22/logs'
 scp -P 11136 conv_accel.v tb_hidden.sv golden.py run_cases.sh \
-    s2400012891@10.129.70.17:~/vfy_hidden22/
+    xlab-user@xlab-host:~/vfy_hidden22/
 ```
 
 (`conv_accel.v` uploaded = `results\lab2_2\rtl_P_OC1\conv_accel.v`, sha256 `760e008e...` verified on node.)
@@ -89,7 +89,7 @@ scp -P 11136 conv_accel.v tb_hidden.sv golden.py run_cases.sh \
 Run all cases on node (script sources `/etc/profile.d/eda.sh` and compiles/runs each case in its own `cases/<name>/` work dir):
 
 ```bash
-ssh -p 11136 s2400012891@10.129.70.17 'bash ~/vfy_hidden22/run_cases.sh'
+ssh -p 11136 xlab-user@xlab-host 'bash ~/vfy_hidden22/run_cases.sh'
 ```
 
 Equivalent single-case command (example `e_moderate_bp`):

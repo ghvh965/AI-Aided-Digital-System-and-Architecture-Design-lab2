@@ -81,8 +81,8 @@
   "runner_sha256": "0bcf27db4837312142164d1cad92e6ed975f2c60076f2c3f3e957036006fcb86",
   "comparison_fingerprint": "93bc617972ec7ed8107d6d33767297c5fc3ff5a202b526f07903b3e59f45b085",
   "simulation_summary": {
-    "path": "/home/s2400012891/ai-design-2026/lab2/lab2_1/build/sim/xrun/baseline_20261216T122451Z_3fef5f7a/summary.json",
-    "sha256": "22f64f5dd8cce206cf6377e3b84a1c7b08dbdef07dcd1b2fe48daa577a6df7a4",
+    "path": "/home/xlab-user/ai-design-2026/lab2/lab2_1/build/sim/xrun/baseline_20261216T122451Z_3fef5f7a/summary.json",
+    "sha256": "ac00340535017530075a5d99680c173420a2969373eda7c240b62f621e7efd5e",
     "validation_fingerprint": "bedbd8b4b8569f295087aafaed367ce0ee30e0c5a8d8eb9b51d6b24cbe152b67"
   }
 }

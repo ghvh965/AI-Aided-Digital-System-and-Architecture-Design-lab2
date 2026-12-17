@@ -1,2 +1,2 @@
 name,status,cell_count,cell_area_um2,worst_slack_ns,timing_met,clock_period_ns,mean_cpi,eligible,rtl_fingerprint,comparison_fingerprint,run_directory
-pipe-bid,ok,34239,150440.969,11.773,True,30.0,3.0564541642784797,True,97fe2202e36854960b5b8e2f54d368d72f06e1e98f6c114bfadee410e8058ce5,93bc617972ec7ed8107d6d33767297c5fc3ff5a202b526f07903b3e59f45b085,/home/s2400012891/var_bid/build/dse/runs/pipe-bid_20261216T130224Z_57883573
+pipe-bid,ok,34239,150440.969,11.773,True,30.0,3.0564541642784797,True,97fe2202e36854960b5b8e2f54d368d72f06e1e98f6c114bfadee410e8058ce5,93bc617972ec7ed8107d6d33767297c5fc3ff5a202b526f07903b3e59f45b085,/home/xlab-user/var_bid/build/dse/runs/pipe-bid_20261216T130224Z_57883573

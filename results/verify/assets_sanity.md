@@ -38,8 +38,8 @@ Headers present in all 4 (single `$date`/`$version`/`$timescale`/`$enddefinition
 
 **Oddity (found):** `lab21_05-loop.vcd` and `lab21_12-copy.vcd` start with a stray `ls -l`-style text line before `$date`:
 
-- `-rw-rw----+ 1 s2400012891 s2400012891 1181675 Dec 16 12:52 /home/s2400012891/var_wave1/.../cases/05-loop/pipeline.vcd` (line 1, 160 bytes)
-- `-rw-rw----+ 1 s2400012891 s2400012891 263724 Dec 16 12:47 /home/s2400012891/var_wave1/.../cases/12-copy/pipeline.vcd` (line 1, 159 bytes)
+- `-rw-rw----+ 1 xlab-user xlab-user 1181675 Dec 16 12:52 /home/xlab-user/var_wave1/.../cases/05-loop/pipeline.vcd` (line 1, 160 bytes)
+- `-rw-rw----+ 1 xlab-user xlab-user 263724 Dec 16 12:47 /home/xlab-user/var_wave1/.../cases/12-copy/pipeline.vcd` (line 1, 159 bytes)
 
 The embedded sizes (1181675 / 263724) match actual size minus the prepended line, confirming the files are otherwise intact VCD dumps with an accidental leading `ls -l` capture. Strict VCD parsers may reject these two files; lenient parsers (and the `report/vcd_plot_lab21.py` plotting step that already produced `wave_lab21_branch.png`/`wave_lab21_mem.png`) are tolerant. Files were not modified per task constraints.
 

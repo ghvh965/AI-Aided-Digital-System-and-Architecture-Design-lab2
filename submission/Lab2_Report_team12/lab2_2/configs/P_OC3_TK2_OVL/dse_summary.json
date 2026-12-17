@@ -13,7 +13,7 @@
     "PAD": 1
   },
   "clock_period_ns": 10.0,
-  "run_directory": "/home/s2400012891/var_ovl22/build/dse/runs/P_OC3_TK2_OVL_20261216T130336Z_6bd93725",
+  "run_directory": "/home/xlab-user/var_ovl22/build/dse/runs/P_OC3_TK2_OVL_20261216T130336Z_6bd93725",
   "library_reused": false,
   "functional_test": "not_run_by_dse",
   "mapped_top": "conv_accel_IN_H5_IN_W6_IN_C2_OUT_C3_K_H3_K_W3_STRIDE1_PAD1",

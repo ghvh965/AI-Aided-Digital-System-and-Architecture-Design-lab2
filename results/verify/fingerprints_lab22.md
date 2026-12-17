@@ -145,12 +145,12 @@ For all 9 `results/lab2_2/sim_<cfg>/sim.log`:
 
 - `C:/Users/...`, `C:\Users\...`, `Users\...`, or any Windows drive-letter path: **0 hits** in all 9 `run_manifest.json`, and 0 hits in all `dse_*` files (`summary.json`, `summary.csv`, `*.rpt`, `frame_cycles.txt`).
 - `run_manifest.json` contains `"genus_executable": "/opt/eda/Cadence/GENUS191/bin/genus"` in all 9 (EDA tool path, not a local machine/user path; identical across configs).
-- `summary.json` and `summary.csv` contain remote-host absolute `run_directory` paths under `/home/s2400012891/`:
-  - P_OC1/P_OC2/P_OC3: `/home/s2400012891/ai-design-2026/lab2/lab2_2/build/dse/runs/<cfg>_<utc>_<id>`
-  - P_OC3_TK2: `/home/s2400012891/var_tap22/build/dse/runs/...`
-  - P_OC3_TK3, P_OC3_TK5: `/home/s2400012891/var_tap35/build/dse/runs/...`
-  - P_OC3_TK9, P_OC2_TK2: `/home/s2400012891/var_tapx/build/dse/runs/...`
-  - P_OC3_TK2_OVL: `/home/s2400012891/var_ovl22/build/dse/runs/...`
+- `summary.json` and `summary.csv` contain remote-host absolute `run_directory` paths under `/home/xlab-user/`:
+  - P_OC1/P_OC2/P_OC3: `/home/xlab-user/ai-design-2026/lab2/lab2_2/build/dse/runs/<cfg>_<utc>_<id>`
+  - P_OC3_TK2: `/home/xlab-user/var_tap22/build/dse/runs/...`
+  - P_OC3_TK3, P_OC3_TK5: `/home/xlab-user/var_tap35/build/dse/runs/...`
+  - P_OC3_TK9, P_OC2_TK2: `/home/xlab-user/var_tapx/build/dse/runs/...`
+  - P_OC3_TK2_OVL: `/home/xlab-user/var_ovl22/build/dse/runs/...`
   These are remote Linux node paths (host/user-specific, non-portable in a strict sense) but not local Windows machine paths; flagged as a portability note only.
 
 ## 9. Supporting artifacts inspection (one-liners)
@@ -171,7 +171,7 @@ Non-blocking findings / notes:
 
 1. **MINOR (documentation) — stale header comments.** `configs/lab2_2/P_OC2_TK2/conv_accel.v:10` says "default 2*3 = 6 multipliers" (actual defaults P_OC=2, P_K=2 -> 4); `configs/lab2_2/P_OC3_TK9/conv_accel.v:10` says "default 2*3 = 6 multipliers" (actual P_OC=3, P_K=9 -> 27). Parameter defaults, RTL behavior, SHA hashes, and sim/synthesis results are unaffected. (Same item already noted as V1 in `audit_variants.md` and F-11 in `lint_report.md`.)
 2. **NOTE (timing margin) — very thin / zero slack in 5 variants.** Timing is `MET` and consistent in all 9, but margins are: TK5 0 ps, TK9 0 ps (exactly zero), TK3 2 ps, P_OC2_TK2 5 ps, OVL 23 ps (vs P_OC1 2467 ps, P_OC2 2441 ps, P_OC3 2273 ps, TK2 521 ps). Valid results, but fragile to any corner/library/effort variation; worth highlighting as a risk in the report.
-3. **NOTE (portability) — remote absolute paths.** No `C:/Users/...` or Windows-local paths in any `run_manifest.json` (requirement satisfied). `run_manifest.json` embeds `/opt/eda/Cadence/GENUS191/bin/genus` and `summary.json`/`summary.csv` embed remote-host absolute `run_directory` (`/home/s2400012891/...`, differing scratch roots `ai-design-2026`, `var_tap22`, `var_tap35`, `var_tapx`, `var_ovl22`). Host/user-specific; not a local-machine leak, but non-portable if artifacts are redistributed as-is.
+3. **NOTE (portability) — remote absolute paths.** No `C:/Users/...` or Windows-local paths in any `run_manifest.json` (requirement satisfied). `run_manifest.json` embeds `/opt/eda/Cadence/GENUS191/bin/genus` and `summary.json`/`summary.csv` embed remote-host absolute `run_directory` (`/home/xlab-user/...`, differing scratch roots `ai-design-2026`, `var_tap22`, `var_tap35`, `var_tapx`, `var_ovl22`). Host/user-specific; not a local-machine leak, but non-portable if artifacts are redistributed as-is.
 4. **NOTE (traceability) — `architecture_params = {}` everywhere.** `summary.json`, `summary.csv`, and `run_manifest.json` record empty architecture params for all 9 configs even though `P_OC`/`P_K` defaults differ; config identity is recoverable only via config SHA-256 == manifest `input_files[0].sha256` (verified equal for all 9). No internal inconsistency; weak explicit metadata. (Matches `audit_report.md` F1.)
 5. **NOTE (artifact completeness).** `gates.rpt` present only for P_OC1/P_OC2/P_OC3 (sums match summary within 0.001 um^2 rounding); absent for the 6 TK/OVL variants. No `mapped.v`/`mapped.sdc`/`genus.log` archived in any `dse_*`. All README §4-required artifacts (`sim.log`, `summary.json`/`summary.csv`, `run_manifest.json`, RTL + params) are present for all 9.
 6. **NOTE (TB-side warning in 3 sim logs).** `xmelab: *W,BNDMEM (./src/conv_accel_tb.sv,345|20)` appears only in `sim_P_OC3_TK2`, `sim_P_OC3_TK3`, `sim_P_OC3_TK9` (full TB recompiles). Cause is the fixed, unmodified public testbench (C10 `image` index 60 in array `[0:59]`), not the RTL; all RTL compiles are 0 errors / 0 warnings and all 10 tests pass.

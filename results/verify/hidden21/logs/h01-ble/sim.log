@@ -4,7 +4,7 @@ xrun
 	-64bit
 	-R
 	-snapshot hid
-	-xmlibdirname /home/s2400012891/vfy_hidden21/build_hidden/xcelium.d
+	-xmlibdirname /home/xlab-user/vfy_hidden21/build_hidden/xcelium.d
 	-l sim.log
 	+program=program.mem
 	+max_cycles=20000

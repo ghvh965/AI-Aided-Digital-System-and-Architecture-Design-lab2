@@ -55,7 +55,7 @@ inaccuracies.
   directly inside it; per-case folders and the compile dir are *inside* that run dir, so `build/sim/xrun/`
   contains only run directories. The archived baseline confirms the exact node path:
   `lab2_1/configs/pipe-fwd/sim_summary.json` → `run_directory =
-  /home/s2400012891/ai-design-2026/lab2/lab2_1/build/sim/xrun/baseline_20261216T122451Z_3fef5f7a`.
+  /home/xlab-user/ai-design-2026/lab2/lab2_1/build/sim/xrun/baseline_20261216T122451Z_3fef5f7a`.
   Hence after `make xrun`, `RUN=baseline_<stamp>_<hex>` and
   `build/sim/xrun/$RUN/summary.json` exists. `make dse SIM_SUMMARY=... DSE_ARGS='--name pipe-fwd'` matches
   the Makefile `dse` rule and `dse/dse.py run` argparse (`--name`, `--sim-summary`); `read_simulation()`
@@ -77,7 +77,7 @@ inaccuracies.
   `ex_stage #(.MUL_BITS(8)) ex_stage_0`. `iter-mul8 → iter-mul4` differs only in those two lines/values.
 - **lab2_2 path is correct.** `lab2_2/configs/<cfg>/conv_accel.v` exists for all 9 configs.
 - **Still wrong/misleading in §4.2:**
-  1. `ssh -p 11136 s2400012891@10.129.70.17` is still the first line — the team's private node/account; a
+  1. `ssh -p 11136 xlab-user@xlab-host` is still the first line — the team's private node/account; a
      grader following literally cannot run line 1, and the block never says "adjust path / use your own node".
   2. Two lines wrap inside the PDF `<pre>` without a leading `#`; copy-pasting the block from the PDF text
      layer yields two bogus shell lines: `weighted cases): 3.160133088` and
@@ -248,7 +248,7 @@ analysis summary; `30078` and `0.997` appear nowhere in the zip. Fix: add a shor
 (40,115 cycles, ~30,078 waiting on fetch) and the iter-mul4 ΔCPI vs mulq-share rank correlation (0.997), or
 change the sentence to point only to `lab2_1/configs/pipe-fwd/sim_cases.csv` and drop the two figures.
 
-**M5: §4.2 still opens with the team's private `ssh -p 11136 s2400012891@10.129.70.17`.** A TA cannot execute
+**M5: §4.2 still opens with the team's private `ssh -p 11136 xlab-user@xlab-host`.** A TA cannot execute
 line 1; also exposes the team's node user/IP/port in the PDF. Everything after it is portable (the `cd
 ~/ai-design-2026/...` example path is the one used in the course README). Fix: replace with
 `# 登录你自己的 XLAB 节点（路径按自己的上传位置调整）` and drop the address.

@@ -4,11 +4,11 @@ Generated (UTC): 2026-12-16T14:29:28Z
 
 Submitted student RTL = the six modules in this directory:
   pipeline.v, if_stage.v, id_stage.v, ex_stage.v, mem_stage.v, wb_stage.v
-dse/rtl.f is the unchanged original file (packaged here as dse_rtl.f);
+dse/rtl.f is the unchanged original file;
 no new RTL files or headers were added, so no extra list entries were needed.
 
 The course-provided support modules / header below were NOT modified and
-are intentionally not duplicated at lab2_1/rtl/ top level:
+are intentionally not duplicated at lab2_1/verilog/ top level:
   verilog/regfile.v, verilog/icache.v, verilog/cachemem.v, sys_defs.vh
 To reproduce a configuration, copy the submitted modules back into the
 original lab2_1 package next to the original support files listed above.

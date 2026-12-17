@@ -10,7 +10,7 @@
   - pipeline.v `03b0386f...5ca9c`, if_stage.v `f09f6072...04b1c0`, id_stage.v `5e413519...59d6aa`,
     ex_stage.v `15e55cf0...317dfe`, mem_stage.v `a56914a1...bd8559`, wb_stage.v `bf6e0a08...7b7e4`,
     regfile.v `1b83b2e1...7d9fa`, icache.v `c2b46862...da8d1`, cachemem.v `36ee837a...cb508`.
-- Node: `s2400012891@10.129.70.17:11136`, fresh scratch `~/vfy_hidden21/` (main lab dirs untouched:
+- Node: `xlab-user@xlab-host:11136`, fresh scratch `~/vfy_hidden21/` (main lab dirs untouched:
   copied `run dse testbench test_progs tools sys_defs.vh Makefile run_tests.sh` + golden symlink,
   scp'd the 9 RTL files into `~/vfy_hidden21/verilog/`; `diff -rq` vs node main lab2_1/verilog = identical).
 - Compile once (Xcelium, mirroring `run_tests.py` `compile_unit.sv` flow), snapshot `hid`:

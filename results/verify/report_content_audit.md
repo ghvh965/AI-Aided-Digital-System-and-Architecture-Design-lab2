@@ -146,7 +146,7 @@
 | F-11 | NOTE | §2.3：`lab2_report.html` L48、L51–54（PDF p.2） | 「39 例通过、17 例失败」与 39→40→47→48→56 的递进在 `results\` 中无原始日志佐证（首版失败构建未归档），无法回溯核对；数值自洽 | 可选：在 §2.3 注明迭代证据归档位置（git 里程碑 commit 或 notes 文档），或保持现状 |
 | F-12 | NOTE | `report\assets\fig_lab21_pareto.png`（图 2-2）；`fig_lab22_pareto.png`（lab2_2 Pareto） | 可读性：lab2_1 Pareto 左上簇 4 个标签「pipe-earlyld / pipe-fwd / pipe-bid / pipe-nohaz」相互叠印，数据点几乎重合；lab2_2 Pareto 中「P_OC3_TK2_OVL」标签与「P_OC3_TK2」标签区略有拥挤 | 可选：对 4 个重叠点做偏移标注或合并注释为「pipe-fwd/bid/nohaz/earlyld（~150.4–150.8k）」；OVL 标签左移 |
 | F-13 | NOTE | §3.1：`lab2_report.html` L76（PDF p.6） | 「共 OUT_H·OUT_W·OUT_C 拍」——README 为「一帧恰好传输 OUT_H*OUT_W*OUT_C 个结果」，且「结果之间允许有空拍」，「拍」可能被读成每拍一个结果 | 可选改为「共 OUT_H·OUT_W·OUT_C 个结果（按拍握手，允许空拍）」 |
-| F-14 | NOTE | §4.2 复现命令块：`lab2_report.html` L118（PDF p.11） | 含个人节点地址与账号（`ssh -p 11136 s2400012891@10.129.70.17`）。教学网提交物中公开个人账号信息并非必需 | 可选：改为占位 `<user>@<node>:<port>`，或保留以便助教复现 |
+| F-14 | NOTE | §4.2 复现命令块：`lab2_report.html` L118（PDF p.11） | 含个人节点地址与账号（`ssh -p 11136 xlab-user@xlab-host`）。教学网提交物中公开个人账号信息并非必需 | 可选：改为占位 `<user>@<node>:<port>`，或保留以便助教复现 |
 | F-15 | NOTE | §2.4「交叉验证与审计汇总」L63 vs §2.3 尾段 L56 vs §4.3 L137–138 | VCS 56/56、20 随机程序、洁净室、审计结论在 §2.3/§2.4/§4.3 重复 2–3 次（数字与措辞一致，无矛盾），略显冗余 | 可选：§2.4 保留详细版，§4.3 仅一句汇总 |
 | F-16 | NOTE | §2.5 表头「最差裕量 ns」vs §3.5 表头「裕量 ns」（HTML L67、L98；PDF p.4、p.9） | 两张 DSE 表同一字段表头措辞略不一致（均为 worst_slack_ns） | 可选：统一为「最差裕量 ns」 |
 | F-17 | NOTE | HTML `<title>Lab2 Report</title>`（L1）；PDF `/Title = Lab2 Report` | 文档标题为通用串，不含组号/实验名；可见标题 h1 与 meta 正常 | 可选：改为「Lab 2 实验报告 — 第 12 组（Team 12）」 |

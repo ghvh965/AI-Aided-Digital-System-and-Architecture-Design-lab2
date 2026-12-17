@@ -3,16 +3,16 @@ created_utc: 20261216T133039Z
 programs: 30
 variants: base, earlyld, bid, nohaz, alusub, combo, mul16, mul32, mul4, mul2
 compile:
-  base     status=OK seconds=0.62 log=/home/s2400012891/vfy_diff2/base/compile.log
-  earlyld  status=OK seconds=0.62 log=/home/s2400012891/vfy_diff2/earlyld/compile.log
-  bid      status=OK seconds=0.62 log=/home/s2400012891/vfy_diff2/bid/compile.log
-  nohaz    status=OK seconds=0.62 log=/home/s2400012891/vfy_diff2/nohaz/compile.log
-  alusub   status=OK seconds=0.62 log=/home/s2400012891/vfy_diff2/alusub/compile.log
-  combo    status=OK seconds=0.62 log=/home/s2400012891/vfy_diff2/combo/compile.log
-  mul16    status=OK seconds=0.62 log=/home/s2400012891/vfy_diff2/mul16/compile.log
-  mul32    status=OK seconds=0.62 log=/home/s2400012891/vfy_diff2/mul32/compile.log
-  mul4     status=OK seconds=0.62 log=/home/s2400012891/vfy_diff2/mul4/compile.log
-  mul2     status=OK seconds=0.67 log=/home/s2400012891/vfy_diff2/mul2/compile.log
+  base     status=OK seconds=0.62 log=/home/xlab-user/vfy_diff2/base/compile.log
+  earlyld  status=OK seconds=0.62 log=/home/xlab-user/vfy_diff2/earlyld/compile.log
+  bid      status=OK seconds=0.62 log=/home/xlab-user/vfy_diff2/bid/compile.log
+  nohaz    status=OK seconds=0.62 log=/home/xlab-user/vfy_diff2/nohaz/compile.log
+  alusub   status=OK seconds=0.62 log=/home/xlab-user/vfy_diff2/alusub/compile.log
+  combo    status=OK seconds=0.62 log=/home/xlab-user/vfy_diff2/combo/compile.log
+  mul16    status=OK seconds=0.62 log=/home/xlab-user/vfy_diff2/mul16/compile.log
+  mul32    status=OK seconds=0.62 log=/home/xlab-user/vfy_diff2/mul32/compile.log
+  mul4     status=OK seconds=0.62 log=/home/xlab-user/vfy_diff2/mul4/compile.log
+  mul2     status=OK seconds=0.67 log=/home/xlab-user/vfy_diff2/mul2/compile.log
 
 per-variant totals:
   earlyld  programs=30 matched=30 mismatched=0 base_errors=0

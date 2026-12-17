@@ -2,7 +2,7 @@ Final independent Synopsys VCS cross-run of submitted lab2_1 and lab2_2 RTL
 ==========================================================================
 
 Date (UTC): 2026-12-16 (lab2_1 run created_utc 20261216T133334Z; lab2_2 sim finished 13:33:50 UTC)
-Node: s2400012891@10.129.70.17 -p 11136, Synopsys VCS Q-2020.03-SP2-7_Full64
+Node: xlab-user@xlab-host -p 11136, Synopsys VCS Q-2020.03-SP2-7_Full64
       (every node command prefixed with: source /etc/profile.d/eda.sh >/dev/null 2>&1;)
 Scratch dirs (fresh, created with rm -rf + mkdir): ~/vfy_vcs21, ~/vfy_vcs22
 Main lab dirs (~/ai-design-2026/lab2/lab2_1, ~/ai-design-2026/lab2/lab2_2) only read
@@ -40,8 +40,8 @@ cp -r <main lab2_1>/{run,dse,testbench,test_progs,tools,sys_defs.vh,Makefile,run
 rm -rf ~/vfy_vcs21/run/__pycache__ ~/vfy_vcs21/dse/__pycache__
 ln -s ~/ai-design-2026/lab2/lab2_1/golden_result ~/vfy_vcs21/golden_result
 cp <main lab2_2>/{Makefile,src/conv_accel_tb.sv,run/conv.f,dse/rtl.f} -> ~/vfy_vcs22/...
-scp -P 11136 results/lab2_1/rtl_pipe-fwd/*.v            s2400012891@10.129.70.17:~/vfy_vcs21/verilog/
-scp -P 11136 results/lab2_2/rtl_P_OC1/conv_accel.v      s2400012891@10.129.70.17:~/vfy_vcs22/src/conv_accel.v
+scp -P 11136 results/lab2_1/rtl_pipe-fwd/*.v            xlab-user@xlab-host:~/vfy_vcs21/verilog/
+scp -P 11136 results/lab2_2/rtl_P_OC1/conv_accel.v      xlab-user@xlab-host:~/vfy_vcs22/src/conv_accel.v
 
 # lab2_1 run (node)
 source /etc/profile.d/eda.sh >/dev/null 2>&1
@@ -57,7 +57,7 @@ cd ~/vfy_vcs22 && timeout 260 make vcs > ~/vfy_vcs22/vcs_stdout.log 2>&1 ; echo 
 
 3. Results
 ----------
-lab2_1 (run dir /home/s2400012891/vfy_vcs21/build/sim/vcs/vcsfinal_20261216T133334Z_4dcc7ed2):
+lab2_1 (run dir /home/xlab-user/vfy_vcs21/build/sim/vcs/vcsfinal_20261216T133334Z_4dcc7ed2):
   RUN_RC=0, 56 [PASS] lines
   ALL TEST CASES PASSED (56/56)
   Mean CPI (56 equally weighted cases): 3.160133088

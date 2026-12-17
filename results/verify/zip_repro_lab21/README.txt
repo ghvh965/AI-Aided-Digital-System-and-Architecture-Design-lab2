@@ -19,7 +19,7 @@ summary.json mean_cpi = 3.160133088038037, all_cases_passed=true, test_count=56.
 COMMANDS RUN (node; prefix `source /etc/profile.d/eda.sh`; ssh filtered with grep -v post-quantum/vulnerable/upgraded)
 --------------------------------------------------------------------------------------------------------------------
 1) mkdir -p ~/vfy_zip21
-   scp -P 11136 submission\Lab2_Report_team12.zip s2400012891@10.129.70.17:~/vfy_zip21/sub.zip
+   scp -P 11136 submission\Lab2_Report_team12.zip xlab-user@xlab-host:~/vfy_zip21/sub.zip
    cd ~/vfy_zip21 && mkdir -p x && cd x && unzip -q ../sub.zip
    sha256sum ../sub.zip  -> 8e5bd14eec1721de7bd011f67872db56040586b2341e5ee4462034e5d5ec3f53
 
@@ -43,7 +43,7 @@ COMMANDS RUN (node; prefix `source /etc/profile.d/eda.sh`; ssh filtered with gre
      [PASS] strlenw.s cycles=475 instructions=105 CPI=4.523810
      ALL TEST CASES PASSED (56/56)
      Mean CPI (56 equally weighted cases): 3.160133088
-     Summary: /home/s2400012891/vfy_zip21/run_lab/build/sim/xrun/zipcheck_20261216T133620Z_19a556b5/summary.json
+     Summary: /home/xlab-user/vfy_zip21/run_lab/build/sim/xrun/zipcheck_20261216T133620Z_19a556b5/summary.json
 
 ZIP EXTRACTION LAYOUT (Lab2_Report_team12/)
 -------------------------------------------

@@ -6,13 +6,13 @@ xrun
 	-elaborate
 	-top testbench
 	-snapshot hid
-	-xmlibdirname /home/s2400012891/vfy_hidden21/build_hidden/xcelium.d
-	-l /home/s2400012891/vfy_hidden21/build_hidden/compile.log
-	+incdir+/home/s2400012891/vfy_hidden21
-	+incdir+/home/s2400012891/vfy_hidden21/verilog
-	+incdir+/home/s2400012891/vfy_hidden21/testbench
-	/home/s2400012891/vfy_hidden21/build_hidden/compile_unit.sv
-file: /home/s2400012891/vfy_hidden21/build_hidden/compile_unit.sv
+	-xmlibdirname /home/xlab-user/vfy_hidden21/build_hidden/xcelium.d
+	-l /home/xlab-user/vfy_hidden21/build_hidden/compile.log
+	+incdir+/home/xlab-user/vfy_hidden21
+	+incdir+/home/xlab-user/vfy_hidden21/verilog
+	+incdir+/home/xlab-user/vfy_hidden21/testbench
+	/home/xlab-user/vfy_hidden21/build_hidden/compile_unit.sv
+file: /home/xlab-user/vfy_hidden21/build_hidden/compile_unit.sv
 	module worklib.pipeline:v
 		errors: 0, warnings: 0
 	module worklib.regfile:v
@@ -35,9 +35,9 @@ file: /home/s2400012891/vfy_hidden21/build_hidden/compile_unit.sv
 		errors: 0, warnings: 0
 	module worklib.testbench:sv
 		errors: 0, warnings: 0
-xmvlog: *W,SPDUSD: Include directory /home/s2400012891/vfy_hidden21 given but not used.
-xmvlog: *W,SPDUSD: Include directory /home/s2400012891/vfy_hidden21/verilog given but not used.
-xmvlog: *W,SPDUSD: Include directory /home/s2400012891/vfy_hidden21/testbench given but not used.
+xmvlog: *W,SPDUSD: Include directory /home/xlab-user/vfy_hidden21 given but not used.
+xmvlog: *W,SPDUSD: Include directory /home/xlab-user/vfy_hidden21/verilog given but not used.
+xmvlog: *W,SPDUSD: Include directory /home/xlab-user/vfy_hidden21/testbench given but not used.
 	Total errors/warnings found outside modules and primitives:
 		errors: 0, warnings: 3
 	Elaborating the design hierarchy:

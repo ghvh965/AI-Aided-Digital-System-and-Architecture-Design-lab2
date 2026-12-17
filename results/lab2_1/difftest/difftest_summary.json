@@ -1,6 +1,6 @@
 {
   "created_utc": "20261216T125248Z",
-  "root": "/home/s2400012891/var_diff1",
+  "root": "/home/xlab-user/var_diff1",
   "variants": [
     "base",
     "nofwd",
@@ -17,7 +17,7 @@
   "programs": [
     {
       "name": "g01-mixed",
-      "mem": "/home/s2400012891/var_diff1/progs/g01-mixed.mem",
+      "mem": "/home/xlab-user/var_diff1/progs/g01-mixed.mem",
       "comparisons": {
         "nofwd": {
           "match": true,
@@ -68,7 +68,7 @@
     },
     {
       "name": "g02-mixed",
-      "mem": "/home/s2400012891/var_diff1/progs/g02-mixed.mem",
+      "mem": "/home/xlab-user/var_diff1/progs/g02-mixed.mem",
       "comparisons": {
         "nofwd": {
           "match": true,
@@ -119,7 +119,7 @@
     },
     {
       "name": "g03-mixed",
-      "mem": "/home/s2400012891/var_diff1/progs/g03-mixed.mem",
+      "mem": "/home/xlab-user/var_diff1/progs/g03-mixed.mem",
       "comparisons": {
         "nofwd": {
           "match": true,
@@ -170,7 +170,7 @@
     },
     {
       "name": "g04-mixed",
-      "mem": "/home/s2400012891/var_diff1/progs/g04-mixed.mem",
+      "mem": "/home/xlab-user/var_diff1/progs/g04-mixed.mem",
       "comparisons": {
         "nofwd": {
           "match": true,
@@ -221,7 +221,7 @@
     },
     {
       "name": "g05-mixed",
-      "mem": "/home/s2400012891/var_diff1/progs/g05-mixed.mem",
+      "mem": "/home/xlab-user/var_diff1/progs/g05-mixed.mem",
       "comparisons": {
         "nofwd": {
           "match": true,
@@ -272,7 +272,7 @@
     },
     {
       "name": "g06-mixed",
-      "mem": "/home/s2400012891/var_diff1/progs/g06-mixed.mem",
+      "mem": "/home/xlab-user/var_diff1/progs/g06-mixed.mem",
       "comparisons": {
         "nofwd": {
           "match": true,
@@ -323,7 +323,7 @@
     },
     {
       "name": "g07-mixed",
-      "mem": "/home/s2400012891/var_diff1/progs/g07-mixed.mem",
+      "mem": "/home/xlab-user/var_diff1/progs/g07-mixed.mem",
       "comparisons": {
         "nofwd": {
           "match": true,
@@ -374,7 +374,7 @@
     },
     {
       "name": "g08-mixed",
-      "mem": "/home/s2400012891/var_diff1/progs/g08-mixed.mem",
+      "mem": "/home/xlab-user/var_diff1/progs/g08-mixed.mem",
       "comparisons": {
         "nofwd": {
           "match": true,
@@ -425,7 +425,7 @@
     },
     {
       "name": "g09-mixed",
-      "mem": "/home/s2400012891/var_diff1/progs/g09-mixed.mem",
+      "mem": "/home/xlab-user/var_diff1/progs/g09-mixed.mem",
       "comparisons": {
         "nofwd": {
           "match": true,
@@ -476,7 +476,7 @@
     },
     {
       "name": "g10-mixed",
-      "mem": "/home/s2400012891/var_diff1/progs/g10-mixed.mem",
+      "mem": "/home/xlab-user/var_diff1/progs/g10-mixed.mem",
       "comparisons": {
         "nofwd": {
           "match": true,
@@ -527,7 +527,7 @@
     },
     {
       "name": "g11-mixed",
-      "mem": "/home/s2400012891/var_diff1/progs/g11-mixed.mem",
+      "mem": "/home/xlab-user/var_diff1/progs/g11-mixed.mem",
       "comparisons": {
         "nofwd": {
           "match": true,
@@ -578,7 +578,7 @@
     },
     {
       "name": "g12-mixed",
-      "mem": "/home/s2400012891/var_diff1/progs/g12-mixed.mem",
+      "mem": "/home/xlab-user/var_diff1/progs/g12-mixed.mem",
       "comparisons": {
         "nofwd": {
           "match": true,
@@ -629,7 +629,7 @@
     },
     {
       "name": "g13-mul",
-      "mem": "/home/s2400012891/var_diff1/progs/g13-mul.mem",
+      "mem": "/home/xlab-user/var_diff1/progs/g13-mul.mem",
       "comparisons": {
         "nofwd": {
           "match": true,
@@ -680,7 +680,7 @@
     },
     {
       "name": "g14-mul",
-      "mem": "/home/s2400012891/var_diff1/progs/g14-mul.mem",
+      "mem": "/home/xlab-user/var_diff1/progs/g14-mul.mem",
       "comparisons": {
         "nofwd": {
           "match": true,
@@ -731,7 +731,7 @@
     },
     {
       "name": "g15-mul",
-      "mem": "/home/s2400012891/var_diff1/progs/g15-mul.mem",
+      "mem": "/home/xlab-user/var_diff1/progs/g15-mul.mem",
       "comparisons": {
         "nofwd": {
           "match": true,
@@ -782,7 +782,7 @@
     },
     {
       "name": "g16-mul",
-      "mem": "/home/s2400012891/var_diff1/progs/g16-mul.mem",
+      "mem": "/home/xlab-user/var_diff1/progs/g16-mul.mem",
       "comparisons": {
         "nofwd": {
           "match": true,
@@ -833,7 +833,7 @@
     },
     {
       "name": "g17-mul",
-      "mem": "/home/s2400012891/var_diff1/progs/g17-mul.mem",
+      "mem": "/home/xlab-user/var_diff1/progs/g17-mul.mem",
       "comparisons": {
         "nofwd": {
           "match": true,
@@ -884,7 +884,7 @@
     },
     {
       "name": "g18-shift-edge",
-      "mem": "/home/s2400012891/var_diff1/progs/g18-shift-edge.mem",
+      "mem": "/home/xlab-user/var_diff1/progs/g18-shift-edge.mem",
       "comparisons": {
         "nofwd": {
           "match": true,
@@ -935,7 +935,7 @@
     },
     {
       "name": "g19-mem-edge",
-      "mem": "/home/s2400012891/var_diff1/progs/g19-mem-edge.mem",
+      "mem": "/home/xlab-user/var_diff1/progs/g19-mem-edge.mem",
       "comparisons": {
         "nofwd": {
           "match": true,
@@ -986,7 +986,7 @@
     },
     {
       "name": "g20-cmp-branch-illegal",
-      "mem": "/home/s2400012891/var_diff1/progs/g20-cmp-branch-illegal.mem",
+      "mem": "/home/xlab-user/var_diff1/progs/g20-cmp-branch-illegal.mem",
       "comparisons": {
         "nofwd": {
           "match": true,
@@ -1040,22 +1040,22 @@
     "base": {
       "status": "OK",
       "seconds": 0.62,
-      "log": "/home/s2400012891/var_diff1/base/compile.log"
+      "log": "/home/xlab-user/var_diff1/base/compile.log"
     },
     "nofwd": {
       "status": "OK",
       "seconds": 0.67,
-      "log": "/home/s2400012891/var_diff1/nofwd/compile.log"
+      "log": "/home/xlab-user/var_diff1/nofwd/compile.log"
     },
     "mul8": {
       "status": "OK",
       "seconds": 0.67,
-      "log": "/home/s2400012891/var_diff1/mul8/compile.log"
+      "log": "/home/xlab-user/var_diff1/mul8/compile.log"
     },
     "mul1": {
       "status": "OK",
       "seconds": 0.67,
-      "log": "/home/s2400012891/var_diff1/mul1/compile.log"
+      "log": "/home/xlab-user/var_diff1/mul1/compile.log"
     }
   },
   "variant_totals": {

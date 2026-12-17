@@ -145,7 +145,7 @@ Scanned 183+ text files (modified text + all untracked text outside the extracte
 - **Suspicious filenames: 0.**
 - **Hits outside `results/verify/*.md` (all benign):**
   - `report/vcd_plot_lab22.py:173,174,179` - `token` is a VCD timescale string parameter (`parse_timescale_ps(token)`).
-  - `submission/Lab2_Report_team12/EVIDENCE_OPTIONAL/lab2_1/cleanroom_repro/README.txt:4` - `Remote node: s2400012891@10.129.70.17 -p 11136 (passwordless ssh)` (key-based login note; internal XLab host:port, same class of info already present in ~18 tracked README/notes files per `git_final_audit.md` F4; no credential material).
+  - `submission/Lab2_Report_team12/EVIDENCE_OPTIONAL/lab2_1/cleanroom_repro/README.txt:4` - `Remote node: xlab-user@xlab-host -p 11136 (passwordless ssh)` (key-based login note; internal XLab host:port, same class of info already present in ~18 tracked README/notes files per `git_final_audit.md` F4; no credential material).
 - **Hits inside `results/verify/*.md` (self-referential):** 25 matches across `git_final_audit.md` (7), `v3_git.md` (7), `v3_zip.md` (4), `v4_git.md` (4), `v4_zip.md`, `v4b_evidence.md`, `pdf_check.md`, `v3_evidence.md` - these are the prior audits' own pattern tables / scan logs (e.g. the literal string `password|secret|token`), not secrets.
 - **Real secrets: 0.**
 

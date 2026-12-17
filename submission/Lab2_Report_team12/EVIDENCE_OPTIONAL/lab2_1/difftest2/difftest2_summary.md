@@ -42,10 +42,10 @@ Mismatches / findings: none. No program had a differing `writeback.out` line, di
 
 ## Node scratch layout and exact commands
 
-Node login: `ssh -p 11136 s2400012891@10.129.70.17`
-Node scratch root: `~/vfy_diff2` = `/home/s2400012891/vfy_diff2` (main lab dirs and `~/var_diff1` were not modified; `~/var_diff1` only read for existing `.mem` programs and copied `tools/`).
+Node login: `ssh -p 11136 xlab-user@xlab-host`
+Node scratch root: `~/vfy_diff2` = `/home/xlab-user/vfy_diff2` (main lab dirs and `~/var_diff1` were not modified; `~/var_diff1` only read for existing `.mem` programs and copied `tools/`).
 
-Layout under `/home/s2400012891/vfy_diff2`:
+Layout under `/home/xlab-user/vfy_diff2`:
 - `base/`, `earlyld/`, `bid/`, `nohaz/`, `alusub/`, `combo/`, `mul16/`, `mul32/`, `mul4/`, `mul2/`: each with `verilog/` (9 RTL files), `testbench/`, `sys_defs.vh`, `compile_unit.sv`, `compile.log`, `xcelium.d/`, `runs/<program>/{metrics.json,writeback.out,memory.out,sim.log,console.log}`.
 - `progs/`: 30 `.mem` (and 30 `.s`) programs.
 - `scripts/difftest.py`, `scripts/gen_progs.py` (copied from local `results/lab2_1/difftest/`).
@@ -63,7 +63,7 @@ tar -czf - results/lab2_1/difftest/rtl_snap/base/verilog \
   configs/lab2_1/iter-mul32 configs/lab2_1/iter-mul4 configs/lab2_1/iter-mul2 \
   lab2/lab2_1/testbench lab2/lab2_1/sys_defs.vh \
   results/lab2_1/difftest/difftest.py results/lab2_1/difftest/gen_progs.py \
-  | ssh -p 11136 -o BatchMode=yes s2400012891@10.129.70.17 \
+  | ssh -p 11136 -o BatchMode=yes xlab-user@xlab-host \
     'rm -rf ~/vfy_diff2/stage && mkdir -p ~/vfy_diff2/stage && tar -xzf - -C ~/vfy_diff2/stage'
 ```
 Then on node: copied `stage/results/.../base/verilog/*.v` -> `base/verilog/`; copied each `stage/configs/lab2_1/<cfg>/*.v` -> `<scratch_variant>/verilog/` (`pipe-earlyld`->`earlyld`, `pipe-bid`->`bid`, `pipe-nohaz`->`nohaz`, `pipe-alusub`->`alusub`, `pipe-combo`->`combo`, `iter-mul16`->`mul16`, `iter-mul32`->`mul32`, `iter-mul4`->`mul4`, `iter-mul2`->`mul2`); copied `stage/lab2/lab2_1/{testbench,sys_defs.vh}` into every variant dir; copied `scripts/difftest.py` + `scripts/gen_progs.py`; `cp -a ~/var_diff1/progs/*.mem progs/` and `cp -a ~/var_diff1/tools .`. Every variant dir has exactly 9 RTL `.v` files.
@@ -93,13 +93,13 @@ python3 tools/assemble.py progs/n2*-mixed.s progs/n29-mul.s progs/n30-mul.s
 
 Sanity run (2 programs, base + combo):
 ```bash
-ssh -p 11136 -o BatchMode=yes s2400012891@10.129.70.17 \
+ssh -p 11136 -o BatchMode=yes xlab-user@xlab-host \
   'source /etc/profile.d/eda.sh >/dev/null 2>&1; cd ~/vfy_diff2 && python3 scripts/difftest.py --root ~/vfy_diff2 --variants base combo --only g01-mixed g13-mul'
 ```
 
 Full run (30 programs × baseline + 9 variants):
 ```bash
-ssh -p 11136 -o BatchMode=yes s2400012891@10.129.70.17 \
+ssh -p 11136 -o BatchMode=yes xlab-user@xlab-host \
   'source /etc/profile.d/eda.sh >/dev/null 2>&1; cd ~/vfy_diff2 && python3 scripts/difftest.py --root ~/vfy_diff2 --variants base earlyld bid nohaz alusub combo mul16 mul32 mul4 mul2 > ~/vfy_diff2/run_full.log 2>&1; echo EXIT=$?'
 ```
 Result: `EXIT=0`, `created_utc=20261216T133039Z`, `finished_utc=20261216T133338Z` (~3 min; all 10 compiles OK ~0.62–0.67 s each via Xcelium `xrun`; no synthesis run).
@@ -107,8 +107,8 @@ Result: `EXIT=0`, `created_utc=20261216T133039Z`, `finished_utc=20261216T133338Z
 Fetching summaries to local:
 ```bash
 mkdir -p results/verify
-scp -P 11136 -o BatchMode=yes s2400012891@10.129.70.17:~/vfy_diff2/difftest_summary.json results/verify/difftest2_summary.json
-scp -P 11136 -o BatchMode=yes s2400012891@10.129.70.17:~/vfy_diff2/difftest_summary.txt results/verify/difftest2_summary.txt
+scp -P 11136 -o BatchMode=yes xlab-user@xlab-host:~/vfy_diff2/difftest_summary.json results/verify/difftest2_summary.json
+scp -P 11136 -o BatchMode=yes xlab-user@xlab-host:~/vfy_diff2/difftest_summary.txt results/verify/difftest2_summary.txt
 ```
 
 ## Diagnostic note on `pipe-nohaz`

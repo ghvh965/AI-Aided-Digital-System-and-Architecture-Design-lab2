@@ -9,4 +9,4 @@
 [PASS] strlenw.s cycles=475 instructions=105 CPI=4.523810
 ALL TEST CASES PASSED (56/56)
 Mean CPI (56 equally weighted cases): 3.160133088
-Summary: /home/s2400012891/v3_zip21/build/sim/xrun/v3zip_20261216T134428Z_34a7862a/summary.json
+Summary: /home/xlab-user/v3_zip21/build/sim/xrun/v3zip_20261216T134428Z_34a7862a/summary.json

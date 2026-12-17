@@ -110,7 +110,7 @@ Results:
 
 ## Pending / notes
 
-- Pending configs: none. At 13:29 UTC `dse_iter-mul2/summary.json` was absent (only `run_manifest.json`); polling detected it at 13:30:38 UTC. The synced DSE summary/manifest correspond to run directory `/home/s2400012891/var_mul2b/build/dse/runs/iter-mul2_20261216T132355Z_34bb280d` (created_utc `20261216T132355Z`); `rtl_fingerprint` `2a33fcf4d472385fba6a287eb5989a9a1bcc09dd46c5b20e6eb43804cb2ad7b0` matches sim and manifest, `eligible=true`, `timing_met=true`, `cell_count=31479`, `cell_area_um2=142421.001`, `worst_slack_ns=19.336`.
+- Pending configs: none. At 13:29 UTC `dse_iter-mul2/summary.json` was absent (only `run_manifest.json`); polling detected it at 13:30:38 UTC. The synced DSE summary/manifest correspond to run directory `/home/xlab-user/var_mul2b/build/dse/runs/iter-mul2_20261216T132355Z_34bb280d` (created_utc `20261216T132355Z`); `rtl_fingerprint` `2a33fcf4d472385fba6a287eb5989a9a1bcc09dd46c5b20e6eb43804cb2ad7b0` matches sim and manifest, `eligible=true`, `timing_met=true`, `cell_count=31479`, `cell_area_um2=142421.001`, `worst_slack_ns=19.336`.
 - `dse_pipe-combo/summary.json` was already present at audit start (synced 13:28 UTC) and was verified.
 - Read-only ssh was used only to observe remote iter-mul2 progress while polling; no remote or local lab/result files were modified, and no git commands were run.
 

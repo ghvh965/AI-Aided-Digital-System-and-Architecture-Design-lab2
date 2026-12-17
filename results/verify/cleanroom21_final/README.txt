@@ -2,11 +2,11 @@ Clean-room reproduction of FINAL submitted lab2_1 RTL
 =====================================================
 
 Date (run created_utc): 20261216T133000Z
-Node scratch: /home/s2400012891/vfy_clean21 (fresh; main lab dirs untouched, read-only)
+Node scratch: /home/xlab-user/vfy_clean21 (fresh; main lab dirs untouched, read-only)
 Local evidence dir: results/verify/cleanroom21_final/
 Files saved here: summary.json (new run), cases.csv (new run), README.txt (this file)
 
-1. Setup commands (node 10.129.70.17:11136, user s2400012891)
+1. Setup commands (node xlab-host:11136, user xlab-user)
 --------------------------------------------------------------
 # Fresh scratch from verified originals in node main lab2_1
 ssh ... 'set -e; rm -rf ~/vfy_clean21; mkdir -p ~/vfy_clean21/verilog; cd ~/ai-design-2026/lab2/lab2_1; \
@@ -19,7 +19,7 @@ ssh ... 'set -e; rm -rf ~/vfy_clean21; mkdir -p ~/vfy_clean21/verilog; cd ~/ai-d
 scp -P 11136 \
   C:/Users/DELL/Downloads/lab2/lab2/lab2_1/verilog/{cachemem.v,icache.v,regfile.v} \
   results/lab2_1/rtl_pipe-fwd/{pipeline.v,if_stage.v,id_stage.v,ex_stage.v,mem_stage.v,wb_stage.v} \
-  s2400012891@10.129.70.17:~/vfy_clean21/verilog/
+  xlab-user@xlab-host:~/vfy_clean21/verilog/
 
 # Tree check: ~/vfy_clean21/verilog has exactly 9 .v files; dse/rtl.f lists the same 9
 # (pipeline, regfile, icache, if_stage, id_stage, ex_stage, mem_stage, wb_stage, cachemem), all OK/present.
@@ -27,14 +27,14 @@ scp -P 11136 \
 # Full suite
 ssh ... 'source /etc/profile.d/eda.sh >/dev/null 2>&1; cd ~/vfy_clean21 && \
   timeout 280 python3 run/run_tests.py --simulator xrun --name vfyclean'
-# Run dir: /home/s2400012891/vfy_clean21/build/sim/xrun/vfyclean_20261216T133000Z_598f91fd
+# Run dir: /home/xlab-user/vfy_clean21/build/sim/xrun/vfyclean_20261216T133000Z_598f91fd
 # Fetch: ssh cat <rundir>/summary.json, <rundir>/cases.csv  (piped through grep -v warning)
 
 2. Result lines (run_rc=0, 56 [PASS] lines)
 -------------------------------------------
 ALL TEST CASES PASSED (56/56)
 Mean CPI (56 equally weighted cases): 3.160133088
-Summary: /home/s2400012891/vfy_clean21/build/sim/xrun/vfyclean_20261216T133000Z_598f91fd/summary.json
+Summary: /home/xlab-user/vfy_clean21/build/sim/xrun/vfyclean_20261216T133000Z_598f91fd/summary.json
 
 Exact mean CPI (JSON float): 3.160133088038037 (identical to baseline: True)
 Recomputed arithmetic mean of 56 case CPIs: 3.160133088038037

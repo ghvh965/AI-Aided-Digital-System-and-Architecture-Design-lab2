@@ -21,5 +21,5 @@
 - Measured on the full 56-case suite: `ALL TEST CASES PASSED (56/56)`, mean CPI = **4.996969954** (vs. 3.160133 for the 5-stage baseline).
 
 ## Run artifacts
-- Node run directory: `/home/s2400012891/var_serial/build/sim/xrun/serial_20261216T125041Z_9122836b`
+- Node run directory: `/home/xlab-user/var_serial/build/sim/xrun/serial_20261216T125041Z_9122836b`
 - Local results: `results/lab2_1/sim_serial/summary.json`, `cases.csv`

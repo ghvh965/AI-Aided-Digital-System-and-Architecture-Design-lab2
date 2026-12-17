@@ -76,7 +76,7 @@ three of those items are already fixed in the later rebuilds B/C, four are not (
   all 14 config `rtl/` dirs contain all 9 files (support modules hash-identical to the originals; pipe-nofwd's
   8 filler files are from baseline and disclosed in `manifest.json.notes` and `MANIFEST.txt`).
 - **Fault (A, B, C — unfixed):** the first command in §4.2 is still the team's private node
-  `ssh -p 11136 s2400012891@10.129.70.17` (also in HTML). A grader cannot run line 1, the block never says
+  `ssh -p 11136 xlab-user@xlab-host` (also in HTML). A grader cannot run line 1, the block never says
   "use your own node / adjust the path", and the team's node user/IP/port is printed in the submitted PDF.
   Root `README.txt` does **not** contain the ssh line and is portable. See M1.
 - **README quick-start synthesis:** no longer omits `SIM_SUMMARY` — it says "see the PDF report section 4.2
@@ -185,7 +185,7 @@ Also "Other DSE configs: overlay the config's rtl files" is loose for lab2_2 (th
 
 ### MINOR
 
-**M1 — §4.2 line 1 is the team's private XLAB node (`ssh -p 11136 s2400012891@10.129.70.17`).**
+**M1 — §4.2 line 1 is the team's private XLAB node (`ssh -p 11136 xlab-user@xlab-host`).**
 Still in A, B and C (PDF p.11 and HTML). A grader cannot execute it; the block never says to substitute;
 the team account/IP/port is printed in the submitted report. README.txt is clean. Fix: replace with
 `# 登录你自己的 XLAB 节点（路径按自己的上传位置调整）` (keep `source /etc/profile.d/eda.sh` as the first
@@ -244,7 +244,7 @@ and p.10 the cycle-model line has 4 gaps of ~22.5 pt around `P_OC3_TK9 ：` / `P
 - **N8:** root `README.txt` "EVIDENCE_OPTIONAL/ … waveforms (VCD + PNG)" (same as N5) and `MANIFEST.txt:10`
   "(PENDING.txt placeholder if not yet produced)" boilerplate while `PENDING … (0)`.
 - **N9:** `EVIDENCE_OPTIONAL` READMEs cite workspace paths (`results/…`, `configs/lab2_2/…`, `C:/Users/…`)
-  and the team node (`s2400012891@10.129.70.17:11136`, "passwordless ssh"); the files exist in the zip under
+  and the team node (`xlab-user@xlab-host:11136`, "passwordless ssh"); the files exist in the zip under
   `EVIDENCE_OPTIONAL/` but paths do not resolve literally. `difftest2_summary.md` lists
   `difftest2_summary.txt` as an artifact that is not packaged (only `.json`/`.md` are). Provenance notes for
   the node-side `results/verify/hidden22/` (F2 hidden test) are not packaged.
@@ -309,7 +309,7 @@ and p.10 the cycle-model line has 4 gaps of ~22.5 pt around `P_OC3_TK9 ：` / `P
 **Snapshot A (the hashes in the task) is ship-ready: PASS — 0 BLOCKER / 0 MAJOR.** The submission is
 internally consistent, self-reproducing from the zip, and every load-bearing number recomputes exactly.
 If a final rebuild is still possible, do these in order (all prose-only):
-1. **M1** drop `ssh -p 11136 s2400012891@10.129.70.17` from §4.2 (HTML `pre`) and put
+1. **M1** drop `ssh -p 11136 xlab-user@xlab-host` from §4.2 (HTML `pre`) and put
    `# 登录你自己的 XLAB 节点（按实际上传位置调整路径）`; this is the only §4.2 line a TA cannot execute and
    the only privacy leak in the report.
 2. **M2** "22 个非文档给定文件" → "23 个非文档给定文件（给定文件共 25 个，含 README.md/DSE_AREA.md/.gitignore）".
